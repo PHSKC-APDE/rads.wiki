@@ -73,7 +73,7 @@ The standard arguments for get\_population() are:
 
 7.  `geo_type` &lt;&lt; a character vector describing the geographic
     level for which you want population estimates. Possible values are
-    “kc”, “blk”, “blkgrp”, “hra”, “region”, “tract”, and “zip”. Note
+    “kc”, “seattle”, “blk”, “blkgrp”, “hra”, “region”, “tract”, and “zip”. Note
     that all these geo\_types except “zip” are available for King,
     Pierce, and Snohomish counties only. The default geo\_type is “kc”.
 
