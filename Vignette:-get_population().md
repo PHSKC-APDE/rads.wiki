@@ -18,19 +18,6 @@ you actually type each and every bit of code into R. Doing so will
 almost definitely help you learn the syntax much faster than just
 reading the vignette or copying and pasting the code.
 
-## Installation
-
-If you haven’t yet installed
-[`rads`](https://github.com/PHSKC-APDE/rads), APDE’s ‘R Automated Data
-System’, follow these steps:
-
-1.  Make sure devtools is installed … `install.packages("devtools")`.
-
-2.  Install [`rads`](https://github.com/PHSKC-APDE/rads) …
-    `devtools::install_github("PHSKC-APDE/rads", ref = "danny", auth_token = NULL)`
-
-3.  Load [`rads`](https://github.com/PHSKC-APDE/rads) … `library(rads)`
-
 ## `get_population` arguments
 
 Arguments are the values that we send to a function when it is called.
