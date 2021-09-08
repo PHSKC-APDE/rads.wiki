@@ -8,8 +8,8 @@ method for obtaining most of what we usually want to calculate: means,
 medians, counts, confidence intervals, standard errors, relative
 standard errors (RSE), numerators, denominators, the number missing, and
 the proportion missing. `calc()` can be used with record data (e.g.,
-vital status, census, enrollment numbers, etc.) as well as survey data
-(e.g., [BRFSS](https://www.cdc.gov/brfss/index.html), [ACS
+vital statistics, census, enrollment numbers, etc.) as well as survey
+data (e.g., [BRFSS](https://www.cdc.gov/brfss/index.html), [ACS
 PUMS](https://github.com/PHSKC-APDE/svy_acs), etc.). `calc()` is built
 on top of common R packages and was created to allow APDE staff the
 convenience of using a common syntax across various data sources. This
@@ -17,7 +17,7 @@ means that everything `calc` can do can be done with other packages …
 sometimes in a more efficient manner.
 
 This vignette will provide some examples to introduce the `calc()`
-function by walking through basic analyses with vital status (birth
+function by walking through basic analyses with vital statistics (birth
 data) and survey data (ACS PUMS). To get the most out of this vignette,
 we recommend that you type each and every bit of code into R. Doing so
 will almost definitely help you learn the syntax much faster than just
@@ -86,9 +86,10 @@ them as an object. E.g., `my.est <- calc()`.
 
 ------------------------------------------------------------------------
 
-## Example vital status analyses
+## Example vital statistics analyses
 
-**First get the birth data (cf. [get_data() vignette](https://github.com/PHSKC-APDE/rads/wiki/Vignette:-get_data()))**
+**First get the birth data (cf. [get\_data()
+vignette](https://github.com/PHSKC-APDE/rads/wiki/Vignette:-get_data()))**
 
 ``` r
 birth <- get_data_birth(cols = c("chi_year", "chi_sex", "chi_race_eth8", 
@@ -198,16 +199,16 @@ calc(ph.data = birth,
     ##  1: birth_weight_grams    NA         White  Female 3340.295  0.2179622
     ##  2: birth_weight_grams    NA         Asian    Male 3231.952  0.3027408
     ##  3: birth_weight_grams    NA         White    Male 3460.298  0.2164470
-    ##  4: birth_weight_grams    NA          NHPI  Female 3287.541  1.5002905
+    ##  4: birth_weight_grams    NA      Hispanic  Female 3270.074  0.4190681
     ##  5: birth_weight_grams    NA      Hispanic    Male 3301.784  0.4334156
-    ##  6: birth_weight_grams    NA      Multiple  Female 3251.312  0.7494198
-    ##  7: birth_weight_grams    NA         Asian  Female 3145.902  0.2994104
+    ##  6: birth_weight_grams    NA      Multiple    Male 3369.178  0.6933292
+    ##  7: birth_weight_grams    NA       Oth/unk  Female 3223.599  0.9514328
     ##  8: birth_weight_grams    NA         Black    Male 3306.213  0.5986925
-    ##  9: birth_weight_grams    NA      Multiple    Male 3369.178  0.6933292
+    ##  9: birth_weight_grams    NA         Asian  Female 3145.902  0.2994104
     ## 10: birth_weight_grams    NA         Black  Female 3196.872  0.5844288
-    ## 11: birth_weight_grams    NA      Hispanic  Female 3270.074  0.4190681
-    ## 12: birth_weight_grams    NA          AIAN  Female 3251.965  2.4314716
-    ## 13: birth_weight_grams    NA       Oth/unk  Female 3223.599  0.9514328
+    ## 11: birth_weight_grams    NA          AIAN  Female 3251.965  2.4314716
+    ## 12: birth_weight_grams    NA      Multiple  Female 3251.312  0.7494198
+    ## 13: birth_weight_grams    NA          NHPI  Female 3287.541  1.5002905
     ## 14: birth_weight_grams    NA          NHPI    Male 3444.178  1.2579021
     ## 15: birth_weight_grams    NA       Oth/unk    Male 3315.557  1.0060823
     ## 16: birth_weight_grams    NA          AIAN    Male 3438.641  2.4517252
@@ -216,16 +217,16 @@ calc(ph.data = birth,
     ##  1:    7.280580   3326.026   3354.565
     ##  2:    9.784437   3212.775   3251.129
     ##  3:    7.489711   3445.618   3474.977
-    ##  4:   49.322668   3190.871   3384.212
+    ##  4:   13.703835   3243.215   3296.933
     ##  5:   14.310447   3273.736   3329.832
-    ##  6:   24.365976   3203.556   3299.069
-    ##  7:    9.419157   3127.441   3164.363
+    ##  6:   23.359494   3323.394   3414.962
+    ##  7:   30.670381   3163.487   3283.712
     ##  8:   19.794051   3267.418   3345.009
-    ##  9:   23.359494   3323.394   3414.962
+    ##  9:    9.419157   3127.441   3164.363
     ## 10:   18.683442   3160.253   3233.491
-    ## 11:   13.703835   3243.215   3296.933
-    ## 12:   79.070604   3096.989   3406.940
-    ## 13:   30.670381   3163.487   3283.712
+    ## 11:   79.070604   3096.989   3406.940
+    ## 12:   24.365976   3203.556   3299.069
+    ## 13:   49.322668   3190.871   3384.212
     ## 14:   43.324387   3359.264   3529.092
     ## 15:   33.357232   3250.178   3380.936
     ## 16:   84.306018   3273.404   3603.877
@@ -336,7 +337,7 @@ load("//phshare01/epe_share/WORK/surveys/ACS/PUMS data & code all years/2019_1_y
 ```
 
 Once the data has been set as a survey, we can use the `calc()` function
-the same way that we used it for vital status (birth) data.
+the same way that we used it for vital statistics (birth) data.
 
 **Mean (proportion) of those near poverty or disabled, by King County
 (vs. remainder of WA)**
