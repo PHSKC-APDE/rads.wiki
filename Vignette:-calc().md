@@ -88,8 +88,7 @@ them as an object. E.g., `my.est <- calc()`.
 
 ## Example vital status analyses
 
-**First get the birth data (cf. [`get_data_birth()`
-vignette](https://github.com/PHSKC-APDE/rads/wiki/Vignette:-get_data_birth()))**
+**First get the birth data (cf. [get_data() vignette](https://github.com/PHSKC-APDE/rads/wiki/Vignette:-get_data()))**
 
 ``` r
 birth <- get_data_birth(cols = c("chi_year", "chi_sex", "chi_race_eth8", 
