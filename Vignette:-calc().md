@@ -311,6 +311,8 @@ calc(ph.data = birth,
     ## 6:  chi_sex   Male     2018 24337       0   0.0000e+00
     ## 7:  chi_sex   Male     2019 24090       0   0.0000e+00
 
+------------------------------------------------------------------------
+
 ## Example survey analyses
 
 Before using `calc()` with survey data, the user must survey set the
@@ -500,6 +502,8 @@ calc(ph.data = pums,
     ## 1:       18457 0.08386155   35.87861   36.21246
     ## 2:        2310 0.66318899   56.60026   59.24035
 
+------------------------------------------------------------------------
+
 ## Example analyses with non-standard data
 
 In the examples above we used standard public health data (birth vital
@@ -611,6 +615,8 @@ grades.distribution2[1:4]
 You’ll note that using the survey design caused small changes in the
 results. For examples, the proportion of A’s in the Alpha school changed
 from 0.286 to 0.282.
+
+------------------------------------------------------------------------
 
 ## Knowing is half the battle … but only half
 
