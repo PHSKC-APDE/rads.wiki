@@ -1,13 +1,3 @@
----
-title: "age_standardize()"
-output:
-  github_document: default
-  rmarkdown::html_vignette: default
-  pdf_document: default
-  urlcolor: blue
-vignette: |
-  %\VignetteEngine{knitr::knitr} %\VignetteIndexEntry{age_standardize}
----
 
 ## Introduction
 
