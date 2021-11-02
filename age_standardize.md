@@ -542,12 +542,12 @@ You quickly pull up [CHAT](https://www.doh.wa.gov/ForPublicHealthandHealthcarePr
 ```
 
 ```
-##            geo count    pop crude.rate crude.lci crude.uci adj.rate adj.lci adj.uci
-## 1: King County   420  86850       4.84      4.38      5.32     4.61    4.18    5.08
-## 2:    WA State  2861 319916       8.94      8.62      9.28     8.82    8.50    9.15
-##                                            reference_pop
-## 1: World (WHO 2000-2025) Std Million (single ages to 84)
-## 2: World (WHO 2000-2025) Std Million (single ages to 84)
+##            geo count    pop crude.rate crude.lci crude.uci adj.rate adj.lci
+## 1: King County   420  86850       4.84      4.38      5.32     4.61    4.18
+## 2:    WA State  2861 319916       8.94      8.62      9.28     8.82    8.50
+##    adj.uci                                         reference_pop
+## 1:    5.08 World (WHO 2000-2025) Std Million (single ages to 84)
+## 2:    9.15 World (WHO 2000-2025) Std Million (single ages to 84)
 ```
 According to your analysis, the crude King County teen birth rate is approximately half (4.84 / 8.94 = 0.541) of the WA State teen birth rate. This relationship remains largely unchanged after age-standardization  (4.61 / 8.82 = 0.523).
   
