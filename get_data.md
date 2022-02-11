@@ -43,18 +43,15 @@ ls()
 ```
 
 ```
-##  [1] "birth"                "births"               "ex1.1"               
-##  [4] "ex1.2"                "ex2.1"                "ex2.2"               
-##  [7] "ex3.1"                "ex4.1"                "ex5.1"               
-## [10] "grades.distribution"  "grades.distribution2" "household.wa"        
-## [13] "kcbirth"              "kcpop"                "mtcars"              
-## [16] "mydt"                 "mysvy"                "new.standard"        
-## [19] "nlines"               "out"                  "person.wa"           
-## [22] "pop"                  "pums"                 "rl"                  
-## [25] "rmds"                 "rrr"                  "start_dir"           
-## [28] "td"                   "temp1"                "temp2"               
-## [31] "temp3"                "temp4"                "temp5"               
-## [34] "wabirth"              "wapop"                "wiki"
+##  [1] "birth"                "births"               "ex1.1"                "ex1.2"               
+##  [5] "ex2.1"                "ex2.2"                "ex3.1"                "ex4.1"               
+##  [9] "ex5.1"                "grades.distribution"  "grades.distribution2" "household.wa"        
+## [13] "kcbirth"              "kcpop"                "mtcars"               "mydt"                
+## [17] "mysvy"                "new.standard"         "nlines"               "out"                 
+## [21] "person.wa"            "pop"                  "pums"                 "rl"                  
+## [25] "rmds"                 "rrr"                  "start_dir"            "td"                  
+## [29] "temp1"                "temp2"                "temp3"                "temp4"               
+## [33] "temp5"                "wabirth"              "wapop"                "wiki"
 ```
 
 To identify the class of the `birth` object and to confirm that our columns are present, we can type `str(birth)`

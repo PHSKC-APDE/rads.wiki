@@ -6,7 +6,7 @@ The comparison of crude health indicator rates across populations is often confo
 
 While you can use Poisson regression or other advanced statistical techniques to calculate age adjusted rates, for simplicity and broader comparison with the work of others, it is often beneficial to adjust your data using a standard reference population. This process is called ***age standardization***. Age standardization answers the question, *“What rates would I observe if my data had the same age structure as a different population?”*
 
-There are 35 reference populations baked into `rads`. Their names are visible when you type `list_ref_pop()`. Here are the first five as an example:
+There are 35 reference populations baked into `rads` (via it's dependency on [`rads.data`](https://github.com/PHSKC-APDE/rads.data)). Their names are visible when you type `list_ref_pop()`. Here are the first five as an example:
 
 ```r
 list_ref_pop()[1:5]
@@ -50,7 +50,7 @@ get_ref_pop("2000 U.S. Std Population (18 age groups - Census P25-1130)")[, 1:4]
 ```
 
 
-The ` age_standardize()` function provides a simple way to use reference populations to calculate age standardized rates. This vignette will provide some examples of how to use ` age_standardize ()` and how to understand its output. To get the most out of this vignette, we recommend that you type each and every bit of code into R. Doing so will almost definitely help you learn the syntax much faster than just reading the vignette or copying and pasting the code.
+The ` age_standardize()` function provides a simple way to use reference populations to calculate age standardized rates. This vignette will provide some examples of how to use ` age_standardize()` and how to understand its output. To get the most out of this vignette, we recommend that you type each and every bit of code into R. Doing so will almost definitely help you learn the syntax much faster than just reading the vignette or copying and pasting the code.
 
 ## `age_standardize()` arguments
 Arguments are the values that we send to a function when it is called. The standard arguments for `age_standardize()` are:
@@ -73,9 +73,13 @@ Arguments are the values that we send to a function when it is called. The stand
 
 
 ## Preparing your datset
-Your dataset must have the following columns ... 
+Your dataset must have the following three columns ... 
 
+1) 'age' or 'agecat': 'age' in single years (if collapse = T) or 'agecat' with the same age bins as your selected reference population (if collapse = F).
 
+2) a count for the event (e.g., disease) for which you want to find an age standardized rate.
+
+3) the population corresponding to the age or agecat in your original data
 
 ***
 
@@ -250,7 +254,7 @@ ex2.1[]
 ```
 In this case, the crude rate and age standardized rate are the same. This doesn't mean there is a mistake. Notice that the confidence intervals differ -- as would be expected. 
 
-Also notice that I didn't include the `ref.popname` argument. When it is not specified, `age_standardize()` uses the default which is `list_ref_pop()[1]` (i.e, 2000 U.S. Std Population (18 age groups - Census P25-1130)).
+Also notice that we didn't include the `ref.popname` argument. When it is not specified, `age_standardize()` uses the default which is `list_ref_pop()[1]` (i.e, 2000 U.S. Std Population (18 age groups - Census P25-1130)).
 
 **Now let's run the same analysis, but stratified by gender**
 
@@ -472,10 +476,12 @@ You quickly pull up [CHAT](https://www.doh.wa.gov/ForPublicHealthandHealthcarePr
 **Get the female populations corresponding to the birth counts**
 
 ```r
-  kcpop <- get_population(kingco = T, years = 2019, ages = 13:19, genders = "Female", group_by = "ages")
+  kcpop <- get_population(kingco = T, years = 2019, ages = 13:19, 
+                          genders = "Female", group_by = "ages")
   kcpop <- kcpop[, .(age, geo = geo_id, pop)] 
   
-  wapop <- get_population(kingco = F, years = 2019, ages = 13:19, genders = "Female", group_by = "ages", geo_type = "zip")
+  wapop <- get_population(kingco = F, years = 2019, ages = 13:19, 
+                          genders = "Female", group_by = "ages", geo_type = "zip")
   wapop <- wapop[, .(pop = sum(pop), geo = "WA State"), by = "age"]
   
   pop <- rbind(kcpop, wapop)
@@ -542,12 +548,12 @@ You quickly pull up [CHAT](https://www.doh.wa.gov/ForPublicHealthandHealthcarePr
 ```
 
 ```
-##            geo count    pop crude.rate crude.lci crude.uci adj.rate adj.lci
-## 1: King County   420  86850       4.84      4.38      5.32     4.61    4.18
-## 2:    WA State  2861 319916       8.94      8.62      9.28     8.82    8.50
-##    adj.uci                                         reference_pop
-## 1:    5.08 World (WHO 2000-2025) Std Million (single ages to 84)
-## 2:    9.15 World (WHO 2000-2025) Std Million (single ages to 84)
+##            geo count    pop crude.rate crude.lci crude.uci adj.rate adj.lci adj.uci
+## 1: King County   420  86850       4.84      4.38      5.32     4.61    4.18    5.08
+## 2:    WA State  2861 319916       8.94      8.62      9.28     8.82    8.50    9.15
+##                                            reference_pop
+## 1: World (WHO 2000-2025) Std Million (single ages to 84)
+## 2: World (WHO 2000-2025) Std Million (single ages to 84)
 ```
 According to your analysis, the crude King County teen birth rate is approximately half (4.84 / 8.94 = 0.541) of the WA State teen birth rate. This relationship remains largely unchanged after age-standardization  (4.61 / 8.82 = 0.523).
   
