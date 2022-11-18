@@ -18,7 +18,7 @@ args(get_data_birth)
 ```
 
 ```
-## function (cols = NA, year = c(2017), kingco = T) 
+## function (cols = NA, year = NA, kingco = T) 
 ## NULL
 ```
 You can see that `get_data_birth` takes three possible arguments:
@@ -43,15 +43,13 @@ ls()
 ```
 
 ```
-##  [1] "birth"                "births"               "ex1.1"                "ex1.2"               
-##  [5] "ex2.1"                "ex2.2"                "ex3.1"                "ex4.1"               
-##  [9] "ex5.1"                "grades.distribution"  "grades.distribution2" "household.wa"        
-## [13] "kcbirth"              "kcpop"                "mtcars"               "mydt"                
-## [17] "mysvy"                "new.standard"         "nlines"               "out"                 
-## [21] "person.wa"            "pop"                  "pums"                 "rl"                  
-## [25] "rmds"                 "rrr"                  "start_dir"            "td"                  
-## [29] "temp1"                "temp2"                "temp3"                "temp4"               
-## [33] "temp5"                "wabirth"              "wapop"                "wiki"
+##  [1] "birth"                "births"               "deaths"               "est"                  "ex1.1"                "ex1.2"               
+##  [7] "ex2.1"                "ex2.2"                "ex3.1"                "ex4.1"                "ex5.1"                "grades.distribution" 
+## [13] "grades.distribution2" "household.wa"         "kcbirth"              "kcpop"                "mtcars"               "mydt"                
+## [19] "mysvy"                "new.standard"         "nlines"               "out"                  "person.wa"            "pop"                 
+## [25] "population"           "pums"                 "rl"                   "rmds"                 "rrr"                  "start_dir"           
+## [31] "td"                   "temp1"                "temp2"                "temp3"                "temp4"                "temp5"               
+## [37] "wabirth"              "wapop"                "wiki"                 "xwalk"
 ```
 
 To identify the class of the `birth` object and to confirm that our columns are present, we can type `str(birth)`
@@ -133,7 +131,7 @@ list_apde_data()
 ```
 
 ```
-## [1] "hys"   "birth" "bsk"
+## [1] "hys"   "birth"
 ```
 
 
