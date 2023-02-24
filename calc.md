@@ -40,7 +40,6 @@ There is no need to specify all of the arguments listed above. As you can see in
 
 ```r
 data(mtcars)
-mtcars = dtadmin(mtcars) #make it work with calc.dtsurvey
 calc(ph.data = mtcars, what = c("mpg"))[]
 ```
 
@@ -190,18 +189,18 @@ calc(ph.data = birth,
 ##     chi_race_eth8 chi_sex           variable     mean level     mean_se mean_lower mean_upper        rse
 ##  1:         White  Female birth_weight_grams 3340.295    NA    7.280580   3326.026   3354.565  0.2179622
 ##  2:         White    Male birth_weight_grams 3460.298    NA    7.489711   3445.618   3474.977  0.2164470
-##  3:      Hispanic    Male birth_weight_grams 3301.784    NA   14.310447   3273.736   3329.832  0.4334156
-##  4:         Asian    Male birth_weight_grams 3231.952    NA    9.784437   3212.775   3251.129  0.3027408
-##  5:      Hispanic  Female birth_weight_grams 3270.074    NA   13.703835   3243.215   3296.933  0.4190681
-##  6:         Black    Male birth_weight_grams 3306.213    NA   19.794051   3267.418   3345.009  0.5986925
-##  7:          AIAN  Female birth_weight_grams 3251.965    NA   79.070604   3096.989   3406.940  2.4314716
-##  8:      Multiple  Female birth_weight_grams 3251.312    NA   24.365976   3203.556   3299.069  0.7494198
-##  9:       Oth/unk  Female birth_weight_grams 3223.599    NA   30.670381   3163.487   3283.712  0.9514328
-## 10:         Asian  Female birth_weight_grams 3145.902    NA    9.419157   3127.441   3164.363  0.2994104
-## 11:      Multiple    Male birth_weight_grams 3369.178    NA   23.359494   3323.394   3414.962  0.6933292
-## 12:         Black  Female birth_weight_grams 3196.872    NA   18.683442   3160.253   3233.491  0.5844288
-## 13:          NHPI    Male birth_weight_grams 3444.178    NA   43.324387   3359.264   3529.092  1.2579021
-## 14:          NHPI  Female birth_weight_grams 3287.541    NA   49.322668   3190.871   3384.212  1.5002905
+##  3:      Hispanic  Female birth_weight_grams 3270.074    NA   13.703835   3243.215   3296.933  0.4190681
+##  4:      Hispanic    Male birth_weight_grams 3301.784    NA   14.310447   3273.736   3329.832  0.4334156
+##  5:      Multiple    Male birth_weight_grams 3369.178    NA   23.359494   3323.394   3414.962  0.6933292
+##  6:         Black  Female birth_weight_grams 3196.872    NA   18.683442   3160.253   3233.491  0.5844288
+##  7:         Asian    Male birth_weight_grams 3231.952    NA    9.784437   3212.775   3251.129  0.3027408
+##  8:         Black    Male birth_weight_grams 3306.213    NA   19.794051   3267.418   3345.009  0.5986925
+##  9:         Asian  Female birth_weight_grams 3145.902    NA    9.419157   3127.441   3164.363  0.2994104
+## 10:      Multiple  Female birth_weight_grams 3251.312    NA   24.365976   3203.556   3299.069  0.7494198
+## 11:       Oth/unk  Female birth_weight_grams 3223.599    NA   30.670381   3163.487   3283.712  0.9514328
+## 12:          NHPI    Male birth_weight_grams 3444.178    NA   43.324387   3359.264   3529.092  1.2579021
+## 13:          NHPI  Female birth_weight_grams 3287.541    NA   49.322668   3190.871   3384.212  1.5002905
+## 14:          AIAN  Female birth_weight_grams 3251.965    NA   79.070604   3096.989   3406.940  2.4314716
 ## 15:       Oth/unk    Male birth_weight_grams 3315.557    NA   33.357232   3250.178   3380.936  1.0060823
 ## 16:          AIAN    Male birth_weight_grams 3438.641    NA   84.306018   3273.404   3603.877  2.4517252
 ## 17:         White    <NA> birth_weight_grams 1873.500    NA 1321.500000 -14917.750  18664.750 70.5364291
@@ -242,14 +241,14 @@ calc(ph.data = birth,
 
 ```
 ##       level      variable denominator   obs numerator      rate   rate_se rate_lower rate_upper rate_per
-## 1:     AIAN chi_race_eth8       73701 73701       391   530.522  26.75857   480.5929   585.6077    1e+05
-## 2:    Asian chi_race_eth8       73701 73701     16886 22911.494 154.80599 22609.4981 23216.3131    1e+05
-## 3:    Black chi_race_eth8       73701 73701      6660  9036.512 105.60883  8831.6537  9245.6411    1e+05
-## 4: Hispanic chi_race_eth8       73701 73701      9587 13007.965 123.91123 12767.0314 13252.7538    1e+05
-## 5: Multiple chi_race_eth8       73701 73701      3098  4203.471  73.91714  4060.9678  4350.7475    1e+05
-## 6:     NHPI chi_race_eth8       73701 73701      1201  1629.557  46.63730  1540.6391  1723.5175    1e+05
-## 7:  Oth/unk chi_race_eth8       73701 73701      1376  1867.003  49.85932  1771.7604  1967.2633    1e+05
-## 8:    White chi_race_eth8       73701 73701     34502 46813.476 183.80296 46453.4068 47173.8775    1e+05
+## 1:     AIAN chi_race_eth8       73701 73701       391   530.522  26.75857   480.5929   585.6077   100000
+## 2:    Asian chi_race_eth8       73701 73701     16886 22911.494 154.80599 22609.4981 23216.3131   100000
+## 3:    Black chi_race_eth8       73701 73701      6660  9036.512 105.60883  8831.6537  9245.6411   100000
+## 4: Hispanic chi_race_eth8       73701 73701      9587 13007.965 123.91123 12767.0314 13252.7538   100000
+## 5: Multiple chi_race_eth8       73701 73701      3098  4203.471  73.91714  4060.9678  4350.7475   100000
+## 6:     NHPI chi_race_eth8       73701 73701      1201  1629.557  46.63730  1540.6391  1723.5175   100000
+## 7:  Oth/unk chi_race_eth8       73701 73701      1376  1867.003  49.85932  1771.7604  1967.2633   100000
+## 8:    White chi_race_eth8       73701 73701     34502 46813.476 183.80296 46453.4068 47173.8775   100000
 ```
 
 **Number and proportion of missing gender by year**
@@ -265,13 +264,13 @@ calc(ph.data = birth,
 
 ```
 ##    chi_year variable   obs missing missing.prop  level
-## 1:     2017  chi_sex 25274       0   0.0000e+00 Female
-## 2:     2017  chi_sex 25274       0   0.0000e+00   Male
-## 3:     2018  chi_sex 24337       0   0.0000e+00   Male
-## 4:     2018  chi_sex 24337       0   0.0000e+00 Female
-## 5:     2019  chi_sex 24090       2   8.3022e-05 Female
-## 6:     2019  chi_sex 24090       2   8.3022e-05   Male
-## 7:     2019  chi_sex 24090       2   8.3022e-05   <NA>
+## 1:     2017  chi_sex 25274       0  0.000000000 Female
+## 2:     2017  chi_sex 25274       0  0.000000000   Male
+## 3:     2018  chi_sex 24337       0  0.000000000   Male
+## 4:     2018  chi_sex 24337       0  0.000000000 Female
+## 5:     2019  chi_sex 24090       2  0.000083022 Female
+## 6:     2019  chi_sex 24090       2  0.000083022   Male
+## 7:     2019  chi_sex 24090       2  0.000083022   <NA>
 ```
 
 ------------------------------------------------------------------------
@@ -284,7 +283,7 @@ Before using `calc()` with survey data, the user must survey set the data while 
 ```r
 library(survey)
 
-load("//phshare01/epe_share/WORK/surveys/ACS/PUMS_data/2019_1_year/prepped_R_files/2019_1_year_data.RData")
+load("//dphcifs/APDE-CDIP/ACS/PUMS_data/2019_1_year/prepped_R_files/2019_1_year_data.RData")
 
   pums <-     
     survey::svrepdesign(
@@ -298,7 +297,9 @@ load("//phshare01/epe_share/WORK/surveys/ACS/PUMS_data/2019_1_year/prepped_R_fil
       data = person.wa
     )
   
-  #New for version 1.0.0
+  # New for version 1.0.0
+  # This allows for the use of data.table syntax for data cleaning
+  # users who prefer dplyr syntax should review the srvyr package
   pums = dtsurvey::dtrepsurvey(pums)
 ```
 
@@ -437,25 +438,22 @@ mydt <- data.table(
   grades = as.factor(sample(c("A", "B", "C", "D"), 2000, replace = T)), 
   year = sample(2016:2021, 2000, replace = T))
 
-#New for version 1.0.0
-mydt = dtsurvey::dtadmin(mydt)
-
 mydt[]
 ```
 
 ```
-##       school grades year  _id
-##    1:  Alpha      A 2017    1
-##    2:  Delta      B 2019    2
-##    3:  Gamma      C 2017    3
-##    4:   Beta      A 2016    4
-##    5:  Delta      C 2018    5
-##   ---                        
-## 1996:  Alpha      C 2018 1996
-## 1997:   Beta      B 2021 1997
-## 1998:  Delta      C 2020 1998
-## 1999:  Delta      D 2019 1999
-## 2000:  Delta      D 2018 2000
+##       school grades year
+##    1:  Alpha      A 2017
+##    2:  Delta      B 2019
+##    3:  Gamma      C 2017
+##    4:   Beta      A 2016
+##    5:  Delta      C 2018
+##   ---                   
+## 1996:  Alpha      C 2018
+## 1997:   Beta      B 2021
+## 1998:  Delta      C 2020
+## 1999:  Delta      D 2019
+## 2000:  Delta      D 2018
 ```
 
 We see that we created a dataset of 2000 rows with grades in four schools between with 2016 and 2021.
@@ -496,7 +494,10 @@ set.seed(98121)
 mydt[, mywghts := sample(50:1300, 2000, replace = T)]
 
 # survey set the data
-mysvy <-dtsurvey::dtsurvey(data.table(mydt[, `_id` := NULL]), weight = 'mywghts')
+# This uses the dtsurvey package
+# similar logic applies for survey and srvyr package
+mydt[, `_id` := NULL] # remove id to make things play nice
+mysvy <-dtsurvey::dtsurvey(data.table(mydt), weight = 'mywghts')
 ```
 
 **Using the survey information, again calculate the proportion of A's and B's in the Alpha and Beta schools**
