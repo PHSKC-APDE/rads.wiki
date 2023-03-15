@@ -337,12 +337,12 @@ head(population)
 
 ```
 ##          pop geo_type  geo_id year age       gender                                                 race_eth geo_id_code
-## 1:  546.5617   region   North 2019  81 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           2
-## 2: 5998.8750   region Seattle 2019   7 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           3
-## 3: 7598.2149   region    East 2019  14 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
-## 4: 5822.5106   region    East 2019  66 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
-## 5: 8204.9609   region    East 2019  48 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
-## 6: 1837.0743   region   North 2019  54 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           2
+## 1: 17631.368   region Seattle 2019  27 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           3
+## 2:  2137.666   region   North 2019  30 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           2
+## 3:  9531.764   region    East 2019  31 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
+## 4:  1752.370   region   North 2019  43 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           2
+## 5:  8139.709   region    East 2019  48 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
+## 6:  6710.822   region Seattle 2019   3 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           3
 ```
 
 The key columns of interest are `pop`, `geo_id` (which has our regions), and `age`. The other columns are all constants, so let's just keep what we need.
@@ -355,12 +355,12 @@ head(population)
 
 ```
 ##     Region age       pop
-## 1:   North  81  546.5617
-## 2: Seattle   7 5998.8750
-## 3:    East  14 7598.2149
-## 4:    East  66 5822.5106
-## 5:    East  48 8204.9609
-## 6:   North  54 1837.0743
+## 1: Seattle  27 17631.368
+## 2:   North  30  2137.666
+## 3:    East  31  9531.764
+## 4:   North  43  1752.370
+## 5:    East  48  8139.709
+## 6: Seattle   3  6710.822
 ```
 
 Note that, unlike in the example above, we already have a complete population data set (ages 0 to 100) for each strata.
@@ -372,8 +372,8 @@ population[, .N, Region]
 
 ```
 ##     Region   N
-## 1:   North 101
-## 2: Seattle 101
+## 1: Seattle 101
+## 2:   North 101
 ## 3:    East 101
 ## 4:   South 101
 ```
@@ -395,12 +395,12 @@ head(deaths)
 
 ```
 ##    Region age count      pop
-## 1:   East   0    16 7185.194
-## 2:   East   1     1 7108.263
-## 3:   East   2     0 7328.129
-## 4:   East   3     2 7337.394
-## 5:   East   4     1 7237.943
-## 6:   East   5     0 8492.019
+## 1:   East   0    16 7124.286
+## 2:   East   1     1 7035.958
+## 3:   East   2     0 7251.116
+## 4:   East   3     2 7264.060
+## 5:   East   4     1 7165.172
+## 6:   East   5     0 8413.210
 ```
 
 ### STEP 4: Use [rads::age_standardize()](https://github.com/PHSKC-APDE/rads/wiki/age_standardize)
@@ -420,13 +420,13 @@ head(est)
 
 ```
 ##     Region count      pop crude.rate crude.lci crude.uci adj.rate adj.lci adj.uci                            reference_pop
-## 1:    East  2853 575166.5     496.03    477.99    514.57   512.10  493.22  531.58 2000 U.S. Std Population (11 age groups)
-## 2:   North  1095 135451.6     808.41    761.23    857.74   625.23  587.97  664.67 2000 U.S. Std Population (11 age groups)
-## 3: Seattle  3986 721376.6     552.55    535.53    569.98   531.67  514.96  548.91 2000 U.S. Std Population (11 age groups)
-## 4:   South  5447 802097.6     679.09    661.18    697.37   713.40  694.21  733.01 2000 U.S. Std Population (11 age groups)
+## 1:    East  2853 569761.7     500.74    482.53    519.45   516.39  497.36  536.04 2000 U.S. Std Population (11 age groups)
+## 2:   North  1095 135629.5     807.35    760.23    856.62   624.89  587.64  664.31 2000 U.S. Std Population (11 age groups)
+## 3: Seattle  3986 720915.0     552.91    535.88    570.34   531.95  515.24  549.20 2000 U.S. Std Population (11 age groups)
+## 4:   South  5447 807786.1     674.31    656.52    692.46   708.38  689.32  727.86 2000 U.S. Std Population (11 age groups)
 ```
 
-Here we see that the the **crude rate is lower** in South King County (679.09) compared to North King County (808.41). This flips the relationship we saw with the counts (5447 vs 1095), but does not account for differences in the population structure in the two regions. In contrast, the **adjusted rate is higher** in South King County (713.4) vs. North King County(625.23) .
+Here we see that the the **crude rate is lower** in South King County (674.31) compared to North King County (807.35). This flips the relationship we saw with the counts (5447 vs 1095), but does not account for differences in the population structure in the two regions. In contrast, the **adjusted rate is higher** in South King County (708.38) vs. North King County(624.89) .
 
 # Conclusion
 
