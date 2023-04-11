@@ -3,11 +3,11 @@
 
 # Introduction
 
-Many PHSKC metrics are simple counts or means/proportions/fractions. The `rads::calc()` function was created to calculate these metrics from survey and line-level data. However, there are certain metrics (e.g., [adolescent birth rate](https://kingcounty.gov/depts/health/data/community-health-indicators/washington-state-vital-statistics-birth.aspx?shortname=Adolescent%20birth%20rate)) and datasets (e.g., death, CHARS, etc.) where **true rates --** **with a population denominator** -- are of interest. Most of the time these rates need to be [age-adjusted](https://github.com/PHSKC-APDE/rads/wiki/age_standardize) and most of the time DOH and APDE adjust to the US 2000 Standard Population with 11 age groups (see `rads.data::population_reference_pop_11_age_groups`). The [rads package](https://github.com/PHSKC-APDE/rads/) has a suite of tools that were developed to facilitate these types of analyses. This vignette explains how to use these tools in **four steps**.
+Many PHSKC metrics are simple counts or means/proportions/fractions. The `rads::calc()` function was created to calculate these metrics from survey and line-level data. However, there are certain metrics and datasets (e.g., death & CHARS) where **true rates --** **with a population denominator** -- are of interest. Most of the time these rates need to be [age-adjusted](https://github.com/PHSKC-APDE/rads/wiki/age_standardize) and most of the time DOH and APDE adjust to the US 2000 Standard Population with 11 age groups (see `rads.data::population_reference_pop_11_age_groups`). The [rads package](https://github.com/PHSKC-APDE/rads/) has a suite of tools that were developed to facilitate these types of analyses. This vignette explains how to use these tools in **four steps**.
 
 # The four steps: an overview
 
-**STEP 1:** Create a **summary table of event counts** (deaths, hospitalizations, etc.) by single year age groups and the strata of interest. For example, part of your your table might look like this:
+**STEP 1:** Create a **summary table of event counts** (deaths, hospitalizations, etc.) **by single year age groups and strata** of interest. For example, part of your your table might look like this:
 
 | event_name | counts | age | year | region  |
 |:-----------|:-------|:----|:-----|:--------|
@@ -64,12 +64,11 @@ deaths <- get_data_death(cols = c('chi_age', 'chi_year', 'chi_geo_seattle',
                                   'underlying_cod_code'), 
                                year = c(2016:2020), 
                                kingco = T)
-deaths[, `_id` := NULL] # delete _id, a column created by / for the rads package 
 names(deaths) 
 ```
 
 ```
-## [1] "underlying_cod_code" "chi_age"             "chi_year"            "chi_geo_seattle"
+## [1] "chi_age"             "chi_year"            "chi_geo_seattle"     "underlying_cod_code"
 ```
 
 ```r
@@ -80,7 +79,7 @@ nrow(deaths) # should be ~65,000 based on apriori knowledge
 ## [1] 67260
 ```
 
-We see that the column names and the number of rows are what we expected. Now, let's identify the deaths from falls using the `rads::death_injury_matrix_count` function. To learn about this function, type `?death_injury_matrix_count` in your console or walk through the [death_functions wiki](https://github.com/PHSKC-APDE/rads/wiki/get_data). For now, just trust that this is the correct syntax:
+We see that the column names and the number of rows are what we expected. Now, let's identify the deaths from falls using the `rads::death_injury_matrix_count` function. To learn about this function, type `?death_injury_matrix_count` in your console or walk through the [death_functions wiki](https://github.com/PHSKC-APDE/rads/wiki). For now, just trust that this is the correct syntax:
 
 
 ```r
@@ -88,17 +87,19 @@ deaths <- death_injury_matrix_count(ph.data = deaths,
                                intent = "*", # all five intents
                                mechanism = "fall",
                                icdcol = 'underlying_cod_code',
-                               kingco = F) # False because already subset
+                               kingco = F, # False because already subset
+                               group_by = 'chi_age') 
 head(deaths[deaths >9]) # only display non-suppressed data
 ```
 
 ```
-##    mechanism        intent deaths chi_age chi_geo_seattle chi_year
-## 1:      Fall Unintentional     12      86           FALSE     2016
-## 2:      Fall Unintentional     10      86           FALSE     2018
-## 3:      Fall Unintentional     13      89           FALSE     2016
-## 4:      Fall Unintentional     12      91           FALSE     2016
-## 5:      Fall Unintentional     10      93           FALSE     2018
+##    mechanism        intent deaths chi_age
+## 1:      Fall Unintentional     10      55
+## 2:      Fall Unintentional     11      56
+## 3:      Fall Unintentional     12      61
+## 4:      Fall Unintentional     10      62
+## 5:      Fall Unintentional     13      63
+## 6:      Fall Unintentional     14      64
 ```
 
 Glancing at the output from the `death_injury_matrix_count` function, we see the that we have **aggregated** `deaths` by `chi_age` and stratified by `intent`. This is all we really need. Let's tidy our data set and rename the two essential columns at the same time:
@@ -111,11 +112,12 @@ head(deaths[count >9]) # only display non-suppressed data
 
 ```
 ##           intent age count
-## 1: Unintentional  86    12
-## 2: Unintentional  86    10
-## 3: Unintentional  89    13
-## 4: Unintentional  91    12
-## 5: Unintentional  93    10
+## 1: Unintentional  55    10
+## 2: Unintentional  56    11
+## 3: Unintentional  61    12
+## 4: Unintentional  62    10
+## 5: Unintentional  63    13
+## 6: Unintentional  64    14
 ```
 
 The table above confirms shows that we created a summary table of event (fall deaths) counts by age and intent. Congratulations, you've completed step 1.
@@ -133,13 +135,20 @@ head(population)
 ```
 
 ```
-##           pop geo_type      geo_id      year age       gender                                                 race_eth
-## 1:  25298.521       kc King County 2016-2020  86 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 2:   7463.793       kc King County 2016-2020  93 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 3:  87613.046       kc King County 2016-2020  68 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 4: 193406.487       kc King County 2016-2020  33 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 5: 141611.518       kc King County 2016-2020  43 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 6: 130725.965       kc King County 2016-2020   0 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+##           pop geo_type      geo_id      year age       gender
+## 1: 131855.803       kc King County 2016-2020   0 Female, Male
+## 2: 142310.268       kc King County 2016-2020  43 Female, Male
+## 3: 193885.671       kc King County 2016-2020  33 Female, Male
+## 4:  87325.243       kc King County 2016-2020  68 Female, Male
+## 5:   7474.077       kc King County 2016-2020  93 Female, Male
+## 6:  25414.877       kc King County 2016-2020  86 Female, Male
+##                                                    race_eth
+## 1: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 2: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 3: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 4: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 5: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 6: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
 ```
 
 The essential columns of interest are `pop` and `age`, so let's drop the other columns.
@@ -152,12 +161,12 @@ head(population)
 
 ```
 ##    age        pop
-## 1:  86  25298.521
-## 2:  93   7463.793
-## 3:  68  87613.046
-## 4:  33 193406.487
-## 5:  43 141611.518
-## 6:   0 130725.965
+## 1:   0 131855.803
+## 2:  43 142310.268
+## 3:  33 193885.671
+## 4:  68  87325.243
+## 5:  93   7474.077
+## 6:  86  25414.877
 ```
 
 Since we are interested in strata (i.e., `intent`), we will need a complete set of population data for each strata.
@@ -197,11 +206,12 @@ head(deaths[count > 9]) # only display non-suppressed data
 
 ```
 ##    age        intent count       pop
-## 1:  86 Unintentional    12 25298.521
-## 2:  86 Unintentional    10 25298.521
-## 3:  89 Unintentional    13 17258.566
-## 4:  91 Unintentional    12 11820.684
-## 5:  93 Unintentional    10  7463.793
+## 1:  55 Unintentional    10 150673.44
+## 2:  56 Unintentional    11 145840.61
+## 3:  61 Unintentional    12 129379.94
+## 4:  62 Unintentional    10 128243.03
+## 5:  63 Unintentional    13 122568.98
+## 6:  64 Unintentional    14  95319.47
 ```
 
 ### STEP 4: Use [rads::age_standardize()](https://github.com/PHSKC-APDE/rads/wiki/age_standardize)
@@ -222,12 +232,18 @@ head(est)
 ```
 
 ```
-##                    intent count      pop crude.rate crude.lci crude.uci adj.rate adj.lci adj.uci                            reference_pop
-## 1:               Homicide     0 92424975       0.00      0.00      0.00     0.00    0.00    0.04 2000 U.S. Std Population (11 age groups)
-## 2: Legal intervention/war     0 92424975       0.00      0.00      0.00     0.00    0.00    0.04 2000 U.S. Std Population (11 age groups)
-## 3:                Suicide    70 92424975       0.08      0.06      0.10     0.07    0.05    0.11 2000 U.S. Std Population (11 age groups)
-## 4:           Undetermined     9 92424975       0.01      0.00      0.02     0.01    0.00    0.05 2000 U.S. Std Population (11 age groups)
-## 5:          Unintentional  1209 92424975       1.31      1.24      1.38     1.10    1.04    1.18 2000 U.S. Std Population (11 age groups)
+##                    intent count      pop crude.rate crude.lci crude.uci adj.rate adj.lci adj.uci
+## 1:               Homicide     0 10974431       0.00      0.00      0.03     0.00    0.00    0.04
+## 2: Legal intervention/war     0 10974431       0.00      0.00      0.03     0.00    0.00    0.04
+## 3:                Suicide    70 10974431       0.64      0.50      0.81     0.61    0.47    0.78
+## 4:           Undetermined     9 10974431       0.08      0.04      0.16     0.08    0.04    0.16
+## 5:          Unintentional  1209 10974431      11.02     10.40     11.66    10.99   10.37   11.64
+##                               reference_pop
+## 1: 2000 U.S. Std Population (11 age groups)
+## 2: 2000 U.S. Std Population (11 age groups)
+## 3: 2000 U.S. Std Population (11 age groups)
+## 4: 2000 U.S. Std Population (11 age groups)
+## 5: 2000 U.S. Std Population (11 age groups)
 ```
 
 Here we see that the King County **crude** and **adjusted** fall death rates can differ substantially (e.g., Unintentional) or slightly (e.g., Undetermined). 
@@ -336,13 +352,20 @@ head(population)
 ```
 
 ```
-##          pop geo_type  geo_id year age       gender                                                 race_eth geo_id_code
-## 1: 17631.368   region Seattle 2019  27 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           3
-## 2:  2137.666   region   North 2019  30 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           2
-## 3:  9531.764   region    East 2019  31 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
-## 4:  1752.370   region   North 2019  43 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           2
-## 5:  8139.709   region    East 2019  48 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
-## 6:  6710.822   region Seattle 2019   3 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           3
+##          pop geo_type  geo_id year age       gender
+## 1:  9617.317   region    East 2019  31 Female, Male
+## 2: 17707.450   region Seattle 2019  27 Female, Male
+## 3:  1723.738   region   North 2019  43 Female, Male
+## 4:  8190.881   region    East 2019  48 Female, Male
+## 5:  7534.622   region    East 2019  14 Female, Male
+## 6:  5729.102   region    East 2019  66 Female, Male
+##                                                    race_eth geo_id_code
+## 1: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
+## 2: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           3
+## 3: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           2
+## 4: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
+## 5: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
+## 6: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
 ```
 
 The key columns of interest are `pop`, `geo_id` (which has our regions), and `age`. The other columns are all constants, so let's just keep what we need.
@@ -355,12 +378,12 @@ head(population)
 
 ```
 ##     Region age       pop
-## 1: Seattle  27 17631.368
-## 2:   North  30  2137.666
-## 3:    East  31  9531.764
-## 4:   North  43  1752.370
-## 5:    East  48  8139.709
-## 6: Seattle   3  6710.822
+## 1:    East  31  9617.317
+## 2: Seattle  27 17707.450
+## 3:   North  43  1723.738
+## 4:    East  48  8190.881
+## 5:    East  14  7534.622
+## 6:    East  66  5729.102
 ```
 
 Note that, unlike in the example above, we already have a complete population data set (ages 0 to 100) for each strata.
@@ -372,9 +395,9 @@ population[, .N, Region]
 
 ```
 ##     Region   N
-## 1: Seattle 101
-## 2:   North 101
-## 3:    East 101
+## 1:    East 101
+## 2: Seattle 101
+## 3:   North 101
 ## 4:   South 101
 ```
 
@@ -395,12 +418,12 @@ head(deaths)
 
 ```
 ##    Region age count      pop
-## 1:   East   0    16 7124.286
-## 2:   East   1     1 7035.958
-## 3:   East   2     0 7251.116
-## 4:   East   3     2 7264.060
-## 5:   East   4     1 7165.172
-## 6:   East   5     0 8413.210
+## 1:   East   0    16 7150.688
+## 2:   East   1     1 7018.036
+## 3:   East   2     0 7217.847
+## 4:   East   3     2 7215.894
+## 5:   East   4     1 7061.314
+## 6:   East   5     0 8389.604
 ```
 
 ### STEP 4: Use [rads::age_standardize()](https://github.com/PHSKC-APDE/rads/wiki/age_standardize)
@@ -419,14 +442,19 @@ head(est)
 ```
 
 ```
-##     Region count      pop crude.rate crude.lci crude.uci adj.rate adj.lci adj.uci                            reference_pop
-## 1:    East  2853 569761.7     500.74    482.53    519.45   516.39  497.36  536.04 2000 U.S. Std Population (11 age groups)
-## 2:   North  1095 135629.5     807.35    760.23    856.62   624.89  587.64  664.31 2000 U.S. Std Population (11 age groups)
-## 3: Seattle  3986 720915.0     552.91    535.88    570.34   531.95  515.24  549.20 2000 U.S. Std Population (11 age groups)
-## 4:   South  5447 807786.1     674.31    656.52    692.46   708.38  689.32  727.86 2000 U.S. Std Population (11 age groups)
+##     Region count      pop crude.rate crude.lci crude.uci adj.rate adj.lci adj.uci
+## 1:    East  2853 570568.9     500.03    481.85    518.72   517.25  498.19  536.93
+## 2:   North  1095 136125.9     804.40    757.46    853.50   625.86  588.59  665.32
+## 3: Seattle  3986 723214.3     551.15    534.17    568.53   531.22  514.54  548.45
+## 4:   South  5447 804672.4     676.92    659.06    695.14   708.09  689.04  727.56
+##                               reference_pop
+## 1: 2000 U.S. Std Population (11 age groups)
+## 2: 2000 U.S. Std Population (11 age groups)
+## 3: 2000 U.S. Std Population (11 age groups)
+## 4: 2000 U.S. Std Population (11 age groups)
 ```
 
-Here we see that the the **crude rate is lower** in South King County (674.31) compared to North King County (807.35). This flips the relationship we saw with the counts (5447 vs 1095), but does not account for differences in the population structure in the two regions. In contrast, the **adjusted rate is higher** in South King County (708.38) vs. North King County(624.89) .
+Here we see that the the **crude rate is lower** in South King County (676.92) compared to North King County (804.4). This flips the relationship we saw with the counts (5447 vs 1095), but does not account for differences in the population structure in the two regions. In contrast, the **adjusted rate is higher** in South King County (708.09) vs. North King County(625.86) .
 
 # Conclusion
 
