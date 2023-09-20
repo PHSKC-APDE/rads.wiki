@@ -136,12 +136,12 @@ head(population)
 
 ```
 ##           pop geo_type      geo_id      year age       gender                                                 race_eth
-## 1: 131855.803       kc King County 2016-2020   0 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 2: 142310.268       kc King County 2016-2020  43 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 3: 193885.671       kc King County 2016-2020  33 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 1: 126926.123       kc King County 2016-2020  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 2:  25414.877       kc King County 2016-2020  86 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 3:   7474.077       kc King County 2016-2020  93 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
 ## 4:  87325.243       kc King County 2016-2020  68 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 5:   7474.077       kc King County 2016-2020  93 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 6:  25414.877       kc King County 2016-2020  86 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 5: 131855.803       kc King County 2016-2020   0 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 6: 193885.671       kc King County 2016-2020  33 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
 ```
 
 The essential columns of interest are `pop` and `age`, so let's drop the other columns.
@@ -154,12 +154,12 @@ head(population)
 
 ```
 ##    age        pop
-## 1:   0 131855.803
-## 2:  43 142310.268
-## 3:  33 193885.671
+## 1:  18 126926.123
+## 2:  86  25414.877
+## 3:  93   7474.077
 ## 4:  68  87325.243
-## 5:  93   7474.077
-## 6:  86  25414.877
+## 5:   0 131855.803
+## 6:  33 193885.671
 ```
 
 Since we are interested in strata (i.e., `intent`), we will need a complete set of population data for each strata.
@@ -276,12 +276,12 @@ head(deaths)
 
 ```
 ##    age underlying_cod_code Region
-## 1:  25                F191   <NA>
-## 2:  65                I250   <NA>
-## 3:  51                F191   <NA>
-## 4:  62                J440   <NA>
-## 5:  76                I629   <NA>
-## 6:  92                A419   <NA>
+## 1:  65                J841   <NA>
+## 2:  36                C509   <NA>
+## 3:  73                C349   <NA>
+## 4:  86                I713   <NA>
+## 5:  93                G309   <NA>
+## 6:  66                C259   <NA>
 ```
 
 As you can see, there are few rows where the death data are missing a Region (due to a missing HRA). For simplicity sake, let's drop these rows.
@@ -301,12 +301,12 @@ head(deaths)
 
 ```
 ##    age Region count
-## 1:  83  South   133
-## 2:  78  South   108
-## 3:  63  South    77
-## 4:  75  South   112
-## 5:  62  South    80
-## 6:  49  South    27
+## 1:  97  South    62
+## 2:  93  South   112
+## 3:  78  South   108
+## 4:  95  South    80
+## 5:  66  South    94
+## 6:  83  South   133
 ```
 
 Finally, let's take a peak at the number of deaths by region:
@@ -341,11 +341,11 @@ head(population)
 ```
 ##          pop geo_type  geo_id year age       gender                                                 race_eth geo_id_code
 ## 1:  9617.317   region    East 2019  31 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
-## 2: 17707.450   region Seattle 2019  27 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           3
-## 3:  1723.738   region   North 2019  43 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           2
-## 4:  8190.881   region    East 2019  48 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
-## 5:  7534.622   region    East 2019  14 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
-## 6:  5729.102   region    East 2019  66 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
+## 2:  2155.107   region   North 2019  30 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           2
+## 3: 17707.450   region Seattle 2019  27 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           3
+## 4:  1723.738   region   North 2019  43 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           2
+## 5:  8190.881   region    East 2019  48 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
+## 6:  6742.962   region Seattle 2019   3 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           3
 ```
 
 The key columns of interest are `pop`, `geo_id` (which has our regions), and `age`. The other columns are all constants, so let's just keep what we need.
@@ -359,11 +359,11 @@ head(population)
 ```
 ##     Region age       pop
 ## 1:    East  31  9617.317
-## 2: Seattle  27 17707.450
-## 3:   North  43  1723.738
-## 4:    East  48  8190.881
-## 5:    East  14  7534.622
-## 6:    East  66  5729.102
+## 2:   North  30  2155.107
+## 3: Seattle  27 17707.450
+## 4:   North  43  1723.738
+## 5:    East  48  8190.881
+## 6: Seattle   3  6742.962
 ```
 
 Note that, unlike in the example above, we already have a complete population data set (ages 0 to 100) for each strata.
@@ -376,8 +376,8 @@ population[, .N, Region]
 ```
 ##     Region   N
 ## 1:    East 101
-## 2: Seattle 101
-## 3:   North 101
+## 2:   North 101
+## 3: Seattle 101
 ## 4:   South 101
 ```
 
