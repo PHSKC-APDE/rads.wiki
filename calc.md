@@ -187,19 +187,19 @@ calc(ph.data = birth,
 
 ```
 ##     chi_race_eth8 chi_sex           variable     mean level     mean_se mean_lower mean_upper        rse
-##  1:         Asian  Female birth_weight_grams 3145.902    NA    9.419157   3127.441   3164.363  0.2994104
-##  2:      Hispanic    Male birth_weight_grams 3301.784    NA   14.310447   3273.736   3329.832  0.4334156
-##  3:         White  Female birth_weight_grams 3340.295    NA    7.280580   3326.026   3354.565  0.2179622
-##  4:      Multiple    Male birth_weight_grams 3369.178    NA   23.359494   3323.394   3414.962  0.6933292
-##  5:         Black    Male birth_weight_grams 3306.213    NA   19.794051   3267.418   3345.009  0.5986925
-##  6:         Black  Female birth_weight_grams 3196.872    NA   18.683442   3160.253   3233.491  0.5844288
-##  7:         White    Male birth_weight_grams 3460.298    NA    7.489711   3445.618   3474.977  0.2164470
-##  8:         Asian    Male birth_weight_grams 3231.952    NA    9.784437   3212.775   3251.129  0.3027408
-##  9:      Multiple  Female birth_weight_grams 3251.312    NA   24.365976   3203.556   3299.069  0.7494198
-## 10:       Oth/unk    Male birth_weight_grams 3315.557    NA   33.357232   3250.178   3380.936  1.0060823
-## 11:      Hispanic  Female birth_weight_grams 3270.074    NA   13.703835   3243.215   3296.933  0.4190681
-## 12:          NHPI    Male birth_weight_grams 3444.178    NA   43.324387   3359.264   3529.092  1.2579021
-## 13:       Oth/unk  Female birth_weight_grams 3223.599    NA   30.670381   3163.487   3283.712  0.9514328
+##  1:       Oth/unk  Female birth_weight_grams 3223.599    NA   30.670381   3163.487   3283.712  0.9514328
+##  2:       Oth/unk    Male birth_weight_grams 3315.557    NA   33.357232   3250.178   3380.936  1.0060823
+##  3:         Black  Female birth_weight_grams 3196.872    NA   18.683442   3160.253   3233.491  0.5844288
+##  4:         White  Female birth_weight_grams 3340.295    NA    7.280580   3326.026   3354.565  0.2179622
+##  5:         White    Male birth_weight_grams 3460.298    NA    7.489711   3445.618   3474.977  0.2164470
+##  6:         Asian    Male birth_weight_grams 3231.952    NA    9.784437   3212.775   3251.129  0.3027408
+##  7:         Black    Male birth_weight_grams 3306.213    NA   19.794051   3267.418   3345.009  0.5986925
+##  8:         Asian  Female birth_weight_grams 3145.902    NA    9.419157   3127.441   3164.363  0.2994104
+##  9:      Hispanic    Male birth_weight_grams 3301.784    NA   14.310447   3273.736   3329.832  0.4334156
+## 10:      Multiple    Male birth_weight_grams 3369.178    NA   23.359494   3323.394   3414.962  0.6933292
+## 11:      Multiple  Female birth_weight_grams 3251.312    NA   24.365976   3203.556   3299.069  0.7494198
+## 12:      Hispanic  Female birth_weight_grams 3270.074    NA   13.703835   3243.215   3296.933  0.4190681
+## 13:          NHPI    Male birth_weight_grams 3444.178    NA   43.324387   3359.264   3529.092  1.2579021
 ## 14:          NHPI  Female birth_weight_grams 3287.541    NA   49.322668   3190.871   3384.212  1.5002905
 ## 15:          AIAN  Female birth_weight_grams 3251.965    NA   79.070604   3096.989   3406.940  2.4314716
 ## 16:         White    <NA> birth_weight_grams 1873.500    NA 1321.500000 -14917.750  18664.750 70.5364291
@@ -264,8 +264,8 @@ calc(ph.data = birth,
 
 ```
 ##    chi_year variable   obs missing missing.prop  level
-## 1:     2017  chi_sex 25274       0   0.0000e+00 Female
-## 2:     2017  chi_sex 25274       0   0.0000e+00   Male
+## 1:     2017  chi_sex 25274       0   0.0000e+00   Male
+## 2:     2017  chi_sex 25274       0   0.0000e+00 Female
 ## 3:     2018  chi_sex 24337       0   0.0000e+00   Male
 ## 4:     2018  chi_sex 24337       0   0.0000e+00 Female
 ## 5:     2019  chi_sex 24090       2   8.3022e-05 Female

@@ -276,12 +276,12 @@ head(deaths)
 
 ```
 ##    age underlying_cod_code Region
-## 1:  90                N201   <NA>
-## 2:  65                J841   <NA>
-## 3:  36                C509   <NA>
-## 4:  73                C349   <NA>
-## 5:  86                I713   <NA>
-## 6:  93                G309   <NA>
+## 1:  80                D471   <NA>
+## 2:  96                F019   <NA>
+## 3:  69                C259   <NA>
+## 4:  88                F019   <NA>
+## 5:  64                 W80   <NA>
+## 6:  48                J100   <NA>
 ```
 
 As you can see, there are few rows where the death data are missing a Region (due to a missing HRA). For simplicity sake, let's drop these rows.
@@ -301,12 +301,12 @@ head(deaths)
 
 ```
 ##    age Region count
-## 1:  66  South    94
-## 2:  89  South   133
-## 3:  83  South   133
-## 4:   0  South    50
-## 5:  88  South   128
-## 6:  63  South    77
+## 1:  63  South    77
+## 2:  97  South    62
+## 3:  93  South   112
+## 4:  78  South   108
+## 5:  95  South    80
+## 6:  60  South    75
 ```
 
 Finally, let's take a peak at the number of deaths by region:
