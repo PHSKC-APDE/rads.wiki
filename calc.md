@@ -197,13 +197,13 @@ calc(ph.data = birth,
 ##  8:         Asian    Male birth_weight_grams 3231.952    NA    9.784437   3212.775   3251.129  0.3027408
 ##  9:      Multiple  Female birth_weight_grams 3251.312    NA   24.365976   3203.556   3299.069  0.7494198
 ## 10:       Oth/unk    Male birth_weight_grams 3315.557    NA   33.357232   3250.178   3380.936  1.0060823
-## 11:       Oth/unk  Female birth_weight_grams 3223.599    NA   30.670381   3163.487   3283.712  0.9514328
-## 12:      Hispanic  Female birth_weight_grams 3270.074    NA   13.703835   3243.215   3296.933  0.4190681
-## 13:          NHPI  Female birth_weight_grams 3287.541    NA   49.322668   3190.871   3384.212  1.5002905
-## 14:          NHPI    Male birth_weight_grams 3444.178    NA   43.324387   3359.264   3529.092  1.2579021
+## 11:      Hispanic  Female birth_weight_grams 3270.074    NA   13.703835   3243.215   3296.933  0.4190681
+## 12:          NHPI    Male birth_weight_grams 3444.178    NA   43.324387   3359.264   3529.092  1.2579021
+## 13:       Oth/unk  Female birth_weight_grams 3223.599    NA   30.670381   3163.487   3283.712  0.9514328
+## 14:          NHPI  Female birth_weight_grams 3287.541    NA   49.322668   3190.871   3384.212  1.5002905
 ## 15:          AIAN  Female birth_weight_grams 3251.965    NA   79.070604   3096.989   3406.940  2.4314716
-## 16:          AIAN    Male birth_weight_grams 3438.641    NA   84.306018   3273.404   3603.877  2.4517252
-## 17:         White    <NA> birth_weight_grams 1873.500    NA 1321.500000 -14917.750  18664.750 70.5364291
+## 16:         White    <NA> birth_weight_grams 1873.500    NA 1321.500000 -14917.750  18664.750 70.5364291
+## 17:          AIAN    Male birth_weight_grams 3438.641    NA   84.306018   3273.404   3603.877  2.4517252
 ```
 
 **Proportion of 2017-2019 births among each race/eth group**
@@ -264,8 +264,8 @@ calc(ph.data = birth,
 
 ```
 ##    chi_year variable   obs missing missing.prop  level
-## 1:     2017  chi_sex 25274       0   0.0000e+00   Male
-## 2:     2017  chi_sex 25274       0   0.0000e+00 Female
+## 1:     2017  chi_sex 25274       0   0.0000e+00 Female
+## 2:     2017  chi_sex 25274       0   0.0000e+00   Male
 ## 3:     2018  chi_sex 24337       0   0.0000e+00   Male
 ## 4:     2018  chi_sex 24337       0   0.0000e+00 Female
 ## 5:     2019  chi_sex 24090       2   8.3022e-05 Female
