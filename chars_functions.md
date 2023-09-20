@@ -1,10 +1,3 @@
----
-title: "CHARS Functions"
-format: gfm
-prefer-html: false
-self-contained: true
-editor: visual
----
 
 # Introduction
 
