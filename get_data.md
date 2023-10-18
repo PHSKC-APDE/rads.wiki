@@ -14,7 +14,7 @@ Begin by loading the [`rads`](https://github.com/PHSKC-APDE/rads) package/librar
 library(rads)
 ```
 
-The analytic ready birth data is stored in on KCIT SQL Server 50 (`[PH_APDEStore].[final].[bir_wa]`). The `get_data_birth()` function will allow you to pull data from the SQL server with minimal fuss. To see the possible arguments that you can pass, use the `args()` function by typing the following:
+The analytic ready birth data is stored in on Azure Server 16 (`[birth].[final_analytic]`). The `get_data_birth()` function will allow you to pull data from the SQL server with minimal fuss. To see the possible arguments that you can pass, use the `args()` function by typing the following:
 
 
 ```r
@@ -22,7 +22,8 @@ args(get_data_birth)
 ```
 
 ```
-## function (cols = NA, year = NA, kingco = T) 
+## function (cols = NA, year = NA, kingco = T, version = "final", 
+##     mykey = "hhsaw") 
 ## NULL
 ```
 
@@ -51,14 +52,11 @@ ls()
 ```
 
 ```
-##  [1] "birth"                "births"               "deaths"               "est"                  "ex1.1"                "ex1.2"               
-##  [7] "ex2.1"                "ex2.2"                "ex3.1"                "ex4.1"                "ex5.1"                "grades.distribution" 
-## [13] "grades.distribution2" "household.wa"         "kcbirth"              "kcpop"                "mtcars"               "mydt"                
-## [19] "mysvy"                "new.standard"         "nlines"               "out"                  "person.wa"            "pop"                 
-## [25] "population"           "pums"                 "pums2"                "rl"                   "rmds"                 "rrr"                 
-## [31] "start_dir"            "td"                   "temp1"                "temp2"                "temp3"                "temp4"               
-## [37] "temp5"                "test1"                "test2"                "wabirth"              "wapop"                "wiki"                
-## [43] "xwalk"
+##  [1] "birth"                "births"               "chars10"              "charsdt"              "deaths"               "est"                  "ex1.1"                "ex1.2"                "ex2.1"               
+## [10] "ex2.2"                "ex3.1"                "ex4.1"                "ex5.1"                "grades.distribution"  "grades.distribution2" "household.wa"         "kcbirth"              "kcpop"               
+## [19] "mtcars"               "mydt"                 "mysvy"                "new.standard"         "nlines"               "out"                  "person.wa"            "pop"                  "population"          
+## [28] "pums"                 "pums2"                "rl"                   "rmds"                 "rrr"                  "start_dir"            "td"                   "temp1"                "temp2"               
+## [37] "temp3"                "temp4"                "temp5"                "test1"                "test2"                "wabirth"              "wapop"                "wiki"                 "xwalk"
 ```
 
 To identify the class of the `birth` object and to confirm that our columns are present, we can type `str(birth)`
@@ -70,7 +68,7 @@ str(birth)
 
 ```
 ## Classes 'data.table' and 'data.frame':	86154 obs. of  2 variables:
-##  $ chi_geo_kc: Factor w/ 1 level "King County": NA NA NA NA NA NA NA NA NA NA ...
+##  $ chi_geo_kc: Factor w/ 1 level "King County": NA NA 1 1 NA NA 1 1 NA NA ...
 ##  $ chi_year  : int  2019 2019 2019 2019 2019 2019 2019 2019 2019 2019 ...
 ##  - attr(*, ".internal.selfref")=<externalptr>
 ```
@@ -94,13 +92,13 @@ head(birth)
 ```
 
 ```
-##    chi_geo_kc chi_year
-## 1:       <NA>     2019
-## 2:       <NA>     2019
-## 3:       <NA>     2019
-## 4:       <NA>     2019
-## 5:       <NA>     2019
-## 6:       <NA>     2019
+##     chi_geo_kc chi_year
+## 1:        <NA>     2019
+## 2:        <NA>     2019
+## 3: King County     2019
+## 4: King County     2019
+## 5:        <NA>     2019
+## 6:        <NA>     2019
 ```
 
 ## Save time by identifying columns of interest 

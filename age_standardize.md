@@ -13,9 +13,8 @@ list_ref_pop()[1:5]
 ```
 
 ```
-## [1] "2000 U.S. Std Population (11 age groups)"                       "2000 U.S. Std Population (18 age groups - Census P25-1130)"    
-## [3] "2000 U.S. Std Population (19 age groups - Census P25-1130)"     "2000 U.S. Std Population (single ages to 84 - Census P25-1130)"
-## [5] "2000 U.S. Std Population (single ages to 99 - Census P25-1130)"
+## [1] "2000 U.S. Std Population (11 age groups)"                       "2000 U.S. Std Population (18 age groups - Census P25-1130)"     "2000 U.S. Std Population (19 age groups - Census P25-1130)"    
+## [4] "2000 U.S. Std Population (single ages to 84 - Census P25-1130)" "2000 U.S. Std Population (single ages to 99 - Census P25-1130)"
 ```
 
 The first one is the default reference population used by APDE and WA DOH. Taking a peek behind the curtain shows that each reference standard is a simple table of age ranges with their corresponding populations. 
@@ -471,10 +470,10 @@ You quickly pull up [CHAT](https://www.doh.wa.gov/ForPublicHealthandHealthcarePr
 ##  7:  14 King County 12208.96
 ##  8:  15    WA State 44635.30
 ##  9:  19    WA State 47390.04
-## 10:  18    WA State 45951.20
-## 11:  13    WA State 46374.96
-## 12:  16    WA State 44581.08
-## 13:  17    WA State 43452.42
+## 10:  13    WA State 46374.96
+## 11:  17    WA State 43452.42
+## 12:  18    WA State 45951.20
+## 13:  16    WA State 44581.08
 ## 14:  14    WA State 46476.42
 ```
 

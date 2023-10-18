@@ -153,20 +153,13 @@ head(get_population(geo_type = c("hra"), group_by = c("geo_id"))[])
 ```
 
 ```
-##         pop geo_type                                                                                       geo_id year   age       gender
-## 1: 21183.65      hra                                                                                    Covington 2022 0-100 Female, Male
-## 2: 50771.96      hra Seattle - Central District, Chinatown-International District, Judkins, and North Beacon Hill 2022 0-100 Female, Male
-## 3: 48050.80      hra                                           Enumclaw, Black Diamond, and Southeast King County 2022 0-100 Female, Male
-## 4: 32325.58      hra                                                                                       Seatac 2022 0-100 Female, Male
-## 5: 33110.31      hra                                                                                  Kent - West 2022 0-100 Female, Male
-## 6: 44389.52      hra                                                                                  Kent - East 2022 0-100 Female, Male
-##                                                    race_eth geo_id_code
-## 1: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White          11
-## 2: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White          34
-## 3: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
-## 4: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White          18
-## 5: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White          13
-## 6: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White          14
+##         pop geo_type                                                                                       geo_id year   age       gender                                                 race_eth geo_id_code
+## 1: 63422.03      hra                                                                       Seattle - West Seattle 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White          32
+## 2: 44389.52      hra                                                                                  Kent - East 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White          14
+## 3: 33110.31      hra                                                                                  Kent - West 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White          13
+## 4: 48050.80      hra                                           Enumclaw, Black Diamond, and Southeast King County 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
+## 5: 32325.58      hra                                                                                       Seatac 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White          18
+## 6: 50771.96      hra Seattle - Central District, Chinatown-International District, Judkins, and North Beacon Hill 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White          34
 ```
 
 **King County Zip codes**
@@ -177,13 +170,13 @@ head(get_population(geo_type = c("zip"), group_by = c("geo_id"))[])
 ```
 
 ```
-##         pop geo_type geo_id year   age       gender                                                 race_eth
-## 1: 49718.95      zip  98042 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 2: 13398.45      zip  98077 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 3: 16440.64      zip  98065 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 4: 16165.71      zip  98045 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 5: 20783.07      zip  98177 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 6: 54830.36      zip  98115 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+##               pop geo_type geo_id year   age       gender                                                 race_eth
+## 1: 51626.47122785      zip  98133 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 2: 23266.45889805      zip  98022 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 3: 22417.98106043      zip  98112 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 4: 30037.19638569      zip  98027 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 5:     0.02132755      zip  98158 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 6: 34864.75609382      zip  98117 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
 ```
 
 **King County Census Tracts**
@@ -195,12 +188,12 @@ head(get_population(geo_type = c("tract"), group_by = c("geo_id"), ages = 18, ce
 
 ```
 ##         pop geo_type      geo_id year age       gender                                                 race_eth
-## 1: 58.47586    tract 53033027600 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 2: 73.03374    tract 53033028500 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 1: 41.83393    tract 53033004301 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 2: 51.54287    tract 53033023603 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
 ## 3: 96.24008    tract 53033030005 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 4: 41.83393    tract 53033004301 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 5: 51.54287    tract 53033023603 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 6: 61.28889    tract 53033025806 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 4: 61.28889    tract 53033025806 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 5: 24.66547    tract 53033008700 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 6: 26.18290    tract 53033023902 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
 ```
 
 **King County Census Block Groups**
@@ -212,12 +205,12 @@ head(get_population(geo_type = c("blkgrp"), group_by = c("geo_id"), ages = 18,ce
 
 ```
 ##          pop geo_type       geo_id year age       gender                                                 race_eth
-## 1: 13.081136   blkgrp 530330050001 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 2:  2.742543   blkgrp 530330081013 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 3: 14.747556   blkgrp 530330215001 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 4:  8.084004   blkgrp 530330262001 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 5: 22.269615   blkgrp 530330292033 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 6: 10.277826   blkgrp 530330293091 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 1: 16.376106   blkgrp 530330022001 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 2:  4.376080   blkgrp 530330046003 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 3: 12.547182   blkgrp 530330007004 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 4:  5.719396   blkgrp 530330065001 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 5: 24.204427   blkgrp 530330075011 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 6: 19.494452   blkgrp 530330078001 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
 ```
 
 **King County Census Blocks**
@@ -229,13 +222,13 @@ head(get_population(geo_type = c("blk"), group_by = c("geo_id"), ages = 18, cens
 ```
 
 ```
-##          pop geo_type          geo_id year age       gender                                                 race_eth
-## 1: 6.8021601      blk 530330044013006 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 2: 1.3603379      blk 530330304061003 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 3: 0.3372588      blk 530330219034005 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 4: 0.5101609      blk 530330067023005 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 5: 2.6412132      blk 530330245002001 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 6: 0.2567141      blk 530330297012001 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+##           pop geo_type          geo_id year age       gender                                                 race_eth
+## 1: 0.04020041      blk 530330027002021 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 2: 0.18539831      blk 530330109002021 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 3: 0.13783048      blk 530330208002002 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 4: 0.02277703      blk 530330077001006 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 5: 1.20859380      blk 530330255002002 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 6: 0.74549226      blk 530330009001018 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
 ```
 
 ### Other simple arguments
