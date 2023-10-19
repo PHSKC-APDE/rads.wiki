@@ -199,9 +199,9 @@ calc(ph.data = birth,
 ## 10:         Black    Male birth_weight_grams 3306.213    NA   19.794051   3267.418   3345.009  0.5986925
 ## 11:          NHPI  Female birth_weight_grams 3287.541    NA   49.322668   3190.871   3384.212  1.5002905
 ## 12:      Multiple  Female birth_weight_grams 3251.312    NA   24.365976   3203.556   3299.069  0.7494198
-## 13:          NHPI    Male birth_weight_grams 3444.178    NA   43.324387   3359.264   3529.092  1.2579021
-## 14:         White    <NA> birth_weight_grams 1873.500    NA 1321.500000 -14917.750  18664.750 70.5364291
-## 15:       Oth/unk    Male birth_weight_grams 3315.557    NA   33.357232   3250.178   3380.936  1.0060823
+## 13:       Oth/unk    Male birth_weight_grams 3315.557    NA   33.357232   3250.178   3380.936  1.0060823
+## 14:          NHPI    Male birth_weight_grams 3444.178    NA   43.324387   3359.264   3529.092  1.2579021
+## 15:         White    <NA> birth_weight_grams 1873.500    NA 1321.500000 -14917.750  18664.750 70.5364291
 ## 16:          AIAN  Female birth_weight_grams 3251.965    NA   79.070604   3096.989   3406.940  2.4314716
 ## 17:          AIAN    Male birth_weight_grams 3438.641    NA   84.306018   3273.404   3603.877  2.4517252
 ```
@@ -241,14 +241,14 @@ calc(ph.data = birth,
 
 ```
 ##       level      variable denominator   obs numerator      rate   rate_se rate_lower rate_upper rate_per
-## 1:     AIAN chi_race_eth8       73701 73701       391   530.522  26.75857   480.5929   585.6077   100000
-## 2:    Asian chi_race_eth8       73701 73701     16886 22911.494 154.80599 22609.4981 23216.3131   100000
-## 3:    Black chi_race_eth8       73701 73701      6660  9036.512 105.60883  8831.6537  9245.6411   100000
-## 4: Hispanic chi_race_eth8       73701 73701      9587 13007.965 123.91123 12767.0314 13252.7538   100000
-## 5: Multiple chi_race_eth8       73701 73701      3098  4203.471  73.91714  4060.9678  4350.7475   100000
-## 6:     NHPI chi_race_eth8       73701 73701      1201  1629.557  46.63730  1540.6391  1723.5175   100000
-## 7:  Oth/unk chi_race_eth8       73701 73701      1376  1867.003  49.85932  1771.7604  1967.2633   100000
-## 8:    White chi_race_eth8       73701 73701     34502 46813.476 183.80296 46453.4068 47173.8775   100000
+## 1:     AIAN chi_race_eth8       73701 73701       391   530.522  26.75857   480.5929   585.6077    1e+05
+## 2:    Asian chi_race_eth8       73701 73701     16886 22911.494 154.80599 22609.4981 23216.3131    1e+05
+## 3:    Black chi_race_eth8       73701 73701      6660  9036.512 105.60883  8831.6537  9245.6411    1e+05
+## 4: Hispanic chi_race_eth8       73701 73701      9587 13007.965 123.91123 12767.0314 13252.7538    1e+05
+## 5: Multiple chi_race_eth8       73701 73701      3098  4203.471  73.91714  4060.9678  4350.7475    1e+05
+## 6:     NHPI chi_race_eth8       73701 73701      1201  1629.557  46.63730  1540.6391  1723.5175    1e+05
+## 7:  Oth/unk chi_race_eth8       73701 73701      1376  1867.003  49.85932  1771.7604  1967.2633    1e+05
+## 8:    White chi_race_eth8       73701 73701     34502 46813.476 183.80296 46453.4068 47173.8775    1e+05
 ```
 
 **Number and proportion of missing gender by year**
@@ -264,13 +264,13 @@ calc(ph.data = birth,
 
 ```
 ##    chi_year variable   obs missing missing.prop  level
-## 1:     2017  chi_sex 25274       0  0.000000000 Female
-## 2:     2017  chi_sex 25274       0  0.000000000   Male
-## 3:     2018  chi_sex 24337       0  0.000000000 Female
-## 4:     2018  chi_sex 24337       0  0.000000000   Male
-## 5:     2019  chi_sex 24090       2  0.000083022 Female
-## 6:     2019  chi_sex 24090       2  0.000083022   Male
-## 7:     2019  chi_sex 24090       2  0.000083022   <NA>
+## 1:     2017  chi_sex 25274       0   0.0000e+00 Female
+## 2:     2017  chi_sex 25274       0   0.0000e+00   Male
+## 3:     2018  chi_sex 24337       0   0.0000e+00   Male
+## 4:     2018  chi_sex 24337       0   0.0000e+00 Female
+## 5:     2019  chi_sex 24090       2   8.3022e-05 Female
+## 6:     2019  chi_sex 24090       2   8.3022e-05   Male
+## 7:     2019  chi_sex 24090       2   8.3022e-05   <NA>
 ```
 
 ------------------------------------------------------------------------

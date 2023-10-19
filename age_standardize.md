@@ -468,13 +468,13 @@ You quickly pull up [CHAT](https://www.doh.wa.gov/ForPublicHealthandHealthcarePr
 ##  5:  16 King County 11420.94
 ##  6:  17 King County 11565.07
 ##  7:  14 King County 12208.96
-##  8:  15    WA State 44635.30
-##  9:  19    WA State 47390.04
-## 10:  13    WA State 46374.96
-## 11:  17    WA State 43452.42
-## 12:  18    WA State 45951.20
+##  8:  18    WA State 45951.20
+##  9:  13    WA State 46374.96
+## 10:  14    WA State 46476.42
+## 11:  19    WA State 47390.04
+## 12:  15    WA State 44635.30
 ## 13:  16    WA State 44581.08
-## 14:  14    WA State 46476.42
+## 14:  17    WA State 43452.42
 ```
 
 **Merge population onto to birth counts**
