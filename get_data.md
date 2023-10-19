@@ -37,9 +37,9 @@ You can see that `get_data_birth` takes three possible arguments:
 
 3)  `kingco` \<\< a logical argument (i.e., `T` or `F` only, without quotes) denoting whether or not the data should be limited to King County. The default is King County only.
 
-4)  `version` \<\< a character vector. Either 'final' or 'stage'. The default is 'final'.
+4)  `version` \<\< a character vector (either 'final' or 'stage'). The default is 'final'.  
 
-5)  `mykey` \<\< a character vector. Identifies the keyring:: 'service' name that can be used to access the Health & Human Services Analytic Workspace (HHSAW). The default is 'hhsaw'.
+5)  `mykey` \<\< a character vector of length 1. Identifies the keyring:: 'service' name that can be used to access the Health & Human Services Analytic Workspace (HHSAW). The default is 'hhsaw'.
 
 Let's try the function to see how it works by loading the year and King County columns for WA State in 2019:
 
@@ -56,11 +56,21 @@ ls()
 ```
 
 ```
-##  [1] "birth"                "births"               "deaths"               "est"                  "ex1.1"                "ex1.2"                "ex2.1"                "ex2.2"                "ex3.1"               
-## [10] "ex4.1"                "ex5.1"                "grades.distribution"  "grades.distribution2" "household.wa"         "kcbirth"              "kcpop"                "mtcars"               "mydt"                
-## [19] "mysvy"                "new.standard"         "nlines"               "out"                  "person.wa"            "pop"                  "population"           "pums"                 "pums2"               
-## [28] "rl"                   "rmds"                 "rrr"                  "start_dir"            "td"                   "temp1"                "temp2"                "temp3"                "temp4"               
-## [37] "temp5"                "test1"                "test2"                "wabirth"              "wapop"                "wiki"                 "xwalk"
+##  [1] "birth"                "births"               "deaths"              
+##  [4] "est"                  "ex1.1"                "ex1.2"               
+##  [7] "ex2.1"                "ex2.2"                "ex3.1"               
+## [10] "ex4.1"                "ex5.1"                "grades.distribution" 
+## [13] "grades.distribution2" "household.wa"         "kcbirth"             
+## [16] "kcpop"                "mtcars"               "mydt"                
+## [19] "mysvy"                "new.standard"         "nlines"              
+## [22] "out"                  "person.wa"            "pop"                 
+## [25] "population"           "pums"                 "pums2"               
+## [28] "rl"                   "rmds"                 "rrr"                 
+## [31] "start_dir"            "td"                   "temp1"               
+## [34] "temp2"                "temp3"                "temp4"               
+## [37] "temp5"                "test1"                "test2"               
+## [40] "wabirth"              "wapop"                "wiki"                
+## [43] "xwalk"
 ```
 
 To identify the class of the `birth` object and to confirm that our columns are present, we can type `str(birth)`

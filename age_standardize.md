@@ -13,8 +13,11 @@ list_ref_pop()[1:5]
 ```
 
 ```
-## [1] "2000 U.S. Std Population (11 age groups)"                       "2000 U.S. Std Population (18 age groups - Census P25-1130)"     "2000 U.S. Std Population (19 age groups - Census P25-1130)"    
-## [4] "2000 U.S. Std Population (single ages to 84 - Census P25-1130)" "2000 U.S. Std Population (single ages to 99 - Census P25-1130)"
+## [1] "2000 U.S. Std Population (11 age groups)"                      
+## [2] "2000 U.S. Std Population (18 age groups - Census P25-1130)"    
+## [3] "2000 U.S. Std Population (19 age groups - Census P25-1130)"    
+## [4] "2000 U.S. Std Population (single ages to 84 - Census P25-1130)"
+## [5] "2000 U.S. Std Population (single ages to 99 - Census P25-1130)"
 ```
 
 The first one is the default reference population used by APDE and WA DOH. Taking a peek behind the curtain shows that each reference standard is a simple table of age ranges with their corresponding populations. 
@@ -116,8 +119,10 @@ age_standardize(ph.data = temp1,
 ```
 
 ```
-##    count    pop crude.rate crude.lci crude.uci adj.rate adj.lci adj.uci                            reference_pop
-## 1:   511 955000       0.54      0.49      0.58     0.52    0.47    0.57 2000 U.S. Std Population (11 age groups)
+##    count    pop crude.rate crude.lci crude.uci adj.rate adj.lci adj.uci
+## 1:   511 955000       0.54      0.49      0.58     0.52    0.47    0.57
+##                               reference_pop
+## 1: 2000 U.S. Std Population (11 age groups)
 ```
 *Does anything seem fishy? Think for a moment ...* 
 
@@ -168,8 +173,10 @@ ex1.1[]
 ```
 
 ```
-##    count  pop crude.rate crude.lci crude.uci adj.rate adj.lci adj.uci                            reference_pop
-## 1:   511 9550      53.51     48.97     58.35    51.93   47.19   57.05 2000 U.S. Std Population (11 age groups)
+##    count  pop crude.rate crude.lci crude.uci adj.rate adj.lci adj.uci
+## 1:   511 9550      53.51     48.97     58.35    51.93   47.19   57.05
+##                               reference_pop
+## 1: 2000 U.S. Std Population (11 age groups)
 ```
 Now that count, pop, and rates seem reasonable, let's see what happens if we change the reference population. We'll arbitrarily set the references population to the 36th in the list provided by `list_ref_pop()` (i.e., 'World (WHO 2000-2025) Std Million (single ages to 99)'). 
 
@@ -186,8 +193,10 @@ ex1.2[]
 ```
 
 ```
-##    count  pop crude.rate crude.lci crude.uci adj.rate adj.lci adj.uci                                         reference_pop
-## 1:   511 9550      53.51     48.97     58.35    53.34   48.81    58.2 World (WHO 2000-2025) Std Million (single ages to 99)
+##    count  pop crude.rate crude.lci crude.uci adj.rate adj.lci adj.uci
+## 1:   511 9550      53.51     48.97     58.35    53.34   48.81    58.2
+##                                            reference_pop
+## 1: World (WHO 2000-2025) Std Million (single ages to 99)
 ```
 As we'd expect, the crude rates are identical since the reference population is irrelevant for those calculations (53.51 vs 53.51). However, the age-standardized rates changed from 51.93 to 53.34. Remember, if you want to compare your age-adjusted rates to those published by other health jurisdictions, it's important that you use the same reference population.
 
@@ -231,8 +240,10 @@ ex2.1[]
 ```
 
 ```
-##    count    pop crude.rate crude.lci crude.uci adj.rate adj.lci adj.uci                            reference_pop
-## 1:  1333 115448      11.55     10.93     12.18    11.68   10.87   12.57 2000 U.S. Std Population (11 age groups)
+##    count    pop crude.rate crude.lci crude.uci adj.rate adj.lci adj.uci
+## 1:  1333 115448      11.55     10.93     12.18    11.68   10.87   12.57
+##                               reference_pop
+## 1: 2000 U.S. Std Population (11 age groups)
 ```
 In this case, the crude rate and age standardized rate are the same. This doesn't mean there is a mistake. Notice that the confidence intervals differ -- as would be expected. 
 
@@ -253,9 +264,12 @@ ex2.2[]
 ```
 
 ```
-##    gender count   pop crude.rate crude.lci crude.uci adj.rate adj.lci adj.uci                            reference_pop
-## 1:      F   731 60827      12.02     11.16     12.92    12.22   11.07   13.50 2000 U.S. Std Population (11 age groups)
-## 2:      M   602 54621      11.02     10.16     11.94    11.09    9.97   12.36 2000 U.S. Std Population (11 age groups)
+##    gender count   pop crude.rate crude.lci crude.uci adj.rate adj.lci adj.uci
+## 1:      F   731 60827      12.02     11.16     12.92    12.22   11.07   13.50
+## 2:      M   602 54621      11.02     10.16     11.94    11.09    9.97   12.36
+##                               reference_pop
+## 1: 2000 U.S. Std Population (11 age groups)
+## 2: 2000 U.S. Std Population (11 age groups)
 ```
 Here we see that the crude and age standardized rates are higher among females when compared to males. 
 
@@ -322,9 +336,12 @@ ex3.1[]
 ```
 
 ```
-##    gender count   pop crude.rate crude.lci crude.uci adj.rate adj.lci adj.uci            reference_pop
-## 1:      F   731 60827      12.02     11.16     12.92    12.02   11.15   12.95 stdpop column in `temp3`
-## 2:      M   602 54621      11.02     10.16     11.94    11.15   10.25   12.12 stdpop column in `temp3`
+##    gender count   pop crude.rate crude.lci crude.uci adj.rate adj.lci adj.uci
+## 1:      F   731 60827      12.02     11.16     12.92    12.02   11.15   12.95
+## 2:      M   602 54621      11.02     10.16     11.94    11.15   10.25   12.12
+##               reference_pop
+## 1: stdpop column in `temp3`
+## 2: stdpop column in `temp3`
 ```
 
 ***
@@ -468,13 +485,13 @@ You quickly pull up [CHAT](https://www.doh.wa.gov/ForPublicHealthandHealthcarePr
 ##  5:  16 King County 11420.94
 ##  6:  17 King County 11565.07
 ##  7:  14 King County 12208.96
-##  8:  18    WA State 45951.20
-##  9:  13    WA State 46374.96
-## 10:  14    WA State 46476.42
-## 11:  19    WA State 47390.04
-## 12:  15    WA State 44635.30
-## 13:  16    WA State 44581.08
-## 14:  17    WA State 43452.42
+##  8:  19    WA State 47390.04
+##  9:  17    WA State 43452.42
+## 10:  15    WA State 44635.30
+## 11:  13    WA State 46374.96
+## 12:  14    WA State 46476.42
+## 13:  18    WA State 45951.20
+## 14:  16    WA State 44581.08
 ```
 
 **Merge population onto to birth counts**
@@ -519,9 +536,12 @@ You quickly pull up [CHAT](https://www.doh.wa.gov/ForPublicHealthandHealthcarePr
 ```
 
 ```
-##            geo count       pop crude.rate crude.lci crude.uci adj.rate adj.lci adj.uci                                         reference_pop
-## 1: King County   420  84789.41       4.95      4.49      5.45     4.65    4.21    5.12 World (WHO 2000-2025) Std Million (single ages to 84)
-## 2:    WA State  2864 318861.42       8.98      8.66      9.32     8.77    8.45    9.10 World (WHO 2000-2025) Std Million (single ages to 84)
+##            geo count       pop crude.rate crude.lci crude.uci adj.rate adj.lci adj.uci
+## 1: King County   420  84789.41       4.95      4.49      5.45     4.65    4.21    5.12
+## 2:    WA State  2864 318861.42       8.98      8.66      9.32     8.77    8.45    9.10
+##                                            reference_pop
+## 1: World (WHO 2000-2025) Std Million (single ages to 84)
+## 2: World (WHO 2000-2025) Std Million (single ages to 84)
 ```
 According to your analysis, the crude King County teen birth rate is approximately half (4.95 / 8.98 = 0.551) of the WA State teen birth rate. This relationship remains largely unchanged after age-standardization  (4.65 / 8.77 = 0.53).
   

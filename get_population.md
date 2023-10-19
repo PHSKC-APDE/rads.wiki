@@ -72,8 +72,10 @@ get_population()[]
 ```
 
 ```
-##        pop geo_type      geo_id year   age       gender                                                 race_eth
-## 1: 2317700       kc King County 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+##        pop geo_type      geo_id year   age       gender
+## 1: 2317700       kc King County 2022 0-100 Female, Male
+##                                                    race_eth
+## 1: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
 ```
 
 ------------------------------------------------------------------------
@@ -94,8 +96,10 @@ get_population(geo_type = 'wa', round = TRUE)[]
 ```
 
 ```
-##        pop geo_type           geo_id year   age       gender                                                 race_eth geo_id_code
-## 1: 7864400       wa Washington State 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White          53
+##        pop geo_type           geo_id year   age       gender
+## 1: 7864400       wa Washington State 2022 0-100 Female, Male
+##                                                    race_eth geo_id_code
+## 1: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White          53
 ```
 
 **King County**
@@ -106,8 +110,10 @@ get_population(round = T)[]
 ```
 
 ```
-##        pop geo_type      geo_id year   age       gender                                                 race_eth
-## 1: 2317700       kc King County 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+##        pop geo_type      geo_id year   age       gender
+## 1: 2317700       kc King County 2022 0-100 Female, Male
+##                                                    race_eth
+## 1: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
 ```
 
 **King County Regions**
@@ -120,11 +126,16 @@ get_population(geo_type = c("region"),
 ```
 
 ```
-##       pop geo_type  geo_id year   age       gender                                                 race_eth geo_id_code
-## 1: 604181   region    East 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
-## 2: 813899   region   South 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           4
-## 3: 758964   region Seattle 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           3
-## 4: 140656   region   North 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           2
+##       pop geo_type  geo_id year   age       gender
+## 1: 604181   region    East 2022 0-100 Female, Male
+## 2: 813899   region   South 2022 0-100 Female, Male
+## 3: 758964   region Seattle 2022 0-100 Female, Male
+## 4: 140656   region   North 2022 0-100 Female, Male
+##                                                    race_eth geo_id_code
+## 1: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
+## 2: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           4
+## 3: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           3
+## 4: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           2
 ```
 
 **King County Regions with `round=FALSE`**
@@ -138,11 +149,16 @@ rads::get_population(geo_type = 'region',
 ```
 
 ```
-##         pop geo_type  geo_id year   age       gender                                                 race_eth geo_id_code
-## 1: 604181.4   region    East 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
-## 2: 813898.8   region   South 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           4
-## 3: 758963.9   region Seattle 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           3
-## 4: 140656.0   region   North 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           2
+##         pop geo_type  geo_id year   age       gender
+## 1: 604181.4   region    East 2022 0-100 Female, Male
+## 2: 813898.8   region   South 2022 0-100 Female, Male
+## 3: 758963.9   region Seattle 2022 0-100 Female, Male
+## 4: 140656.0   region   North 2022 0-100 Female, Male
+##                                                    race_eth geo_id_code
+## 1: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
+## 2: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           4
+## 3: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           3
+## 4: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           2
 ```
 
 **King County HRAs**
@@ -153,13 +169,20 @@ head(get_population(geo_type = c("hra"), group_by = c("geo_id"))[])
 ```
 
 ```
-##         pop geo_type                       geo_id year   age       gender                                                 race_eth geo_id_code
-## 1: 29001.89      hra               Kent - Central 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White          12
-## 2: 56679.95      hra             Kirkland - South 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White          51
-## 3: 39940.44      hra              Bellevue - West 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White          35
-## 4: 32060.63      hra Federal Way - North Corridor 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           7
-## 5: 11076.34      hra                       Vashon 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White          16
-## 6: 42598.79      hra      Bothell and Woodinville 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White          60
+##         pop geo_type                                                  geo_id year   age
+## 1: 40643.61      hra                                    Bellevue - Northeast 2022 0-100
+## 2: 40730.46      hra                                      Bellevue - Central 2022 0-100
+## 3: 34799.45      hra Seattle - South Beacon Hill, Georgetown, and South Park 2022 0-100
+## 4: 21183.65      hra                                               Covington 2022 0-100
+## 5: 60406.00      hra                                               Shoreline 2022 0-100
+## 6: 50169.19      hra                        Bear Creek and Greater Sammamish 2022 0-100
+##          gender                                                 race_eth geo_id_code
+## 1: Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White          40
+## 2: Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White          36
+## 3: Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White          30
+## 4: Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White          11
+## 5: Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White          61
+## 6: Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White          54
 ```
 
 **King County Zip codes**
@@ -170,13 +193,20 @@ head(get_population(geo_type = c("zip"), group_by = c("geo_id"))[])
 ```
 
 ```
-##         pop geo_type geo_id year   age       gender                                                 race_eth
-## 1: 49718.95      zip  98042 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 2: 13398.45      zip  98077 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 3: 16440.64      zip  98065 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 4: 16165.71      zip  98045 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 5: 20783.07      zip  98177 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 6: 54830.36      zip  98115 2022 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+##               pop geo_type geo_id year   age       gender
+## 1: 22417.98106043      zip  98112 2022 0-100 Female, Male
+## 2: 30037.19638569      zip  98027 2022 0-100 Female, Male
+## 3:     0.02132755      zip  98158 2022 0-100 Female, Male
+## 4: 20783.07191865      zip  98177 2022 0-100 Female, Male
+## 5: 54830.35670968      zip  98115 2022 0-100 Female, Male
+## 6: 49718.95253078      zip  98042 2022 0-100 Female, Male
+##                                                    race_eth
+## 1: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 2: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 3: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 4: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 5: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 6: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
 ```
 
 **King County Census Tracts**
@@ -187,13 +217,20 @@ head(get_population(geo_type = c("tract"), group_by = c("geo_id"), ages = 18, ce
 ```
 
 ```
-##         pop geo_type      geo_id year age       gender                                                 race_eth
-## 1: 61.28889    tract 53033025806 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 2: 51.54287    tract 53033023603 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 3: 26.18290    tract 53033023902 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 4: 41.83393    tract 53033004301 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 5: 96.24008    tract 53033030005 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 6: 24.66547    tract 53033008700 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+##         pop geo_type      geo_id year age       gender
+## 1: 41.83393    tract 53033004301 2022  18 Female, Male
+## 2: 13.67018    tract 53033008003 2022  18 Female, Male
+## 3: 24.66547    tract 53033008700 2022  18 Female, Male
+## 4: 73.03374    tract 53033028500 2022  18 Female, Male
+## 5: 51.54287    tract 53033023603 2022  18 Female, Male
+## 6: 61.28889    tract 53033025806 2022  18 Female, Male
+##                                                    race_eth
+## 1: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 2: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 3: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 4: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 5: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 6: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
 ```
 
 **King County Census Block Groups**
@@ -204,13 +241,20 @@ head(get_population(geo_type = c("blkgrp"), group_by = c("geo_id"), ages = 18,ce
 ```
 
 ```
-##          pop geo_type       geo_id year age       gender                                                 race_eth
-## 1: 13.081136   blkgrp 530330050001 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 2:  2.742543   blkgrp 530330081013 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 3: 14.747556   blkgrp 530330215001 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 4:  8.084004   blkgrp 530330262001 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 5: 22.269615   blkgrp 530330292033 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 6: 10.277826   blkgrp 530330293091 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+##          pop geo_type       geo_id year age       gender
+## 1:  2.462527   blkgrp 530330036022 2022  18 Female, Male
+## 2: 12.394188   blkgrp 530330042023 2022  18 Female, Male
+## 3: 11.403479   blkgrp 530330228023 2022  18 Female, Male
+## 4: 22.091688   blkgrp 530330296033 2022  18 Female, Male
+## 5: 15.078430   blkgrp 530330097024 2022  18 Female, Male
+## 6:  9.118830   blkgrp 530330103023 2022  18 Female, Male
+##                                                    race_eth
+## 1: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 2: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 3: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 4: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 5: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 6: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
 ```
 
 **King County Census Blocks**
@@ -222,13 +266,20 @@ head(get_population(geo_type = c("blk"), group_by = c("geo_id"), ages = 18, cens
 ```
 
 ```
-##           pop geo_type          geo_id year age       gender                                                 race_eth
-## 1: 0.55097080      blk 530330310002014 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 2: 0.04574168      blk 530330237011001 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 3: 0.18886083      blk 530330041022000 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 4: 5.61094826      blk 530330052013000 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 5: 6.67260219      blk 530330219031002 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 6: 0.75575223      blk 530330277013008 2022  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+##           pop geo_type          geo_id year age       gender
+## 1:  0.7605359      blk 530330254023018 2022  18 Female, Male
+## 2:  0.1063768      blk 530330322212009 2022  18 Female, Male
+## 3: 21.5900791      blk 530330294083001 2022  18 Female, Male
+## 4:  1.1119714      blk 530330317081012 2022  18 Female, Male
+## 5:  7.2927449      blk 530330290033004 2022  18 Female, Male
+## 6:  4.6526306      blk 530330219051002 2022  18 Female, Male
+##                                                    race_eth
+## 1: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 2: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 3: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 4: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 5: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 6: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
 ```
 
 ### Other simple arguments
@@ -241,8 +292,10 @@ get_population(years = 2017:2019)[]
 ```
 
 ```
-##        pop geo_type      geo_id      year   age       gender                                                 race_eth
-## 1: 6593269       kc King County 2017-2019 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+##        pop geo_type      geo_id      year   age       gender
+## 1: 6593269       kc King County 2017-2019 0-100 Female, Male
+##                                                    race_eth
+## 1: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
 ```
 
 **King County multiple years stratified**
@@ -254,10 +307,14 @@ get_population(years = 2017:2019,
 ```
 
 ```
-##        pop geo_type      geo_id year   age       gender                                                 race_eth
-## 1: 2160624       kc King County 2017 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 2: 2234581       kc King County 2019 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 3: 2198064       kc King County 2018 0-100 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+##        pop geo_type      geo_id year   age       gender
+## 1: 2160624       kc King County 2017 0-100 Female, Male
+## 2: 2234581       kc King County 2019 0-100 Female, Male
+## 3: 2198064       kc King County 2018 0-100 Female, Male
+##                                                    race_eth
+## 1: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 2: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 3: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
 ```
 
 **King County multiple ages combined**
@@ -268,8 +325,10 @@ get_population(ages = 65:70)[]
 ```
 
 ```
-##         pop geo_type      geo_id year   age       gender                                                 race_eth
-## 1: 127562.7       kc King County 2022 65-70 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+##         pop geo_type      geo_id year   age       gender
+## 1: 127562.7       kc King County 2022 65-70 Female, Male
+##                                                    race_eth
+## 1: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
 ```
 
 **King County multiple ages stratified**
@@ -280,13 +339,20 @@ get_population(ages = 65:70, group_by = "ages")[]
 ```
 
 ```
-##         pop geo_type      geo_id year age       gender                                                 race_eth
-## 1: 19021.57       kc King County 2022  68 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 2: 23769.82       kc King County 2022  66 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 3: 25441.42       kc King County 2022  65 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 4: 17518.13       kc King County 2022  69 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 5: 19263.77       kc King County 2022  70 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 6: 22548.02       kc King County 2022  67 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+##         pop geo_type      geo_id year age       gender
+## 1: 19021.57       kc King County 2022  68 Female, Male
+## 2: 23769.82       kc King County 2022  66 Female, Male
+## 3: 25441.42       kc King County 2022  65 Female, Male
+## 4: 17518.13       kc King County 2022  69 Female, Male
+## 5: 19263.77       kc King County 2022  70 Female, Male
+## 6: 22548.02       kc King County 2022  67 Female, Male
+##                                                    race_eth
+## 1: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 2: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 3: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 4: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 5: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 6: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
 ```
 
 **King County female only**
@@ -297,8 +363,10 @@ get_population(genders = "F")[]
 ```
 
 ```
-##        pop geo_type      geo_id year   age gender                                                 race_eth
-## 1: 1149276       kc King County 2022 0-100 Female AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+##        pop geo_type      geo_id year   age gender
+## 1: 1149276       kc King County 2022 0-100 Female
+##                                                    race_eth
+## 1: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
 ```
 
 **King County gender stratified**
@@ -309,9 +377,12 @@ get_population(group_by = "genders")[]
 ```
 
 ```
-##        pop geo_type      geo_id year   age gender                                                 race_eth
-## 1: 1168424       kc King County 2022 0-100   Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 2: 1149276       kc King County 2022 0-100 Female AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+##        pop geo_type      geo_id year   age gender
+## 1: 1168424       kc King County 2022 0-100   Male
+## 2: 1149276       kc King County 2022 0-100 Female
+##                                                    race_eth
+## 1: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 2: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
 ```
 
 **King County AIAN (not Hispanic)**
@@ -410,32 +481,58 @@ get_population(geo_type = "region",
 ```
 
 ```
-##           pop geo_type  geo_id year   age gender                                                 race_eth geo_id_code
-##  1:  67314.55   region   North 2019 0-100   Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           2
-##  2: 365622.39   region Seattle 2019 0-100   Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           3
-##  3: 344547.37   region Seattle 2017 0-100 Female AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           3
-##  4: 274982.55   region    East 2017 0-100 Female AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
-##  5: 357861.08   region Seattle 2018 0-100   Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           3
-##  6: 392519.12   region   South 2017 0-100   Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           4
-##  7: 399115.18   region   South 2018 0-100   Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           4
-##  8:  68811.32   region   North 2019 0-100 Female AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           2
-##  9:  65876.75   region   North 2018 0-100   Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           2
-## 10: 282024.51   region    East 2018 0-100   Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
-## 11: 389861.40   region   South 2017 0-100 Female AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           4
-## 12: 350226.78   region Seattle 2017 0-100   Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           3
-## 13: 279199.69   region    East 2018 0-100 Female AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
-## 14: 400099.14   region   South 2019 0-100 Female AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           4
-## 15:  64750.70   region   North 2017 0-100   Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           2
-## 16: 395539.42   region   South 2018 0-100 Female AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           4
-## 17: 351051.04   region Seattle 2018 0-100 Female AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           3
-## 18:  67395.89   region   North 2018 0-100 Female AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           2
-## 19: 357591.89   region Seattle 2019 0-100 Female AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           3
-## 20: 404573.25   region   South 2019 0-100   Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           4
-## 21: 286928.22   region    East 2019 0-100   Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
-## 22:  66448.40   region   North 2017 0-100 Female AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           2
-## 23: 277288.06   region    East 2017 0-100   Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
-## 24: 283640.64   region    East 2019 0-100 Female AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
-##           pop geo_type  geo_id year   age gender                                                 race_eth geo_id_code
+##           pop geo_type  geo_id year   age gender
+##  1:  67314.55   region   North 2019 0-100   Male
+##  2: 365622.39   region Seattle 2019 0-100   Male
+##  3: 344547.37   region Seattle 2017 0-100 Female
+##  4: 274982.55   region    East 2017 0-100 Female
+##  5: 357861.08   region Seattle 2018 0-100   Male
+##  6: 392519.12   region   South 2017 0-100   Male
+##  7: 399115.18   region   South 2018 0-100   Male
+##  8:  68811.32   region   North 2019 0-100 Female
+##  9:  65876.75   region   North 2018 0-100   Male
+## 10: 282024.51   region    East 2018 0-100   Male
+## 11: 389861.40   region   South 2017 0-100 Female
+## 12: 350226.78   region Seattle 2017 0-100   Male
+## 13: 279199.69   region    East 2018 0-100 Female
+## 14: 400099.14   region   South 2019 0-100 Female
+## 15:  64750.70   region   North 2017 0-100   Male
+## 16: 395539.42   region   South 2018 0-100 Female
+## 17: 351051.04   region Seattle 2018 0-100 Female
+## 18:  67395.89   region   North 2018 0-100 Female
+## 19: 357591.89   region Seattle 2019 0-100 Female
+## 20: 404573.25   region   South 2019 0-100   Male
+## 21: 286928.22   region    East 2019 0-100   Male
+## 22:  66448.40   region   North 2017 0-100 Female
+## 23: 277288.06   region    East 2017 0-100   Male
+## 24: 283640.64   region    East 2019 0-100 Female
+##           pop geo_type  geo_id year   age gender
+##                                                     race_eth geo_id_code
+##  1: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           2
+##  2: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           3
+##  3: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           3
+##  4: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
+##  5: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           3
+##  6: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           4
+##  7: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           4
+##  8: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           2
+##  9: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           2
+## 10: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
+## 11: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           4
+## 12: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           3
+## 13: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
+## 14: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           4
+## 15: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           2
+## 16: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           4
+## 17: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           3
+## 18: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           2
+## 19: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           3
+## 20: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           4
+## 21: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
+## 22: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           2
+## 23: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
+## 24: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
+##                                                     race_eth geo_id_code
 ```
 
 **King County regions stratified by year -- Female Hispanic and Asian-NH residents aged 16-25 only -- not rounded**
