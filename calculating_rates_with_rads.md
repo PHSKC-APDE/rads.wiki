@@ -135,20 +135,13 @@ head(population)
 ```
 
 ```
-##           pop geo_type      geo_id      year age       gender
-## 1: 126926.123       kc King County 2016-2020  18 Female, Male
-## 2:  25414.877       kc King County 2016-2020  86 Female, Male
-## 3:   7474.077       kc King County 2016-2020  93 Female, Male
-## 4:  87325.243       kc King County 2016-2020  68 Female, Male
-## 5: 131855.803       kc King County 2016-2020   0 Female, Male
-## 6: 193885.671       kc King County 2016-2020  33 Female, Male
-##                                                    race_eth
-## 1: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 2: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 3: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 4: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 5: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
-## 6: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+##           pop geo_type      geo_id      year age       gender                                                 race_eth
+## 1: 126926.123       kc King County 2016-2020  18 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 2:  25414.877       kc King County 2016-2020  86 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 3:   7474.077       kc King County 2016-2020  93 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 4:  87325.243       kc King County 2016-2020  68 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 5: 131855.803       kc King County 2016-2020   0 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
+## 6: 193885.671       kc King County 2016-2020  33 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White
 ```
 
 The essential columns of interest are `pop` and `age`, so let's drop the other columns.
@@ -232,18 +225,12 @@ head(est)
 ```
 
 ```
-##                    intent count      pop crude.rate crude.lci crude.uci adj.rate adj.lci
-## 1:               Homicide     0 10974431       0.00      0.00      0.03     0.00    0.00
-## 2: Legal intervention/war     0 10974431       0.00      0.00      0.03     0.00    0.00
-## 3:                Suicide    70 10974431       0.64      0.50      0.81     0.61    0.47
-## 4:           Undetermined     9 10974431       0.08      0.04      0.16     0.08    0.04
-## 5:          Unintentional  1209 10974431      11.02     10.40     11.66    10.99   10.37
-##    adj.uci                            reference_pop
-## 1:    0.04 2000 U.S. Std Population (11 age groups)
-## 2:    0.04 2000 U.S. Std Population (11 age groups)
-## 3:    0.78 2000 U.S. Std Population (11 age groups)
-## 4:    0.16 2000 U.S. Std Population (11 age groups)
-## 5:   11.64 2000 U.S. Std Population (11 age groups)
+##                    intent count      pop crude.rate crude.lci crude.uci adj.rate adj.lci adj.uci                            reference_pop
+## 1:               Homicide     0 10974431       0.00      0.00      0.03     0.00    0.00    0.04 2000 U.S. Std Population (11 age groups)
+## 2: Legal intervention/war     0 10974431       0.00      0.00      0.03     0.00    0.00    0.04 2000 U.S. Std Population (11 age groups)
+## 3:                Suicide    70 10974431       0.64      0.50      0.81     0.61    0.47    0.78 2000 U.S. Std Population (11 age groups)
+## 4:           Undetermined     9 10974431       0.08      0.04      0.16     0.08    0.04    0.16 2000 U.S. Std Population (11 age groups)
+## 5:          Unintentional  1209 10974431      11.02     10.40     11.66    10.99   10.37   11.64 2000 U.S. Std Population (11 age groups)
 ```
 
 Here we see that the King County **crude** and **adjusted** fall death rates can differ substantially (e.g., Unintentional) or slightly (e.g., Undetermined). 
@@ -289,12 +276,12 @@ head(deaths)
 
 ```
 ##    age underlying_cod_code Region
-## 1:  36                C109   <NA>
-## 2:  54                K703   <NA>
-## 3:  71                C959   <NA>
-## 4:  63                C349   <NA>
-## 5:  79                J841   <NA>
-## 6:  48                K631   <NA>
+## 1:  76                I250   <NA>
+## 2:  46                K703   <NA>
+## 3:  65                 N10   <NA>
+## 4:  25                F191   <NA>
+## 5:  28                K703   <NA>
+## 6:  36                F191   <NA>
 ```
 
 As you can see, there are few rows where the death data are missing a Region (due to a missing HRA). For simplicity sake, let's drop these rows.
@@ -314,12 +301,12 @@ head(deaths)
 
 ```
 ##    age Region count
-## 1:   0  South    50
-## 2:  82  South   123
-## 3:  38  South    14
-## 4:  30  South    14
-## 5:  95  South    80
-## 6:  59  South    58
+## 1:  61  South    64
+## 2:  70  South    99
+## 3:  82  South   123
+## 4:  56  South    44
+## 5:  83  South   133
+## 6:  98  South    33
 ```
 
 Finally, let's take a peak at the number of deaths by region:
@@ -352,20 +339,13 @@ head(population)
 ```
 
 ```
-##          pop geo_type  geo_id year age       gender
-## 1:  9617.317   region    East 2019  31 Female, Male
-## 2:  2155.107   region   North 2019  30 Female, Male
-## 3: 17707.450   region Seattle 2019  27 Female, Male
-## 4:  1723.738   region   North 2019  43 Female, Male
-## 5:  8190.881   region    East 2019  48 Female, Male
-## 6:  6742.962   region Seattle 2019   3 Female, Male
-##                                                    race_eth geo_id_code
-## 1: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
-## 2: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           2
-## 3: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           3
-## 4: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           2
-## 5: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
-## 6: AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           3
+##          pop geo_type  geo_id year age       gender                                                 race_eth geo_id_code
+## 1:  9617.317   region    East 2019  31 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
+## 2:  2155.107   region   North 2019  30 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           2
+## 3: 17707.450   region Seattle 2019  27 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           3
+## 4:  1723.738   region   North 2019  43 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           2
+## 5:  8190.881   region    East 2019  48 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           1
+## 6:  6742.962   region Seattle 2019   3 Female, Male AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White           3
 ```
 
 The key columns of interest are `pop`, `geo_id` (which has our regions), and `age`. The other columns are all constants, so let's just keep what we need.
@@ -442,16 +422,11 @@ head(est)
 ```
 
 ```
-##     Region count      pop crude.rate crude.lci crude.uci adj.rate adj.lci adj.uci
-## 1:    East  2853 570568.9     500.03    481.85    518.72   517.25  498.19  536.93
-## 2:   North  1095 136125.9     804.40    757.46    853.50   625.86  588.59  665.32
-## 3: Seattle  3986 723214.3     551.15    534.17    568.53   531.22  514.54  548.45
-## 4:   South  5207 804672.4     647.10    629.64    664.92   677.37  658.74  696.42
-##                               reference_pop
-## 1: 2000 U.S. Std Population (11 age groups)
-## 2: 2000 U.S. Std Population (11 age groups)
-## 3: 2000 U.S. Std Population (11 age groups)
-## 4: 2000 U.S. Std Population (11 age groups)
+##     Region count      pop crude.rate crude.lci crude.uci adj.rate adj.lci adj.uci                            reference_pop
+## 1:    East  2853 570568.9     500.03    481.85    518.72   517.25  498.19  536.93 2000 U.S. Std Population (11 age groups)
+## 2:   North  1095 136125.9     804.40    757.46    853.50   625.86  588.59  665.32 2000 U.S. Std Population (11 age groups)
+## 3: Seattle  3986 723214.3     551.15    534.17    568.53   531.22  514.54  548.45 2000 U.S. Std Population (11 age groups)
+## 4:   South  5207 804672.4     647.10    629.64    664.92   677.37  658.74  696.42 2000 U.S. Std Population (11 age groups)
 ```
 
 Here we see that the the **crude rate is lower** in South King County (647.1) compared to North King County (804.4). This flips the relationship we saw with the counts (5207 vs 1095), but does not account for differences in the population structure in the two regions. In contrast, the **adjusted rate is higher** in South King County (677.37) vs. North King County(625.86) .

@@ -56,20 +56,12 @@ ls()
 ```
 
 ```
-##  [1] "birth"                "births"               "deaths"              
-##  [4] "est"                  "ex1.1"                "ex1.2"               
-##  [7] "ex2.1"                "ex2.2"                "ex3.1"               
-## [10] "ex4.1"                "ex5.1"                "grades.distribution" 
-## [13] "grades.distribution2" "household.wa"         "kcbirth"             
-## [16] "kcpop"                "mtcars"               "mydt"                
-## [19] "mysvy"                "new.standard"         "nlines"              
-## [22] "out"                  "person.wa"            "pop"                 
-## [25] "population"           "pums"                 "pums2"               
-## [28] "rl"                   "rmds"                 "rrr"                 
-## [31] "start_dir"            "td"                   "temp1"               
-## [34] "temp2"                "temp3"                "temp4"               
-## [37] "temp5"                "test1"                "test2"               
-## [40] "wabirth"              "wapop"                "wiki"                
+##  [1] "birth"                "births"               "deaths"               "est"                  "ex1.1"                "ex1.2"                "ex2.1"               
+##  [8] "ex2.2"                "ex3.1"                "ex4.1"                "ex5.1"                "grades.distribution"  "grades.distribution2" "household.wa"        
+## [15] "kcbirth"              "kcpop"                "mtcars"               "mydt"                 "mysvy"                "new.standard"         "nlines"              
+## [22] "out"                  "person.wa"            "pop"                  "population"           "pums"                 "pums2"                "rl"                  
+## [29] "rmds"                 "rrr"                  "start_dir"            "td"                   "temp1"                "temp2"                "temp3"               
+## [36] "temp4"                "temp5"                "test1"                "test2"                "wabirth"              "wapop"                "wiki"                
 ## [43] "xwalk"
 ```
 
@@ -82,7 +74,7 @@ str(birth)
 
 ```
 ## Classes 'data.table' and 'data.frame':	86154 obs. of  2 variables:
-##  $ chi_geo_kc: Factor w/ 1 level "King County": NA NA 1 1 NA NA 1 1 NA NA ...
+##  $ chi_geo_kc: Factor w/ 1 level "King County": NA NA NA NA NA NA NA NA NA NA ...
 ##  $ chi_year  : int  2019 2019 2019 2019 2019 2019 2019 2019 2019 2019 ...
 ##  - attr(*, ".internal.selfref")=<externalptr>
 ```
@@ -106,13 +98,13 @@ head(birth)
 ```
 
 ```
-##     chi_geo_kc chi_year
-## 1:        <NA>     2019
-## 2:        <NA>     2019
-## 3: King County     2019
-## 4: King County     2019
-## 5:        <NA>     2019
-## 6:        <NA>     2019
+##    chi_geo_kc chi_year
+## 1:       <NA>     2019
+## 2:       <NA>     2019
+## 3:       <NA>     2019
+## 4:       <NA>     2019
+## 5:       <NA>     2019
+## 6:       <NA>     2019
 ```
 
 ## Save time by identifying columns of interest 
