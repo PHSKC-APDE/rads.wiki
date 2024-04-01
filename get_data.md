@@ -99,6 +99,7 @@ head(birth)
 
 ```
 ##    chi_geo_kc chi_year
+##        <fctr>    <int>
 ## 1:       <NA>     2019
 ## 2:       <NA>     2019
 ## 3:       <NA>     2019
@@ -116,13 +117,18 @@ head(list_dataset_columns('birth'))
 ```
 
 ```
-##              var.names analytic_ready
-## 1:  birth_cert_encrypt           TRUE
-## 2:     birth_cert_type           TRUE
-## 3:                 sex           TRUE
-## 4: date_of_birth_month           TRUE
-## 5:  date_of_birth_year           TRUE
-## 6:       time_of_birth           TRUE
+## Column names for 'birth' data are taken from all available years.
+```
+
+```
+##              var.names
+##                 <char>
+## 1:  birth_cert_encrypt
+## 2:     birth_cert_type
+## 3:                 sex
+## 4: date_of_birth_month
+## 5:  date_of_birth_year
+## 6:       time_of_birth
 ```
 
 ## Loading data with get_data()
