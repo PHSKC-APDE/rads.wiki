@@ -56,13 +56,13 @@ ls()
 ```
 
 ```
-##  [1] "birth"                "births"               "deaths"               "est"                  "ex1.1"                "ex1.2"                "ex2.1"               
-##  [8] "ex2.2"                "ex3.1"                "ex4.1"                "ex5.1"                "grades.distribution"  "grades.distribution2" "household.wa"        
-## [15] "kcbirth"              "kcpop"                "mtcars"               "mydt"                 "mysvy"                "new.standard"         "nlines"              
-## [22] "out"                  "person.wa"            "pop"                  "population"           "pums"                 "pums2"                "rl"                  
-## [29] "rmds"                 "rrr"                  "start_dir"            "td"                   "temp1"                "temp2"                "temp3"               
-## [36] "temp4"                "temp5"                "test1"                "test2"                "wabirth"              "wapop"                "wiki"                
-## [43] "xwalk"
+##  [1] "base"                 "birth"                "births"               "deaths"               "est"                  "ex1.1"                "ex1.2"               
+##  [8] "ex2.1"                "ex2.2"                "ex3.1"                "ex4.1"                "ex5.1"                "grades.distribution"  "grades.distribution2"
+## [15] "household.wa"         "kcbirth"              "kcpop"                "midat"                "mtcars"               "mydt"                 "mysvy"               
+## [22] "new.standard"         "nlines"               "nomi"                 "out"                  "person.wa"            "pop"                  "population"          
+## [29] "pums"                 "pums2"                "rl"                   "rmds"                 "rrr"                  "start_dir"            "td"                  
+## [36] "temp1"                "temp2"                "temp3"                "temp4"                "temp5"                "test1"                "test2"               
+## [43] "wabirth"              "wapop"                "wiki"                 "withmi"               "xwalk"
 ```
 
 To identify the class of the `birth` object and to confirm that our columns are present, we can type `str(birth)`

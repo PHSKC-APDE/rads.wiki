@@ -195,23 +195,23 @@ calc(ph.data = birth,
 ```
 ##     chi_race_eth8 chi_sex           variable     mean  level     mean_se mean_lower mean_upper        rse
 ##            <fctr>  <fctr>             <char>    <num> <lgcl>       <num>      <num>      <num>      <num>
-##  1:         White    Male birth_weight_grams 3460.298     NA    7.489711   3445.618   3474.977  0.2164470
-##  2:         Asian    Male birth_weight_grams 3231.952     NA    9.784437   3212.775   3251.129  0.3027408
-##  3:       Oth/unk  Female birth_weight_grams 3223.599     NA   30.670381   3163.487   3283.712  0.9514328
-##  4:       Oth/unk    Male birth_weight_grams 3315.557     NA   33.357232   3250.178   3380.936  1.0060823
-##  5:      Multiple  Female birth_weight_grams 3251.312     NA   24.365976   3203.556   3299.069  0.7494198
-##  6:      Hispanic    Male birth_weight_grams 3301.784     NA   14.310447   3273.736   3329.832  0.4334156
-##  7:         White  Female birth_weight_grams 3340.295     NA    7.280580   3326.026   3354.565  0.2179622
-##  8:         Black    Male birth_weight_grams 3306.213     NA   19.794051   3267.418   3345.009  0.5986925
-##  9:      Hispanic  Female birth_weight_grams 3270.074     NA   13.703835   3243.215   3296.933  0.4190681
-## 10:         Asian  Female birth_weight_grams 3145.902     NA    9.419157   3127.441   3164.363  0.2994104
+##  1:          AIAN  Female birth_weight_grams 3251.965     NA   79.070604   3096.989   3406.940  2.4314716
+##  2:          AIAN    Male birth_weight_grams 3438.641     NA   84.306018   3273.404   3603.877  2.4517252
+##  3:         Asian  Female birth_weight_grams 3145.902     NA    9.419157   3127.441   3164.363  0.2994104
+##  4:         Asian    Male birth_weight_grams 3231.952     NA    9.784437   3212.775   3251.129  0.3027408
+##  5:         Black  Female birth_weight_grams 3196.872     NA   18.683442   3160.253   3233.491  0.5844288
+##  6:         Black    Male birth_weight_grams 3306.213     NA   19.794051   3267.418   3345.009  0.5986925
+##  7:      Hispanic  Female birth_weight_grams 3270.074     NA   13.703835   3243.215   3296.933  0.4190681
+##  8:      Hispanic    Male birth_weight_grams 3301.784     NA   14.310447   3273.736   3329.832  0.4334156
+##  9:      Multiple  Female birth_weight_grams 3251.312     NA   24.365976   3203.556   3299.069  0.7494198
+## 10:      Multiple    Male birth_weight_grams 3369.178     NA   23.359494   3323.394   3414.962  0.6933292
 ## 11:          NHPI  Female birth_weight_grams 3287.541     NA   49.322668   3190.871   3384.212  1.5002905
-## 12:         Black  Female birth_weight_grams 3196.872     NA   18.683442   3160.253   3233.491  0.5844288
-## 13:      Multiple    Male birth_weight_grams 3369.178     NA   23.359494   3323.394   3414.962  0.6933292
-## 14:          NHPI    Male birth_weight_grams 3444.178     NA   43.324387   3359.264   3529.092  1.2579021
-## 15:          AIAN  Female birth_weight_grams 3251.965     NA   79.070604   3096.989   3406.940  2.4314716
-## 16:          AIAN    Male birth_weight_grams 3438.641     NA   84.306018   3273.404   3603.877  2.4517252
-## 17:         White    <NA> birth_weight_grams 1873.500     NA 1321.500000 -14917.750  18664.750 70.5364291
+## 12:          NHPI    Male birth_weight_grams 3444.178     NA   43.324387   3359.264   3529.092  1.2579021
+## 13:       Oth/unk  Female birth_weight_grams 3223.599     NA   30.670381   3163.487   3283.712  0.9514328
+## 14:       Oth/unk    Male birth_weight_grams 3315.557     NA   33.357232   3250.178   3380.936  1.0060823
+## 15:         White    <NA> birth_weight_grams 1873.500     NA 1321.500000 -14917.750  18664.750 70.5364291
+## 16:         White  Female birth_weight_grams 3340.295     NA    7.280580   3326.026   3354.565  0.2179622
+## 17:         White    Male birth_weight_grams 3460.298     NA    7.489711   3445.618   3474.977  0.2164470
 ```
 
 **Proportion of 2017-2019 births among each race/eth group**
@@ -275,13 +275,13 @@ calc(ph.data = birth,
 ```
 ##    chi_year variable   obs missing missing.prop  level
 ##       <int>   <char> <int>   <int>        <num> <fctr>
-## 1:     2017  chi_sex 25274       0   0.0000e+00   Male
-## 2:     2017  chi_sex 25274       0   0.0000e+00 Female
+## 1:     2017  chi_sex 25274       0   0.0000e+00 Female
+## 2:     2017  chi_sex 25274       0   0.0000e+00   Male
 ## 3:     2018  chi_sex 24337       0   0.0000e+00 Female
 ## 4:     2018  chi_sex 24337       0   0.0000e+00   Male
-## 5:     2019  chi_sex 24090       2   8.3022e-05   Male
+## 5:     2019  chi_sex 24090       2   8.3022e-05   <NA>
 ## 6:     2019  chi_sex 24090       2   8.3022e-05 Female
-## 7:     2019  chi_sex 24090       2   8.3022e-05   <NA>
+## 7:     2019  chi_sex 24090       2   8.3022e-05   Male
 ```
 
 ------------------------------------------------------------------------
@@ -474,8 +474,8 @@ calc(ph.data = pums,
 ```
 ##              disability variable     mean median numerator denominator   obs  level    mean_se mean_lower mean_upper       rse
 ##                  <fctr>   <char>    <num>  <num>     <int>       <int> <int> <lgcl>      <num>      <num>      <num>     <num>
-## 1:    With a disability     agep 56.32190     64    142658        2404  2404     NA 0.66249953   55.00323   57.64057 1.1762734
-## 2: Without a disability     agep 36.57783     38    727379       19102 19102     NA 0.06941677   36.43966   36.71600 0.1897783
+## 1: Without a disability     agep 36.57783     38    727379       19102 19102     NA 0.06941677   36.43966   36.71600 0.1897783
+## 2:    With a disability     agep 56.32190     64    142658        2404  2404     NA 0.66249953   55.00323   57.64057 1.1762734
 ```
 
 ------------------------------------------------------------------------
@@ -588,6 +588,70 @@ You'll note that using the survey design caused small changes in the results. Fo
 
 ------------------------------------------------------------------------
 
+## Example analyses with resampled data/multiple imputation
+
+There may be a few instances where a variable you want to compute some metrics using (multiple) imputed data. `calc` can work with these sorts of situations.
+
+The following code creates a fake survey of 100 people and then creates 10 different iterations of the survey with differing values of `v` (to represent the imputed variable).
+
+
+```r
+# Create some fake data
+library('data.table')
+base = data.table::data.table(id = 1:100, bin = sample(0:1, 100, T), psu = sample(1:3, 100, T), weight = runif(100, 0,2))
+base = dtsurvey::dtsurvey(base, psu = 'psu', weight = 'weight')
+midat = lapply(1:10, function(i){
+  r = data.table::copy(base)[, v := sample(1:3, 100, T)]
+})
+```
+
+To use the imputation version of calc, the ph.data argument must be an `imputationList` object. You can turn your list of plausible datasets into an `imputationList` via the `mitools::imputationList` function. You may need to install the `mitools` package for this to work.
+
+
+```r
+midat = mitools::imputationList(midat)
+class(midat)
+```
+
+```
+## [1] "imputationList"
+```
+
+Now that `midat` is the right type/class of object, you can pass it to the `calc` function as you would any other dataset. The slight exception is that the metrics argument must be explicitly specified. For fun, a version of the results from one imputation is also computed.
+
+
+```r
+withmi = calc(ph.data =midat, what = 'bin', by = 'v', metrics = 'mean', proportion = T)
+nomi = calc(ph.data = midat$imputations[[1]], what = 'bin', by = 'v')
+```
+
+
+Table: Results using MI combining methods
+
+|  v|variable |      mean|   mean_se| mean_lower| mean_upper|
+|--:|:--------|---------:|---------:|----------:|----------:|
+|  1|bin      | 0.5051381| 0.1390337|  0.2071490|  0.8031272|
+|  2|bin      | 0.5369530| 0.1380729|  0.2437939|  0.8301120|
+|  3|bin      | 0.5218571| 0.1491685|  0.2154041|  0.8283100|
+
+
+
+Table: Results of one iteration
+
+|  v|variable |      mean|   mean_se| mean_lower| mean_upper|
+|--:|:--------|---------:|---------:|----------:|----------:|
+|  1|bin      | 0.4273156| 0.0143969|  0.3653709|  0.4892602|
+|  2|bin      | 0.6505122| 0.0025634|  0.6394829|  0.6615416|
+|  3|bin      | 0.4560479| 0.0659792|  0.1721622|  0.7399336|
+
+Some additional notes:
+
+1.  If there is no variation (or imputation) in the `what` or `by` variables, you should get the same result as doing just one iteration.
+
+2.  The `proportion` argument is ignored when `ph.data` is an `imputationList` object. This is because the `proportion` argument governs what methods are used to create confidence intervals – and the special proportion methods are not currently implemented for imputed data estimates. As such, you may find confidence intervals that are outside the normal [0-1] constraints.
+
+------------------------------------------------------------------------
+
 ## Knowing is half the battle ... but only half
 
-You've been introduced to `calc()`, but you'll only become competent at using it by using it. Try it out with your favorite dataset. Use it to answer data requests. Play with it. Try to break it and, if you're successful, submit a [GitHub issue](https://github.com/PHSKC-APDE/rads/issues/new). Enjoy!
+You've been introduced to `calc()`, but you'll only become competent at using it by using it. Try it out with your favorite dataset. Play with it. Try to break it and, if you're successful, submit a [GitHub issue](https://github.com/PHSKC-APDE/rads/issues/new). Enjoy!
