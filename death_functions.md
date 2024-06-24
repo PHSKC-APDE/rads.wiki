@@ -10,8 +10,10 @@ analyses with relative ease.
 
 The core `rads` death functions are:
 
-- `get_data_death()`: easily download standardized death data from SQL
+- `get_data_death()`: easily download standardized death data from TSQL
   into R
+- `death_icd10_clean()`: clean and standardize ICD-10 codes for use with
+  `rads` death functions
 - `death_113_count()`: generate death counts for the CDC’s 113 Selected
   Causes of Death (PLUS COVID-19)
 - `death_130_count()`: generate death counts for the CDC’s 130 Selected
@@ -98,6 +100,62 @@ max(ex0$chi_age, na.rm = T) # check top coding
 
     [1] 100
 
+# death_icd10_clean()
+
+`death_icd10_clean()` is called upon by all of the `death_***_count()`
+functions, but can also be used as a standalone function for truly
+custom analyses. It takes a single argument:
+
+- `icdcol`: the name of a character vector of ICD-10 codes.
+
+The function can be used to clean any arbitrary vector of ICD-10 codes.
+Notice that it gives a warning, informing you that it cleaned the codes.
+
+``` r
+icd_codes <- c('G30.9', 'I25.1', 'I250', 'C349', 'U07-1', 'X44')
+cleaned_icd_codes <- death_icd10_clean(icd_codes)
+```
+
+    Warning in death_icd10_clean(icd_codes): 
+    ⚠ There is at least one row where `icdcol` contains a hyphen (-), period (.), 
+    space or some other non alpha-numeric character. These characters have been deleted, 
+    e.g., A85.2 will become A852. This is necessary because rads death functions expect
+    pure alpha numeric ICD codes.
+
+``` r
+print(cleaned_icd_codes)
+```
+
+    [1] "G309" "I251" "I250" "C349" "U071" "X440"
+
+The function can also be used within a data.table. Notice that this time
+it gives a different warning, informing you that it had to replace one
+of the values (i.e., ‘3X44’) with NA because it did not appear to be an
+ICD-10 code.
+
+``` r
+mydt <- data.table(icd_codes = c('G309', 'I251', 'I250', 'C349', 'U071', '3X44'))
+mydt[, cleaned_icd_codes := death_icd10_clean(icd_codes)]
+```
+
+    Warning in death_icd10_clean(icd_codes): 
+    ⚠  There is/are 1 value(s) in `icdcol` that do not follow the proper 
+    ICD pattern. All ICDs that do not begin with a letter and end with
+    a numeric have been replaced with NA.
+
+``` r
+head(mydt)
+```
+
+       icd_codes cleaned_icd_codes
+          <char>            <char>
+    1:      G309              G309
+    2:      I251              I251
+    3:      I250              I250
+    4:      C349              C349
+    5:      U071              U071
+    6:      3X44              <NA>
+
 # death_113_count()
 
 `death_113_count()` allows the user to get death counts following the
@@ -149,7 +207,7 @@ Please refer to the help file for more details.
 
 ### example \#1: Count 2020 deaths from COVID-19 or viral hepatitis
 
-Get the 2020 data from SQL
+Get the 2020 data from TSQL
 
 ``` r
 ex1 <- get_data_death(year = 2020, 
@@ -198,14 +256,11 @@ dt1 <- death_113_count(ph.data = ex1,
 |:-----------------|:--------|:-------|
 | All causes       | NA      | 14,353 |
 | COVID-19 (U07.1) | NA      | 969    |
-| Missing/Unknown  | NA      | 13,356 |
 | Viral hepatitis  | 14      | 28     |
 
 Glancing at the table above, you’ll see that you have the two causes of
-death of interest, PLUS the total of death from any cause (‘All causes’)
-PLUS any rows where the ICD code did not match the selected causes of
-death (‘Missing/Unknown’). *Missing/Unknown = All causes - Viral
-hepatitis - COVID-19.*
+death of interest, PLUS the total of death from any cause (‘All
+causes’)*.*
 
 We could have specified ‘Viral hepatitis’ using `causeids` rather than
 the `cause` text string for the same result. Also, we really can’t
@@ -222,12 +277,11 @@ dt1.alt <- death_113_count(ph.data = ex1,
 |:-----------------|:--------|:-------|
 | All causes       | NA      | 14,353 |
 | COVID-19 (U07.1) | NA      | 969    |
-| Missing/Unknown  | NA      | 13,356 |
 | Viral hepatitis  | 14      | 28     |
 
 ### example \#2: 2019 & 2020 top five causes of death in `death_113_count()`
 
-First, let’s get 2019 & 2020 data from SQL …
+First, let’s get 2019 & 2020 data from TSQL …
 
 ``` r
 ex2 <- get_data_death(year = 2019:2020, 
@@ -249,7 +303,7 @@ data.table
 dt113_19_20[cause.of.death != 'All causes', 
             rank := frank(-deaths), 
             by = 'chi_year']
-dt113_19_20 <- dt113_19_20[rank <=5 ]
+dt113_19_20 <- dt113_19_20[rank <= 5 ]
 setorder(dt113_19_20, chi_year, rank)
 ```
 
@@ -302,9 +356,11 @@ The table above tells us that, if everyone who died from COVID-19 in
 
 # death_130_count()
 
-`death_130()` and `death_130_count()` work in exactly the same way as
-`death_113()` and `death_113_count()` and will therefore not be
-described in detail.
+`death_130()` and `death_130_count()` are used for the [NCHS 130
+Selected Causes of Infant Death (Table
+C)](https://www.cdc.gov/nchs/data/dvs/Part9InstructionManual2020-508.pdf).
+They work in exactly the same way as `death_113()` and
+`death_113_count()` and will therefore not be described in detail.
 
 # death_injury_matrix_count()
 
@@ -367,7 +423,7 @@ Run death_injury_matrix_count and show the first six rows
 dt4 <- death_injury_matrix_count(ph.data = ex4, 
                                  intent = "*", 
                                  mechanism = "*",
-                                 kingco = FALSE, 
+                                 kingco = FALSE, # FALSE b/c already subset to KC when importing data
                                  group_by = 'chi_sex')[1:6]
 ```
 
@@ -380,12 +436,7 @@ dt4 <- death_injury_matrix_count(ph.data = ex4,
 | All injury | Suicide                | 69     | Female  |
 | All injury | Suicide                | 186    | Male    |
 
-Notice that you did not have to specify that you wanted the results
-stratified by sex. The function will automatically stratify by whatever
-extra columns are contained in `ph.data`. Be mindful of this and be sure
-that you submit `ph.data` with the minimum necessary number of columns.
-
-**Now, what happens if you set both intent & mechanism to “none”?** The
+**What happens if you set both intent & mechanism to “none”?** The
 function assumes you want the total injury related deaths (without
 regard to intent or mechanism).
 
@@ -731,4 +782,4 @@ If you’ve read through this vignette and the corresponding help files
 and are still confused, please feel free to reach out for assistance.
 You may have found a bug, who knows? Good luck!
 
-– *Updated by dcolombara, 2024-04-02*
+– *Updated by dcolombara, 2024-06-24*
