@@ -1,10 +1,9 @@
-# Leading Causes of Death
 
 ## **Six Steps to Identifying the Leading Causes of Death**
 
 ### Some important notes before we begin
 
--   The CDC’s [National Center for Health Statistics
+-   The CDC's [National Center for Health Statistics
     (NCHS)](https://www.cdc.gov/nchs/index.htm) collects death
     certificate data from state vital statistics offices. NCHS performs
     extensive quality assurance, codes the causes of death using the
@@ -69,7 +68,7 @@
         datasets, it is easiest to treat them as counts (infant deaths)
         and populations (live births) for use with
         `rads::age_standardize`. Age adjusting for a single age group
-        doesn’t make sense, so we use the crude results and confidence
+        doesn't make sense, so we use the crude results and confidence
         intervals.
 
 -   By default, [rads death
@@ -114,17 +113,20 @@ This protocol has six steps:
 
 ## (1) Set up R
 
-``` r
+::: cell
+``` {.r .cell-code}
 rm(list=ls())
 library(rads)
 library(data.table)
 ```
+:::
 
 ## (2) Get data
 
 ### Non-infant deaths (ages ≥ 1)
 
-``` r
+::: cell
+``` {.r .cell-code}
 death <- get_data_death(year = 2018:2022, 
                         cols = c('chi_geo_kc', 'chi_year', 'chi_sex', 
                                  'chi_age', 'underlying_cod_code'), 
@@ -133,10 +135,12 @@ death <- get_data_death(year = 2018:2022,
 # Non-infant deaths (will use NCHS 113 Selected Causes of Death)
 death <- death[chi_age != 0] 
 ```
+:::
 
 ### Infant deaths (ages \< 1)
 
-``` r
+::: cell
+``` {.r .cell-code}
 # Identify the files to import
 infdeath.files = list.files(path = "//dphcifs/APDE-CDIP/InfantDeath/raw/", 
                             pattern = "^InfantDeathF2[0-9][0-9][0-9]", 
@@ -178,10 +182,12 @@ infdeath <- lapply(
 # Append the list of infant mortality tables
 infdeath <- rbindlist(infdeath, use.names = TRUE)
 ```
+:::
 
 Tidy the infant mortality data you just imported
 
-``` r
+::: cell
+``` {.r .cell-code}
 # Generic string cleaning
 rads::string_clean(infdeath)
 
@@ -209,6 +215,7 @@ infdeath <- infdeath[chi_geo_kc == 'King County']
 infdeath[, c('residence_county_death', 'residence_county_birth', 
              'residence_state_death', 'residence_state_birth') := NULL]
 ```
+:::
 
 ### Reference tables
 
@@ -216,7 +223,8 @@ Get *reference tables* with `cause`, `causeid`, and `cause_category`
 values for infant and non-infant causes of death. These will be used to
 aggregate causes of death into more meaningful categories.
 
-``` r
+::: cell
+``` {.r .cell-code}
 # Categories of non-infant deaths
 death_groups <- rads.data::icd_nchs113causes_raw[, .(cause = leading.cause.group.alias, 
                                                      causeid, 
@@ -227,21 +235,28 @@ infdeath_groups <- rads.data::icd_nchs130causes_raw[, .(cause = leading.cause.gr
                                                         causeid, 
                                                         cause_category = cause.category)]
 ```
+:::
 
-Take a peek at one of the reference tables you just created …
+Take a peek at one of the reference tables you just created ...
 
-``` r
+::: cell
+``` {.r .cell-code}
 head(death_groups)
 ```
+:::
 
-                                     cause causeid     cause_category
-                                    <char>   <int>             <char>
-    1:               Salmonella infections       1 Infectious disease
-    2:           Shigellosis and amebiasis       2 Infectious disease
-    3: Certain other intestinal infections       3 Infectious disease
-    4:                        Tuberculosis       4 Infectious disease
-    5:                        Tuberculosis       5 Infectious disease
-    6:                      Whooping cough       6 Infectious disease
+:::: cell
+::: cell-output-display
+  cause                                   causeid cause_category
+  ------------------------------------- --------- --------------------
+  Salmonella infections                         1 Infectious disease
+  Shigellosis and amebiasis                     2 Infectious disease
+  Certain other intestinal infections           3 Infectious disease
+  Tuberculosis                                  4 Infectious disease
+  Tuberculosis                                  5 Infectious disease
+  Whooping cough                                6 Infectious disease
+:::
+::::
 
 As you can see with Tuberculosis in rows 4 & 5, multiple `causeid`s will
 sometimes be rolled up into one of the 58 `cause` values. Therefore the
@@ -252,7 +267,8 @@ categories.
 
 ### Non-infant deaths (ages ≥ 1)
 
-``` r
+::: cell
+``` {.r .cell-code}
 # Do not specify`cause` or `causeids` arguments in order to get all causes of death
 death_count <- death_113_count(
   ph.data = death, 
@@ -261,10 +277,12 @@ death_count <- death_113_count(
   kingco = TRUE 
 )
 ```
+:::
 
 Tidy the table of non-infant death counts
 
-``` r
+::: cell
+``` {.r .cell-code}
 # Ensure all rows have a causeid (will be missing when there was a zero count)
 death_count <- merge(death_count[, causeid := NULL], 
                      rads::death_113(), 
@@ -304,25 +322,33 @@ death_count <- death_count[ ,
                               cause, 
                               cause_category)]
 ```
+:::
 
 Take a peek at the tidied table of non-infant death counts
 
-``` r
+::: cell
+``` {.r .cell-code}
 head(death_count[deaths >= 10]) # suppress view
 ```
+:::
 
-         age gender      cause cause_category deaths
-       <int> <fctr>     <char>         <char>  <int>
-    1:     1 Female All causes     All causes     14
-    2:     1   Male All causes     All causes     13
-    3:     2   Male All causes     All causes     11
-    4:     7   Male All causes     All causes     11
-    5:    12   Male All causes     All causes     10
-    6:    13 Female All causes     All causes     10
+:::: cell
+::: cell-output-display
+    age gender   cause        cause_category     deaths
+  ----- -------- ------------ ---------------- --------
+      1 Female   All causes   All causes             14
+     13 Female   All causes   All causes             10
+     14 Female   All causes   All causes             13
+     15 Female   All causes   All causes             15
+     16 Female   All causes   All causes             10
+     17 Female   All causes   All causes             21
+:::
+::::
 
 ### Infant deaths (ages\< 1)
 
-``` r
+::: cell
+``` {.r .cell-code}
 # Do not specify`cause` or `causeids` arguments in order to get all causes of death
 infdeath_count <- death_130_count(
   ph.data = infdeath, 
@@ -331,10 +357,12 @@ infdeath_count <- death_130_count(
   kingco = TRUE 
 )
 ```
+:::
 
 Tidy the table of infant death counts
 
-``` r
+::: cell
+``` {.r .cell-code}
 # Ensure all rows have a causeid (will be missing when there was a zero count)
 infdeath_count <- merge(infdeath_count[, causeid := NULL], 
                      rads::death_130(), 
@@ -369,21 +397,28 @@ infdeath_count <- infdeath_count[ ,
                                     cause, 
                                     cause_category)]
 ```
+:::
 
 Take a peek at the tidied table of infant death counts
 
-``` r
+::: cell
+``` {.r .cell-code}
 head(infdeath_count[deaths >= 10]) # suppress view
 ```
+:::
 
-       gender                     cause cause_category deaths   age
-       <char>                    <char>         <char>  <int> <int>
-    1: Female                All causes     All causes    217     0
-    2:   Male                All causes     All causes    286     0
-    3: Female    Maternal complications          Other     11     0
-    4:   Male    Maternal complications          Other     38     0
-    5: Female Complications of placenta          Other     12     0
-    6:   Male Complications of placenta          Other     10     0
+:::: cell
+::: cell-output-display
+  gender   cause                       cause_category     deaths   age
+  -------- --------------------------- ---------------- -------- -----
+  Female   All causes                  All causes            217     0
+  Male     All causes                  All causes            286     0
+  Female   Maternal complications      Other                  11     0
+  Male     Maternal complications      Other                  38     0
+  Female   Complications of placenta   Other                  12     0
+  Male     Complications of placenta   Other                  10     0
+:::
+::::
 
 ## (4) Merge corresponding population onto the count data
 
@@ -392,7 +427,8 @@ head(infdeath_count[deaths >= 10]) # suppress view
 Be sure that your call to `rads::get_population` provides the same years
 and demographic strata that you have in your death counts!
 
-``` r
+::: cell
+``` {.r .cell-code}
 # Get population for the years and demographic strata corresponding to your death counts
 pop <- get_population(years = 2017:2021, ages = 1:100, group_by = c('genders', 'ages'))
 pop <- pop[, .(pop, age, gender)]
@@ -403,13 +439,15 @@ combo <- merge(death_count,
                by = c('age', 'gender'), 
                all.x= TRUE, all.y= TRUE)
 ```
+:::
 
 ### Infants (ages\< 1)
 
 Remember that the infant population should be the number of *live
 births*.
 
-``` r
+::: cell
+``` {.r .cell-code}
 # Get infant population from birth data - by sex
 infpop <- rads::get_data_birth(cols = c('chi_sex'), year = 2017:2022, kingco = T)
 infpop <- infpop[, .(pop = .N), .(gender = as.character(chi_sex))]
@@ -421,12 +459,14 @@ infcombo <- merge(infdeath_count,
                by = c('gender'), 
                all.x= TRUE, all.y= TRUE)
 ```
+:::
 
 ## (5) Calculate age standardized rates
 
 ### Non-infant deaths (ages ≥ 1)
 
-``` r
+::: cell
+``` {.r .cell-code}
 # Non-infant deaths are age standardized
 rates <- rads::age_standardize(
   ph.data = combo, 
@@ -444,33 +484,45 @@ rates <- rates[, .(gender,
                    rate_lower = adj.lci,
                    rate_upper = adj.uci)]
 ```
+:::
 
-Take a peek at the non-infant rates …
+Take a peek at the non-infant rates ...
 
-``` r
+::: cell
+``` {.r .cell-code}
 head(rates[count >= 10]) # suppress view
 ```
+:::
 
-       gender ranking     cause_category                               cause count
-       <char>   <int>             <char>                              <char> <num>
-    1: Female      NA         All causes                          All causes 34015
-    2: Female      NA Infectious disease                    COVID-19 (U07.1)   986
-    3: Female      NA Infectious disease Certain other intestinal infections   127
-    4: Female      NA Infectious disease                          Septicemia   297
-    5: Female      NA Infectious disease                     Viral hepatitis    47
-    6: Female      NA Infectious disease                         HIV disease    16
-         rate rate_lower rate_upper
-        <num>      <num>      <num>
-    1: 533.11     527.36     538.91
-    2:  15.45      14.49      16.47
-    3:   1.99       1.65       2.39
-    4:   4.70       4.18       5.29
-    5:   0.71       0.52       0.96
-    6:   0.25       0.14       0.42
+:::: cell
+::: cell-output-display
+  -------------------------------------------------------------------------------------------------------
+  gender     ranking cause_category   cause                      count     rate   rate_lower   rate_upper
+  -------- --------- ---------------- ------------------------ ------- -------- ------------ ------------
+  Female          NA All causes       All causes                 34015   530.13       524.44       535.87
+
+  Female          NA Infectious       COVID-19 (U07.1)             986    15.35        14.39        16.36
+                     disease                                                                 
+
+  Female          NA Infectious       Certain other intestinal     127     1.98         1.65         2.37
+                     disease          infections                                             
+
+  Female          NA Infectious       Septicemia                   297     4.67         4.15         5.25
+                     disease                                                                 
+
+  Female          NA Infectious       Viral hepatitis               47     0.71         0.52         0.96
+                     disease                                                                 
+
+  Female          NA Infectious       HIV disease                   16     0.25         0.14         0.42
+                     disease                                                                 
+  -------------------------------------------------------------------------------------------------------
+:::
+::::
 
 ### Infant deaths (ages\< 1)
 
-``` r
+::: cell
+``` {.r .cell-code}
 # Infant deaths are NOT age standardized because there is only one age
 infrates <- rads::age_standardize(
   ph.data = infcombo, 
@@ -489,35 +541,42 @@ infrates <- infrates[, .(gender,
                          rate_lower = crude.lci,
                          rate_upper = crude.uci)]
 ```
+:::
 
-Take a peek at the infant rates …
+Take a peek at the infant rates ...
 
-``` r
+::: cell
+``` {.r .cell-code}
 head(infrates[count >= 10]) # suppress view
 ```
+:::
 
-       gender ranking cause_category                      cause count  rate
-       <char>   <int>         <char>                     <char> <num> <num>
-    1: Female      NA     All causes                 All causes   217  3.08
-    2: Female      NA          Other     Maternal complications    11  0.16
-    3: Female      NA          Other  Complications of placenta    12  0.17
-    4: Female      NA          Other            Short gestation    16  0.23
-    5: Female      NA          Other Other perinatal conditions    14  0.20
-    6: Female      NA          Other   Congenital malformations    70  0.99
-       rate_lower rate_upper
-            <num>      <num>
-    1:       2.69       3.52
-    2:       0.08       0.28
-    3:       0.09       0.30
-    4:       0.13       0.37
-    5:       0.11       0.33
-    6:       0.78       1.26
+:::: cell
+::: cell-output-display
+  -------------------------------------------------------------------------------------------------------
+  gender     ranking cause_category   cause                        count   rate   rate_lower   rate_upper
+  -------- --------- ---------------- -------------------------- ------- ------ ------------ ------------
+  Female          NA All causes       All causes                     217   3.08         2.69         3.52
+
+  Female          NA Other            Maternal complications          11   0.16         0.08         0.28
+
+  Female          NA Other            Complications of placenta       12   0.17         0.09         0.30
+
+  Female          NA Other            Short gestation                 16   0.23         0.13         0.37
+
+  Female          NA Other            Other perinatal conditions      14   0.20         0.11         0.33
+
+  Female          NA Other            Congenital malformations        70   0.99         0.78         1.26
+  -------------------------------------------------------------------------------------------------------
+:::
+::::
 
 ## (6) Identify leading causes based on COUNTS (using random ties method)
 
 ### Non-infant deaths (ages ≥ 1)
 
-``` r
+::: cell
+``` {.r .cell-code}
 # Create ranking (minus one, because want 'All causes' to have a rank of zero)
 ranking <- rates[, ranking := frank(-count, ties.method = 'dense')-1, .(gender)]
 
@@ -527,38 +586,47 @@ ranking <- ranking[ranking %in% 0:10]
 # Sort the data by gender and ranking
 setorder(ranking, gender, ranking)
 ```
+:::
 
-View the top three leading causes of death by gender …
+View the top three leading causes of death by gender ...
 
-``` r
+::: cell
+``` {.r .cell-code}
 # Infant causes of death
 print(ranking[count >= 10, .SD[1:4], gender])
 ```
+:::
 
-       gender ranking  cause_category                  cause count   rate
-       <char>   <int>          <char>                 <char> <num>  <num>
-    1: Female       0      All causes             All causes 34015 533.11
-    2: Female       1 Chronic disease                 Cancer  7160 115.24
-    3: Female       2 Chronic disease          Heart disease  6079  92.64
-    4: Female       3 Chronic disease    Alzheimer's disease  3145  47.15
-    5:   Male       0      All causes             All causes 37058 765.71
-    6:   Male       1 Chronic disease          Heart disease  7889 166.16
-    7:   Male       2 Chronic disease                 Cancer  7549 152.35
-    8:   Male       3 Injury/violence Unintentional injuries  3482  62.30
-       rate_lower rate_upper
-            <num>      <num>
-    1:     527.36     538.91
-    2:     112.54     118.00
-    3:      90.29      95.05
-    4:      45.49      48.86
-    5:     757.70     773.80
-    6:     162.41     169.99
-    7:     148.82     155.94
-    8:      60.19      64.48
+:::: cell
+::: cell-output-display
+  --------------------------------------------------------------------------------------------------
+  gender     ranking cause_category    cause                count     rate   rate_lower   rate_upper
+  -------- --------- ----------------- ------------------ ------- -------- ------------ ------------
+  Female           0 All causes        All causes           34015   530.13       524.44       535.87
+
+  Female           1 Chronic disease   Cancer                7160   114.01       111.35       116.73
+
+  Female           2 Chronic disease   Heart disease         6079    92.46        90.13        94.85
+
+  Female           3 Chronic disease   Alzheimer's           3145    47.20        45.55        48.90
+                                       disease                                          
+
+  Male             0 All causes        All causes           37058   754.04       746.18       761.95
+
+  Male             1 Chronic disease   Heart disease         7889   163.34       159.66       167.08
+
+  Male             2 Chronic disease   Cancer                7549   150.37       146.91       153.90
+
+  Male             3 Injury/violence   Unintentional         3482    62.25        60.15        64.41
+                                       injuries                                         
+  --------------------------------------------------------------------------------------------------
+:::
+::::
 
 ### Infant deaths (ages\< 1)
 
-``` r
+::: cell
+``` {.r .cell-code}
 # Create ranking
 infranking <- infrates[, ranking := frank(-rate, ties.method = 'dense')-1, .(gender)]
 
@@ -568,35 +636,41 @@ infranking <- infranking[ranking %in% 0:10]
 # Sort the data by gender and ranking
 setorder(infranking, gender, ranking)
 ```
+:::
 
-View the top three leading causes of death by gender …
+View the top three leading causes of death by gender ...
 
-``` r
+::: cell
+``` {.r .cell-code}
 # Infant causes of death
 print(infranking[count >= 10, .SD[1:4], gender])
 ```
+:::
 
-       gender ranking cause_category                    cause count  rate
-       <char>   <int>         <char>                   <char> <num> <num>
-    1: Female       0     All causes               All causes   217  3.08
-    2: Female       1          Other Congenital malformations    70  0.99
-    3: Female       2          Other                     SIDS    28  0.40
-    4: Female       3          Other          Short gestation    16  0.23
-    5:   Male       0     All causes               All causes   286  3.90
-    6:   Male       1          Other Congenital malformations    63  0.86
-    7:   Male       2          Other   Maternal complications    38  0.52
-    8:   Male       3          Other          Short gestation    27  0.37
-       rate_lower rate_upper
-            <num>      <num>
-    1:       2.69       3.52
-    2:       0.78       1.26
-    3:       0.26       0.57
-    4:       0.13       0.37
-    5:       3.46       4.38
-    6:       0.66       1.10
-    7:       0.37       0.71
-    8:       0.24       0.54
+:::: cell
+::: cell-output-display
+  -------------------------------------------------------------------------------------------------------
+  gender     ranking cause_category   cause                        count   rate   rate_lower   rate_upper
+  -------- --------- ---------------- -------------------------- ------- ------ ------------ ------------
+  Female           0 All causes       All causes                     217   3.08         2.69         3.52
+
+  Female           1 Other            Congenital malformations        70   0.99         0.78         1.26
+
+  Female           2 Other            SIDS                            28   0.40         0.26         0.57
+
+  Female           3 Other            Short gestation                 16   0.23         0.13         0.37
+
+  Male             0 All causes       All causes                     286   3.90         3.46         4.38
+
+  Male             1 Other            Congenital malformations        63   0.86         0.66         1.10
+
+  Male             2 Other            Maternal complications          38   0.52         0.37         0.71
+
+  Male             3 Other            Short gestation                 27   0.37         0.24         0.54
+  -------------------------------------------------------------------------------------------------------
+:::
+::::
 
 ## :star2: Finished!
 
-– *Updated by dcolombara, 2024-03-01*
+-- *Updated March 06, 2025*
