@@ -142,16 +142,16 @@ head(dict, 10)
 
 | source      | varname | vartype   | values   | factor_labels | desc | notes | dict_updated |
 |:------------|:--------|:----------|:---------|:--------------|:-----|:------|:-------------|
-| sample_data | name    | character | Alicia   | NA            | NA   | NA    | 2024-08-05   |
-| sample_data | name    | character | Bianca   | NA            | NA   | NA    | 2024-08-05   |
-| sample_data | name    | character | Clarence | NA            | NA   | NA    | 2024-08-05   |
-| sample_data | name    | character | Dwane    | NA            | NA   | NA    | 2024-08-05   |
-| sample_data | name    | character | Eve      | NA            | NA   | NA    | 2024-08-05   |
-| sample_data | gender  | factor    | 1        | F             | NA   | NA    | 2024-08-05   |
-| sample_data | gender  | factor    | 2        | M             | NA   | NA    | 2024-08-05   |
-| sample_data | age     | integer   | 25       | NA            | NA   | NA    | 2024-08-05   |
-| sample_data | age     | integer   | 30       | NA            | NA   | NA    | 2024-08-05   |
-| sample_data | age     | integer   | 35       | NA            | NA   | NA    | 2024-08-05   |
+| sample_data | name    | character | Alicia   | NA            | NA   | NA    | 2025-03-06   |
+| sample_data | name    | character | Bianca   | NA            | NA   | NA    | 2025-03-06   |
+| sample_data | name    | character | Clarence | NA            | NA   | NA    | 2025-03-06   |
+| sample_data | name    | character | Dwane    | NA            | NA   | NA    | 2025-03-06   |
+| sample_data | name    | character | Eve      | NA            | NA   | NA    | 2025-03-06   |
+| sample_data | gender  | factor    | 1        | F             | NA   | NA    | 2025-03-06   |
+| sample_data | gender  | factor    | 2        | M             | NA   | NA    | 2025-03-06   |
+| sample_data | age     | integer   | 25       | NA            | NA   | NA    | 2025-03-06   |
+| sample_data | age     | integer   | 30       | NA            | NA   | NA    | 2025-03-06   |
+| sample_data | age     | integer   | 35       | NA            | NA   | NA    | 2025-03-06   |
 
 ### Suppressing sensitive information
 
@@ -165,18 +165,18 @@ dict_suppressed <- create_dictionary(ph.data = dt,
 head(dict_suppressed, 10)
 ```
 
-| source      | varname | vartype   | values       | factor_labels | desc | notes | dict_updated |
-|:------------|:--------|:----------|:-------------|:--------------|:-----|:------|:-------------|
-| sample_data | name    | character | *suppressed* | NA            | NA   | NA    | 2024-08-05   |
-| sample_data | gender  | factor    | 1            | F             | NA   | NA    | 2024-08-05   |
-| sample_data | gender  | factor    | 2            | M             | NA   | NA    | 2024-08-05   |
-| sample_data | age     | integer   | 25           | NA            | NA   | NA    | 2024-08-05   |
-| sample_data | age     | integer   | 30           | NA            | NA   | NA    | 2024-08-05   |
-| sample_data | age     | integer   | 35           | NA            | NA   | NA    | 2024-08-05   |
-| sample_data | age     | integer   | 40           | NA            | NA   | NA    | 2024-08-05   |
-| sample_data | age     | integer   | 45           | NA            | NA   | NA    | 2024-08-05   |
-| sample_data | score   | numeric   | 78.5         | NA            | NA   | NA    | 2024-08-05   |
-| sample_data | score   | numeric   | 85.5         | NA            | NA   | NA    | 2024-08-05   |
+| source | varname | vartype | values | factor_labels | desc | notes | dict_updated |
+|:---|:---|:---|:---|:---|:---|:---|:---|
+| sample_data | name | character | *suppressed* | NA | NA | NA | 2025-03-06 |
+| sample_data | gender | factor | 1 | F | NA | NA | 2025-03-06 |
+| sample_data | gender | factor | 2 | M | NA | NA | 2025-03-06 |
+| sample_data | age | integer | 25 | NA | NA | NA | 2025-03-06 |
+| sample_data | age | integer | 30 | NA | NA | NA | 2025-03-06 |
+| sample_data | age | integer | 35 | NA | NA | NA | 2025-03-06 |
+| sample_data | age | integer | 40 | NA | NA | NA | 2025-03-06 |
+| sample_data | age | integer | 45 | NA | NA | NA | 2025-03-06 |
+| sample_data | score | numeric | 78.5 | NA | NA | NA | 2025-03-06 |
+| sample_data | score | numeric | 85.5 | NA | NA | NA | 2025-03-06 |
 
 ### Incorporating reference information
 
@@ -200,16 +200,16 @@ dict_with_ref <- create_dictionary(ph.data = dt,
 head(dict_with_ref, 8)
 ```
 
-| source      | varname | vartype   | values   | factor_labels | desc         | notes                          | dict_updated |
-|:------------|:--------|:----------|:---------|:--------------|:-------------|:-------------------------------|:-------------|
-| sample_data | name    | character | Alicia   | NA            | Full name    | May contain special characters | 2024-08-05   |
-| sample_data | name    | character | Bianca   | NA            | Full name    | May contain special characters | 2024-08-05   |
-| sample_data | name    | character | Clarence | NA            | Full name    | May contain special characters | 2024-08-05   |
-| sample_data | name    | character | Dwane    | NA            | Full name    | May contain special characters | 2024-08-05   |
-| sample_data | name    | character | Eve      | NA            | Full name    | May contain special characters | 2024-08-05   |
-| sample_data | gender  | factor    | 1        | F             | Gender       | Binary classification          | 2024-08-05   |
-| sample_data | gender  | factor    | 2        | M             | Gender       | Binary classification          | 2024-08-05   |
-| sample_data | age     | integer   | 25       | NA            | Age in years | Rounded to nearest year        | 2024-08-05   |
+| source | varname | vartype | values | factor_labels | desc | notes | dict_updated |
+|:---|:---|:---|:---|:---|:---|:---|:---|
+| sample_data | name | character | Alicia | NA | Full name | May contain special characters | 2025-03-06 |
+| sample_data | name | character | Bianca | NA | Full name | May contain special characters | 2025-03-06 |
+| sample_data | name | character | Clarence | NA | Full name | May contain special characters | 2025-03-06 |
+| sample_data | name | character | Dwane | NA | Full name | May contain special characters | 2025-03-06 |
+| sample_data | name | character | Eve | NA | Full name | May contain special characters | 2025-03-06 |
+| sample_data | gender | factor | 1 | F | Gender | Binary classification | 2025-03-06 |
+| sample_data | gender | factor | 2 | M | Gender | Binary classification | 2025-03-06 |
+| sample_data | age | integer | 25 | NA | Age in years | Rounded to nearest year | 2025-03-06 |
 
 ### Handling numerous unique values
 
@@ -230,16 +230,16 @@ large_dict <- create_dictionary(ph.data = large_dt,
 head(large_dict, 8)
 ```
 
-| source       | varname  | vartype   | values                  | factor_labels | desc | notes | dict_updated |
-|:-------------|:---------|:----------|:------------------------|:--------------|:-----|:------|:-------------|
-| large_sample | id       | integer   | min = 1, max = 1000     | NA            | NA   | NA    | 2024-08-05   |
-| large_sample | category | character | a                       | NA            | NA   | NA    | 2024-08-05   |
-| large_sample | category | character | b                       | NA            | NA   | NA    | 2024-08-05   |
-| large_sample | category | character | c                       | NA            | NA   | NA    | 2024-08-05   |
-| large_sample | category | character | d                       | NA            | NA   | NA    | 2024-08-05   |
-| large_sample | category | character | e                       | NA            | NA   | NA    | 2024-08-05   |
-| large_sample | category | character | …                       | NA            | NA   | NA    | 2024-08-05   |
-| large_sample | value    | numeric   | min = -3.33, max = 3.73 | NA            | NA   | NA    | 2024-08-05   |
+| source | varname | vartype | values | factor_labels | desc | notes | dict_updated |
+|:---|:---|:---|:---|:---|:---|:---|:---|
+| large_sample | id | integer | min = 1, max = 1000 | NA | NA | NA | 2025-03-06 |
+| large_sample | category | character | a | NA | NA | NA | 2025-03-06 |
+| large_sample | category | character | b | NA | NA | NA | 2025-03-06 |
+| large_sample | category | character | c | NA | NA | NA | 2025-03-06 |
+| large_sample | category | character | d | NA | NA | NA | 2025-03-06 |
+| large_sample | category | character | e | NA | NA | NA | 2025-03-06 |
+| large_sample | category | character | … | NA | NA | NA | 2025-03-06 |
+| large_sample | value | numeric | min = -3.33, max = 3.73 | NA | NA | NA | 2025-03-06 |
 
 ## format_time() and format_time_simple()
 
@@ -264,13 +264,13 @@ dt <- data.table(desc = c('format_time', 'format_time_simple', '',
 head(dt)
 ```
 
-| desc               | data                                                           |
-|:-------------------|:---------------------------------------------------------------|
-| format_time        | 2001-2003, 2005, 2008, 2011-2012                               |
-| format_time_simple | 2001-2012                                                      |
-|                    |                                                                |
-| format_time        | 2024-01-01 to 2024-01-03, 2024-01-06, 2024-01-09 to 2024-01-12 |
-| format_time_simple | 2024-01-01 to 2024-01-12                                       |
+| desc | data |
+|:---|:---|
+| format_time | 2001-2003, 2005, 2008, 2011-2012 |
+| format_time_simple | 2001-2012 |
+|  |  |
+| format_time | 2024-01-01 to 2024-01-03, 2024-01-06, 2024-01-09 to 2024-01-12 |
+| format_time_simple | 2024-01-01 to 2024-01-12 |
 
 ## generate_yaml()
 
@@ -353,13 +353,13 @@ birthweight_comparison[, Age_Group := age_groups]
 head(birthweight_comparison)
 ```
 
-| comparison           | diff_means |   ci_lower |  ci_upper |   p.value | significant | t.statistic |        df | df_method | Age_Group |
-|:---------------------|-----------:|-----------:|----------:|----------:|:------------|------------:|----------:|:----------|:----------|
-| Group 1 vs Reference |       -250 | -375.64316 | -124.3568 | 0.0001005 | TRUE        |  -3.9043440 | 1054.3852 | estimated | 18-24     |
-| Group 2 vs Reference |         50 |  -68.09846 |  168.0985 | 0.4064107 | FALSE       |   0.8304548 | 1536.8996 | estimated | 25-29     |
-| Group 3 - Referent   |          0 |         NA |        NA |        NA | NA          |          NA |        NA | estimated | 30-34     |
-| Group 4 vs Reference |       -150 | -283.49100 |  -16.5090 | 0.0276885 | TRUE        |  -2.2056439 |  811.7334 | estimated | 35-39     |
-| Group 5 vs Reference |       -300 | -441.76996 | -158.2300 | 0.0000390 | TRUE        |  -4.1602515 |  394.4939 | estimated | 40+       |
+| comparison | diff_means | ci_lower | ci_upper | p.value | significant | t.statistic | df | df_method | Age_Group |
+|:---|---:|---:|---:|---:|:---|---:|---:|:---|:---|
+| Group 1 vs Reference | -250 | -375.64316 | -124.3568 | 0.0001005 | TRUE | -3.9043440 | 1054.3852 | estimated | 18-24 |
+| Group 2 vs Reference | 50 | -68.09846 | 168.0985 | 0.4064107 | FALSE | 0.8304548 | 1536.8996 | estimated | 25-29 |
+| Group 3 - Referent | 0 | NA | NA | NA | NA | NA | NA | estimated | 30-34 |
+| Group 4 vs Reference | -150 | -283.49100 | -16.5090 | 0.0276885 | TRUE | -2.2056439 | 811.7334 | estimated | 35-39 |
+| Group 5 vs Reference | -300 | -441.76996 | -158.2300 | 0.0000390 | TRUE | -4.1602515 | 394.4939 | estimated | 40+ |
 
 ### Key features
 
@@ -438,32 +438,44 @@ and sets blanks to true NA.
 # create table 
 dt <- data.table(
   name = c(" John   ", "Jane  Doe", "Bob Smith", "  ", "  Edward  Jenner"),
-  category = factor(c("A ", "   B", "", "D", "E      "))
+  category = c("A ", "   B", "", "D", "E      ")
 )
+print(dt$category)
+```
+
+    [1] "A "      "   B"    ""        "D"       "E      "
+
+``` r
 head(dt)
 ```
 
-                   name category
-                 <char>   <fctr>
-    1:          John          A 
-    2:        Jane  Doe        B
-    3:        Bob Smith         
-    4:                         D
-    5:   Edward  Jenner  E      
+| name          | category |
+|:--------------|:---------|
+| John          | A        |
+| Jane Doe      | B        |
+| Bob Smith     |          |
+|               | D        |
+| Edward Jenner | E        |
 
 ``` r
 # clean table
 string_clean(dt)
+print(dt$category)
+```
+
+    [1] "A" "B" NA  "D" "E"
+
+``` r
 head(dt)
 ```
 
-                name category
-              <char>   <fctr>
-    1:          John        A
-    2:      Jane Doe        B
-    3:     Bob Smith     <NA>
-    4:          <NA>        D
-    5: Edward Jenner        E
+| name          | category |
+|:--------------|:---------|
+| John          | A        |
+| Jane Doe      | B        |
+| Bob Smith     | NA       |
+| NA            | D        |
+| Edward Jenner | E        |
 
 ## std_error()
 
@@ -628,13 +640,13 @@ Benefits include:
 
     🙂 Success! Your desired TSQL data types are suitable for your dataset.
 
-    2024-08-05 15:30:39.613543: Loading chunk 1 of 4: rows 1-3,333
+    2025-03-06 15:16:35.274088: Loading chunk 1 of 4: rows 1-3,333
 
-    2024-08-05 15:30:39.987563: Loading chunk 2 of 4: rows 3,334-6,666
+    2025-03-06 15:16:36.492422: Loading chunk 2 of 4: rows 3,334-6,666
 
-    2024-08-05 15:30:40.527268: Loading chunk 3 of 4: rows 6,667-9,999
+    2025-03-06 15:16:36.814636: Loading chunk 3 of 4: rows 6,667-9,999
 
-    2024-08-05 15:30:41.026392: Loading chunk 4 of 4: rows 10,000-10,000
+    2025-03-06 15:16:37.104481: Loading chunk 4 of 4: rows 10,000-10,000
 
     🙂 🎉 🎊 🌈 
      Congratulations! All the rows in {ph.data} were successfully uploaded.
@@ -651,7 +663,7 @@ to HHSAW when possible.
 
     <OdbcConnection> DColombara@kingcounty.gov@kcitazrhpasqlprp16
       Database: hhs_analytics_workspace
-      Microsoft SQL Server Version: 12.00.5564
+      Microsoft SQL Server Version: 12.00.0220
 
 # Conclusion
 
@@ -663,4 +675,4 @@ challenges more efficiently.
 Remember to consult the individual function documentation for more
 detailed information on usage and parameters. Happy coding!
 
-– *Updated by dcolombara, 2024-08-05*
+– *Updated March 06, 2025*

@@ -1,5 +1,6 @@
 # Death Functions
 
+
 # Introduction
 
 The [rads package](https://github.com/PHSKC-APDE/rads/) has a suite of
@@ -147,14 +148,14 @@ mydt[, cleaned_icd_codes := death_icd10_clean(icd_codes)]
 head(mydt)
 ```
 
-       icd_codes cleaned_icd_codes
-          <char>            <char>
-    1:      G309              G309
-    2:      I251              I251
-    3:      I250              I250
-    4:      C349              C349
-    5:      U071              U071
-    6:      3X44              <NA>
+| icd_codes | cleaned_icd_codes |
+|:----------|:------------------|
+| G309      | G309              |
+| I251      | I251              |
+| I250      | I250              |
+| C349      | C349              |
+| U071      | U071              |
+| 3X44      | NA                |
 
 # death_113_count()
 
@@ -234,6 +235,9 @@ death is not missing to see the data structure.
 
 | chi_year | chi_geo_kc  | underlying_cod_code |
 |---------:|:------------|:--------------------|
+|     2020 | King County | P012                |
+|     2020 | King County | P021                |
+|     2020 | King County | I429                |
 |     2020 | King County | I330                |
 |     2020 | King County | J440                |
 |     2020 | King County | C259                |
@@ -241,9 +245,6 @@ death is not missing to see the data structure.
 |     2020 | King County | I059                |
 |     2020 | King County | E142                |
 |     2020 | King County | B182                |
-|     2020 | King County | I613                |
-|     2020 | King County | K703                |
-|     2020 | King County | A199                |
 
 Count deaths due to COVID-19 or viral hepatitis
 
@@ -307,18 +308,18 @@ dt113_19_20 <- dt113_19_20[rank <= 5 ]
 setorder(dt113_19_20, chi_year, rank)
 ```
 
-| cause.of.death                                    | causeid | deaths | chi_year | rank |
-|:--------------------------------------------------|:--------|:-------|---------:|-----:|
-| All other diseases (Residual)                     | 95      | 1,693  |     2019 |    1 |
-| Alzheimer’s disease                               | 48      | 896    |     2019 |    2 |
-| All other forms of chronic ischemic heart disease | 55      | 787    |     2019 |    3 |
-| Cerebrovascular diseases                          | 61      | 688    |     2019 |    4 |
-| All other forms of heart disease                  | 59      | 612    |     2019 |    5 |
-| All other diseases (Residual)                     | 95      | 1,733  |     2020 |    1 |
-| COVID-19 (U07.1)                                  | NA      | 969    |     2020 |    2 |
-| Alzheimer’s disease                               | 48      | 904    |     2020 |    3 |
-| All other forms of chronic ischemic heart disease | 55      | 771    |     2020 |    4 |
-| Cerebrovascular diseases                          | 61      | 642    |     2020 |    5 |
+| cause.of.death | causeid | deaths | chi_year | rank |
+|:---|:---|:---|---:|---:|
+| All other diseases (Residual) | 95 | 1,693 | 2019 | 1 |
+| Alzheimer’s disease | 48 | 896 | 2019 | 2 |
+| All other forms of chronic ischemic heart disease | 55 | 787 | 2019 | 3 |
+| Cerebrovascular diseases | 61 | 688 | 2019 | 4 |
+| All other forms of heart disease | 59 | 612 | 2019 | 5 |
+| All other diseases (Residual) | 95 | 1,733 | 2020 | 1 |
+| COVID-19 (U07.1) | NA | 969 | 2020 | 2 |
+| Alzheimer’s disease | 48 | 904 | 2020 | 3 |
+| All other forms of chronic ischemic heart disease | 55 | 771 | 2020 | 4 |
+| Cerebrovascular diseases | 61 | 642 | 2020 | 5 |
 
 *Note!* Calculating the leading causes of death that we report publicly
 is more complicated. Please refer to the [CHI repository
@@ -659,14 +660,14 @@ dt9 = life_table_prep(ph.data = ex9,
                       group_by = 'chi_sex')
 ```
 
-| chi_sex | ages | deaths |  fraction |
-|:--------|:-----|-------:|----------:|
-| Male    | NA   |      2 |       NaN |
-| Female  | 0-1  |    212 | 0.0613904 |
-| Male    | 0-1  |    268 | 0.0559866 |
-| NA      | 1-5  |      1 | 0.7156164 |
-| Female  | 1-5  |     28 | 0.2480545 |
-| Male    | 1-5  |     34 | 0.4037292 |
+| ages | chi_sex | deaths |  fraction |
+|:-----|:--------|-------:|----------:|
+| NA   | Male    |      2 | 0.0000000 |
+| 0-1  | Female  |    212 | 0.0613904 |
+| 0-1  | Male    |    268 | 0.0559866 |
+| 1-5  | NA      |      1 | 0.7156164 |
+| 1-5  | Female  |     28 | 0.2480545 |
+| 1-5  | Male    |     34 | 0.4037292 |
 
 Filter/delete rows with missing ages or non-binary sex because neither
 would have a corresponding population.
@@ -682,14 +683,14 @@ data below.
 setnames(dt9, "chi_sex", "gender")
 ```
 
-| gender | ages  | deaths |  fraction |
-|:-------|:------|-------:|----------:|
-| Female | 0-1   |    212 | 0.0613904 |
-| Male   | 0-1   |    268 | 0.0559866 |
-| Female | 1-5   |     28 | 0.2480545 |
-| Male   | 1-5   |     34 | 0.4037292 |
-| Female | 10-15 |     26 | 0.5178314 |
-| Male   | 10-15 |     40 | 0.4695332 |
+| ages  | gender | deaths |  fraction |
+|:------|:-------|-------:|----------:|
+| 0-1   | Female |    212 | 0.0613904 |
+| 0-1   | Male   |    268 | 0.0559866 |
+| 1-5   | Female |     28 | 0.2480545 |
+| 1-5   | Male   |     34 | 0.4037292 |
+| 10-15 | Female |     26 | 0.5178314 |
+| 10-15 | Male   |     40 | 0.4695332 |
 
 The death data is now ready for `life_table`, but we still need to merge
 on the corresponding populations. Let’s start by getting the raw
@@ -704,12 +705,12 @@ pop <- pop[, .(gender, age, pop)]
 
 | gender | age |      pop |
 |:-------|----:|---------:|
-| Male   |   0 | 66699.47 |
-| Female |   0 | 65156.33 |
-| Male   |   1 | 65280.55 |
-| Female |   1 | 62821.88 |
-| Male   |   2 | 67669.05 |
-| Female |   2 | 61472.62 |
+| Male   |   0 | 61522.99 |
+| Female |   0 | 58893.99 |
+| Male   |   1 | 61493.99 |
+| Female |   1 | 58797.99 |
+| Male   |   2 | 62147.99 |
+| Female |   2 | 59179.99 |
 
 Now we need to aggregate the population data to use the same age
 intervals as the death data.
@@ -725,12 +726,12 @@ pop <- pop[, .(pop = sum(pop)), .(gender, ages)] #tidy
 
 | gender | ages |       pop |
 |:-------|:-----|----------:|
-| Male   | 0-1  |  66699.47 |
-| Female | 0-1  |  65156.33 |
-| Male   | 1-5  | 255888.56 |
-| Female | 1-5  | 244458.54 |
-| Male   | 5-10 | 322774.96 |
-| Female | 5-10 | 310606.85 |
+| Male   | 0-1  |  61522.99 |
+| Female | 0-1  |  58893.99 |
+| Male   | 1-5  | 248549.97 |
+| Female | 1-5  | 237206.97 |
+| Male   | 5-10 | 320543.96 |
+| Female | 5-10 | 304803.96 |
 
 Merge the properly formatted death and population data together.
 
@@ -743,12 +744,12 @@ dt9 <- merge(dt9,
 
 | gender | ages  | deaths |  fraction |       pop |
 |:-------|:------|-------:|----------:|----------:|
-| Female | 0-1   |    212 | 0.0613904 |  65156.33 |
-| Female | 1-5   |     28 | 0.2480545 | 244458.54 |
-| Female | 10-15 |     26 | 0.5178314 | 302747.86 |
-| Female | 15-18 |     42 | 0.4281800 | 171470.75 |
-| Female | 18-20 |     29 | 0.3798422 | 128079.03 |
-| Female | 20-25 |    102 | 0.4517549 | 340662.74 |
+| Female | 0-1   |    212 | 0.0613904 |  58893.99 |
+| Female | 1-5   |     28 | 0.2480545 | 237206.97 |
+| Female | 10-15 |     26 | 0.5178314 | 306189.97 |
+| Female | 15-18 |     42 | 0.4281800 | 180200.99 |
+| Female | 18-20 |     29 | 0.3798422 | 123086.89 |
+| Female | 20-25 |    102 | 0.4517549 | 345662.75 |
 
 Run `life_table()` function to create life tables for males and females.
 
@@ -766,10 +767,10 @@ your R console and read the ‘Details’ section.
 dt9.lifetable[ages == '0-1',]
 ```
 
-| gender | ages |      pop | deaths |  fraction |      mx |      qx |    lx |  dx |   ax |    Lx |      Tx |    ex | ex_lower | ex_upper |   ex_se |
-|:-------|:-----|---------:|-------:|----------:|--------:|--------:|------:|----:|-----:|------:|--------:|------:|---------:|---------:|--------:|
-| Female | 0-1  | 65156.33 |    212 | 0.0613904 | 0.00325 | 0.00324 | 1e+05 | 324 | 0.06 | 99696 | 8405505 | 84.06 |    83.94 |    84.17 | 0.05745 |
-| Male   | 0-1  | 66699.47 |    268 | 0.0559866 | 0.00402 | 0.00400 | 1e+05 | 400 | 0.06 | 99622 | 7950038 | 79.50 |    79.38 |    79.62 | 0.06300 |
+| gender | fraction | ages | pop | deaths | mx | qx | lx | dx | ax | Lx | Tx | ex | ex_lower | ex_upper | ex_se |
+|:---|---:|:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Female | 0.0613904 | 0-1 | 58893.99 | 212 | 0.00360 | 0.00359 | 1e+05 | 359 | 0.06 | 99663 | 8405106 | 84.05 | 83.94 | 84.16 | 0.05726 |
+| Male | 0.0559866 | 0-1 | 61522.99 | 268 | 0.00436 | 0.00434 | 1e+05 | 434 | 0.06 | 99590 | 7957729 | 79.58 | 79.45 | 79.70 | 0.06377 |
 
 # Conclusion
 
@@ -782,4 +783,4 @@ If you’ve read through this vignette and the corresponding help files
 and are still confused, please feel free to reach out for assistance.
 You may have found a bug, who knows? Good luck!
 
-– *Updated by dcolombara, 2024-06-24*
+– *Updated March 06, 2025*
