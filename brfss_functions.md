@@ -55,12 +55,12 @@ nrow(vars_2023)
 |:----------|:--------|
 | addepev3  | 2023    |
 | age       | 2023    |
+| age_f     | 2023    |
+| age_m     | 2023    |
 | age5_v1   | 2023    |
 | age5_v2   | 2023    |
-| agestd    | 2023    |
-| agestd2   | 2023    |
 
-    [1] 176
+    [1] 209
 
 ## King County 2019-2023 Variable Availability
 
@@ -75,12 +75,12 @@ nrow(vars_2019_2023)
 |:----------|:----------|
 | aceindx1  | 2019-2021 |
 | aceindx2  | 2019-2021 |
-| acescor1  | 2019-2020 |
-| acescor2  | 2019-2020 |
+| acescor1  | 2019-2021 |
+| acescor2  | 2019-2021 |
 | addepev3  | 2019-2023 |
 | age       | 2019-2023 |
 
-    [1] 279
+    [1] 291
 
 Notice that the `year(s)` column is not constant because BRFSS does not
 ask every question in every year.
@@ -208,8 +208,8 @@ brfss_hra <- get_data_brfss(
 ## Confim we generated an imputationList of 10 dtsurvey objects
 
 ``` r
-inherits(brfss_hra, "imputationList") & 
-   length(brfss_hra$imputations) == 10 & 
+inherits(brfss_hra, "imputationList") &
+   length(brfss_hra$imputations) == 10 &
    inherits(brfss_hra$imputations[[1]], "dtsurvey")
 ```
 
@@ -273,7 +273,7 @@ brfss <- get_data_brfss(
 brfss <- as_table_brfss(brfss)
 ```
 
-    Successfully converted imputationList to a single dtsurvey/data.table.
+    Successfully converted an imputationList to a single dtsurvey/data.table.
     Remember to use as_imputed_brfss() after making modifications.
 
 ### 3. Create or modify a variables
@@ -288,7 +288,7 @@ brfss[, age_category := fifelse(age <67, 'working age', 'retirement age')]
 brfss <- as_imputed_brfss(brfss)
 ```
 
-    Successfully created imputationList with 10 imputed datasets.
+    Successfully created an imputationList with 10 imputed datasets.
     Data is now ready for analysis with rads::calc().
 
 # Survey Setting and Creating Custom Weights
@@ -362,12 +362,12 @@ head(prediab_by_group)
 
 | chi_sex | race4 | variable | mean | level | mean_se | mean_lower | mean_upper | rse |
 |:---|:---|:---|---:|:---|---:|---:|---:|---:|
-| Male | AIAN | prediab1 | 0.2284831 | NA | 0.1021132 | 0.0839714 | 0.4889464 | 44.691821 |
-| Male | Black | prediab1 | 0.1187814 | NA | 0.0235966 | 0.0796585 | 0.1734967 | 19.865542 |
-| Male | Asian | prediab1 | 0.1548570 | NA | 0.0167577 | 0.1247503 | 0.1906468 | 10.821374 |
-| Male | NHPI | prediab1 | 0.2287657 | NA | 0.1063999 | 0.0810745 | 0.4993124 | 46.510431 |
-| Male | Hispanic | prediab1 | 0.1363339 | NA | 0.0177889 | 0.1050209 | 0.1751559 | 13.048070 |
-| Male | White | prediab1 | 0.1045665 | NA | 0.0061411 | 0.0931256 | 0.1172313 | 5.872895 |
+| Male | NA | prediab1 | 0.0503843 | NA | 0.0248165 | 0.0185461 | 0.1296589 | 49.25433 |
+| Male | AIAN | prediab1 | 0.2284831 | NA | 0.1021132 | 0.0839714 | 0.4889464 | 44.69182 |
+| Male | Black | prediab1 | 0.1187814 | NA | 0.0235966 | 0.0796585 | 0.1734967 | 19.86554 |
+| Male | Asian | prediab1 | 0.1548570 | NA | 0.0167577 | 0.1247503 | 0.1906468 | 10.82137 |
+| Male | NHPI | prediab1 | 0.2287657 | NA | 0.1063999 | 0.0810248 | 0.4994791 | 46.51043 |
+| Male | Hispanic | prediab1 | 0.1363339 | NA | 0.0177889 | 0.1050209 | 0.1751559 | 13.04807 |
 
 ## Calculate prediabetes prevalence by HRA20 (using an [imputationList](https://cran.r-project.org/web/packages/mitools/mitools.pdf))
 
@@ -377,19 +377,19 @@ prediab_by_hra20 <- calc(
   what = "prediab1",
   by = c("hra20_name"),
   metrics = c("mean", "rse"),
-  proportion = TRUE  
+  proportion = TRUE
 )
 head(prediab_by_hra20)
 ```
 
-| hra20_name | level | variable | rse | mean | mean_se | mean_lower | mean_upper |
+| hra20_name | variable | level | mean | mean_se | mean_lower | mean_upper | rse |
 |:---|:---|:---|---:|---:|---:|---:|---:|
-| Auburn - North | NA | prediab1 | 21.26871 | 0.1102088 | 0.0337919 | 0.0423262 | 0.1780914 |
-| Auburn - South | NA | prediab1 | 36.16134 | 0.1169498 | 0.0544384 | 0.0054861 | 0.2284136 |
-| Bear Creek and Greater Sammamish | NA | prediab1 | 21.51135 | 0.1386791 | 0.0394330 | 0.0602520 | 0.2171063 |
-| Bellevue - Central | NA | prediab1 | 31.26468 | 0.1438465 | 0.0439368 | 0.0565102 | 0.2311828 |
-| Bellevue - Northeast | NA | prediab1 | 25.85384 | 0.1055342 | 0.0390999 | 0.0280815 | 0.1829869 |
-| Bellevue - South | NA | prediab1 | 21.35119 | 0.1674016 | 0.0421968 | 0.0837991 | 0.2510041 |
+| Auburn - North | prediab1 | NA | 0.1097051 | 0.0314104 | 0.0473378 | 0.1720724 | 23.87216 |
+| Auburn - South | prediab1 | NA | 0.1084990 | 0.0449626 | 0.0181626 | 0.1988354 | 31.81374 |
+| Bear Creek and Greater Sammamish | prediab1 | NA | 0.1392452 | 0.0439130 | 0.0511826 | 0.2273078 | 23.56366 |
+| Bellevue - Central | prediab1 | NA | 0.1382798 | 0.0480590 | 0.0419377 | 0.2346218 | 26.44273 |
+| Bellevue - Northeast | prediab1 | NA | 0.1117511 | 0.0400927 | 0.0318859 | 0.1916163 | 28.59449 |
+| Bellevue - South | prediab1 | NA | 0.1624832 | 0.0359512 | 0.0919890 | 0.2329773 | 21.48270 |
 
 As noted in the [calc()
 wiki](https://github.com/PHSKC-APDE/rads/wiki/calc#example-analyses-with-resampled-datamultiple-imputation),
@@ -410,19 +410,19 @@ prediab_obese_hra20_sex <- calc(
   what = c("prediab1", "obese"),
   by = c("hra20_name", "chi_sex"),
   metrics = c("mean", "rse"),
-  proportion = TRUE  
+  proportion = TRUE
 )
 head(prediab_obese_hra20_sex)
 ```
 
-| hra20_name | chi_sex | level | variable | rse | mean | mean_se | mean_lower | mean_upper |
+| hra20_name | chi_sex | variable | level | mean | mean_se | mean_lower | mean_upper | rse |
 |:---|:---|:---|:---|---:|---:|---:|---:|---:|
-| Auburn - North | Male | NA | prediab1 | 32.45115 | 0.0962221 | 0.0445188 | 0.0061933 | 0.1862510 |
-| Auburn - North | Male | NA | prediab1 | 32.45115 | 0.2829049 | 0.0498270 | 0.1842308 | 0.3815789 |
-| Auburn - North | Male | NA | obese | 14.64666 | 0.0962221 | 0.0445188 | 0.0061933 | 0.1862510 |
-| Auburn - North | Male | NA | obese | 14.64666 | 0.2829049 | 0.0498270 | 0.1842308 | 0.3815789 |
-| Auburn - North | Female | NA | prediab1 | 27.67092 | 0.1227671 | 0.0498892 | 0.0230234 | 0.2225109 |
-| Auburn - North | Female | NA | prediab1 | 27.67092 | 0.4004819 | 0.0585218 | 0.2838316 | 0.5171322 |
+| Auburn - North | Male | obese | NA | 0.2833958 | 0.0528228 | 0.1783826 | 0.3884089 | 15.35364 |
+| Auburn - North | Male | prediab1 | NA | 0.0908839 | 0.0404166 | 0.0101633 | 0.1716045 | 36.37217 |
+| Auburn - North | Female | obese | NA | 0.4112237 | 0.0572341 | 0.2975009 | 0.5249465 | 11.53972 |
+| Auburn - North | Female | prediab1 | NA | 0.1275012 | 0.0521343 | 0.0230377 | 0.2319647 | 31.66348 |
+| Auburn - South | Male | obese | NA | 0.3688067 | 0.0760979 | 0.2170410 | 0.5205723 | 16.70754 |
+| Auburn - South | Male | prediab1 | NA | 0.0890185 | 0.0542901 | -0.0206931 | 0.1987302 | 46.01217 |
 
 # Comparing `calc(..., where = ...)` with `pool_brfss_weights`
 
@@ -468,7 +468,7 @@ method_pooled <- calc(ph.data = brfss_pooled,
 ### The mean, standard error, RSE, and CI values are equal
 
 ``` r
-all.equal(method_where[, .(variable, mean, mean_se, mean_lower, mean_upper, rse)], 
+all.equal(method_where[, .(variable, mean, mean_se, mean_lower, mean_upper, rse)],
           method_pooled[, .(variable, mean, mean_se, mean_lower, mean_upper, rse)])
 ```
 
@@ -477,7 +477,7 @@ all.equal(method_where[, .(variable, mean, mean_se, mean_lower, mean_upper, rse)
 ### The total values (i.e., the survey weighted populations) differ
 
 ``` r
-all.equal(method_where[, .(variable, total, total_se, total_lower, total_upper)], 
+all.equal(method_where[, .(variable, total, total_se, total_lower, total_upper)],
           method_pooled[, .(variable, total, total_se, total_lower, total_upper)])
 ```
 
@@ -515,4 +515,4 @@ straightforward. Remember:
 
 Happy analyzing!
 
-– *Updated by dcolombara, 2024-12-19*
+– *Updated March 10, 2025*
