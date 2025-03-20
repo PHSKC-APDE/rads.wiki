@@ -2,25 +2,29 @@
 
 
 
+
 ## Introduction
 
-
-The comparison of crude health indicator rates across populations is often confounded by different age structures. For example, in 2019 the mean age of Hispanic King County residents was ~12.5 years younger than that of white residents (27.5 vs 40). Given this age discrepancy, we should expect higher mortality rates among white residents. However, you might be thinking, *“Is there a way to compare Hispanic and white mortality rates while fully accounting for their different age structures? I.e., is there a way to standardize or adjust for age?”* 
+The comparison of crude health indicator rates across populations is often confounded by different age structures. For example, in 2019 the mean age of Hispanic King County residents was \~12.5 years younger than that of white residents (27.5 vs 40). Given this age discrepancy, we should expect higher mortality rates among white residents. However, you might be thinking, *“Is there a way to compare Hispanic and white mortality rates while fully accounting for their different age structures? I.e., is there a way to standardize or adjust for age?”*
 
 While you can use Poisson regression or other advanced statistical techniques to calculate age adjusted rates, for simplicity and broader comparison with the work of others, it is often beneficial to adjust your data using a standard reference population. This process is called ***age standardization***. Age standardization answers the question, *“What rates would I observe if my data had the same age structure as a different population?”*
 
 There are 35 reference populations baked into `rads` (via its dependency on [`rads.data`](https://github.com/PHSKC-APDE/rads.data)). Their names are visible when you type `list_ref_pop()`. Here are the first five as an example:
+
 
 ``` r
 list_ref_pop()[1:5]
 ```
 
 ```
-## [1] "2000 U.S. Std Population (11 age groups)"                       "2000 U.S. Std Population (18 age groups - Census P25-1130)"     "2000 U.S. Std Population (19 age groups - Census P25-1130)"    
-## [4] "2000 U.S. Std Population (single ages to 84 - Census P25-1130)" "2000 U.S. Std Population (single ages to 99 - Census P25-1130)"
+## [1] "2000 U.S. Std Population (11 age groups)"                      
+## [2] "2000 U.S. Std Population (18 age groups - Census P25-1130)"    
+## [3] "2000 U.S. Std Population (19 age groups - Census P25-1130)"    
+## [4] "2000 U.S. Std Population (single ages to 84 - Census P25-1130)"
+## [5] "2000 U.S. Std Population (single ages to 99 - Census P25-1130)"
 ```
 
-The first one is the default reference population used by APDE and WA DOH. Taking a peek behind the curtain shows that each reference standard is a simple table of age ranges with their corresponding populations. 
+The first one is the default reference population used by APDE and WA DOH. Taking a peek behind the curtain shows that each reference standard is a simple table of age ranges with their corresponding populations.
 
 
 ``` r
@@ -42,45 +46,48 @@ get_ref_pop("2000 U.S. Std Population (11 age groups)")[, 1:4]
 |75-84 years |        75|      84| 12315000|
 |85+ years   |        85|     120|  4259000|
 
-
-The ` age_standardize()` function provides a simple way to use reference populations to calculate age standardized rates. This vignette will provide some examples of how to use ` age_standardize()` and how to understand its output. To get the most out of this vignette, we recommend that you type each and every bit of code into R. Doing so will almost definitely help you learn the syntax much faster than just reading the vignette or copying and pasting the code.
+The `age_standardize()` function provides a simple way to use reference populations to calculate age standardized rates. This vignette will provide some examples of how to use `age_standardize()` and how to understand its output. To get the most out of this vignette, we recommend that you type each and every bit of code into R. Doing so will almost definitely help you learn the syntax much faster than just reading the vignette or copying and pasting the code.
 
 ## `age_standardize()` arguments
+
 Arguments are the values that we send to a function when it is called. The standard arguments for `age_standardize()` are:
 
-1) `ph.data`: a data.table or data.frame containing the data to be age-standardized. At a minimum, it must include the following columns:
-    - an integer column named 'age' representing individual ages, OR a column named 'agecat' containing pre-aggregated age categories that match the bins in the reference population
-    - a numeric column of event counts (see `my.count` below)
-    - a numeric column of population counts (see `my.pop` below)
+1)  `ph.data`: a data.table or data.frame containing the data to be age-standardized. At a minimum, it must include the following columns:
 
-2) `ref.popname` <- a character vector whose only valid options are "none" (used when ph.data has a 'stdpop' column) or one of the reference standards contained in `list_ref_pop()`
+    -   an integer column named 'age' representing individual ages, OR a column named 'agecat' containing pre-aggregated age categories that match the bins in the reference population
+    -   a numeric column of event counts (see `my.count` below)
+    -   a numeric column of population counts (see `my.pop` below)
 
-3) `collapse` <- a logical vector (T|F), determines whether or not to to collapse the 'age' column in ph.data to match those in ref.popname. If your data is already collapsed / aggregated into the same age bins as your reference population, and if that variable is named "agecat", then you can set collapse to F. The default is T
+2)  `ref.popname` \<- a character vector whose only valid options are "none" (used when ph.data has a 'stdpop' column) or one of the reference standards contained in `list_ref_pop()`
 
-4) `my.count` <- a character vector, identifies the column name for the **aggregated** event count data in ph.data. The default is "count"
+3)  `collapse` \<- a logical vector (T\|F), determines whether or not to to collapse the 'age' column in ph.data to match those in ref.popname. If your data is already collapsed / aggregated into the same age bins as your reference population, and if that variable is named "agecat", then you can set collapse to F. The default is T
 
-5) `my.pop` <- a character vector, identifies the column name for the population number corresponding to the count. The default is "pop"
+4)  `my.count` \<- a character vector, identifies the column name for the **aggregated** event count data in ph.data. The default is "count"
 
-6) `per` <- an integer, used as multiplier for all rates and CI, e.g., when per = 1000, the rates are per 1000 persons. The default is 100,000
+5)  `my.pop` \<- a character vector, identifies the column name for the population number corresponding to the count. The default is "pop"
 
-7) `conf.level` <- a numeric value between 0.00 & 0.99, designates the confidence level (i.e., 1 - alpha) to be used in the calculations. The default is 0.95 
+6)  `per` \<- an integer, used as multiplier for all rates and CI, e.g., when per = 1000, the rates are per 1000 persons. The default is 100,000
 
-8) `group_by` <- a character vector, specifies the variable(s) by which to stratify the rate results (if any). The default is NULL (i.e., no stratification)
+7)  `conf.level` \<- a numeric value between 0.00 & 0.99, designates the confidence level (i.e., 1 - alpha) to be used in the calculations. The default is 0.95
 
+8)  `group_by` \<- a character vector, specifies the variable(s) by which to stratify the rate results (if any). The default is NULL (i.e., no stratification)
 
 ## Preparing your dataset
-Your dataset must have the following three columns ... 
 
-1) 'age' or 'agecat': 'age' in single years (if collapse = T) or 'agecat' with the same age bins as your selected reference population (if collapse = F)
+Your dataset must have the following three columns ...
 
-2) an **aggregated** count for the event (e.g., disease) for which you want to find an age standardized rate
+1)  'age' or 'agecat': 'age' in single years (if collapse = T) or 'agecat' with the same age bins as your selected reference population (if collapse = F)
 
-3) the population corresponding to the age or agecat in your original data
+2)  an **aggregated** count for the event (e.g., disease) for which you want to find an age standardized rate
 
-***
+3)  the population corresponding to the age or agecat in your original data
+
+------------------------------------------------------------------------
 
 ## Example #1: The Basics
+
 **Create synthetic line level data for a cohort 51 to 60 years of age with a binary indicator for disease status**
+
 
 ``` r
 library(data.table)
@@ -106,6 +113,7 @@ head(temp1)
 
 **Run age_standardize with APDE's default reference population**
 
+
 ``` r
 age_standardize(ph.data = temp1,
                 ref.popname = "2000 U.S. Std Population (11 age groups)", 
@@ -121,21 +129,22 @@ age_standardize(ph.data = temp1,
 |-----:|------:|----------:|---------:|---------:|--------:|-------:|-------:|:----------------------------------------|
 |   491| 955000|       0.51|      0.47|      0.56|     0.51|    0.47|    0.56|2000 U.S. Std Population (11 age groups) |
 
-*Does anything seem fishy? Think for a moment ...* 
+*Does anything seem fishy? Think for a moment ...*
 
-* **count** is the number of events that occured (i.e., the numerator)
+-   **count** is the number of events that occured (i.e., the numerator)
 
-* **pop** is the population corresponding to the count (i.e., the denominator)
+-   **pop** is the population corresponding to the count (i.e., the denominator)
 
-* **crude.rate, crude.lci, & crude.uci** are the crude (i.e., observed) rate and CI
+-   **crude.rate, crude.lci, & crude.uci** are the crude (i.e., observed) rate and CI
 
-* **adj.rate, adj.lci, & adj.uci** are the age standardized rate and CI
+-   **adj.rate, adj.lci, & adj.uci** are the age standardized rate and CI
 
 *Did you find the problem?*
 
 The problem is that the population is too big. Eyeballing the output when we created the dataset above, we see that the total population for those 51 to 60 would have to be less than 10,000 (10 age groups with max 1,000 population for each). In this case it is almost 1 million! In the description of the arguments above, it specifies that we need to ***use aggregated count data***. Now you see why. Ignoring that detail caused us to inflate the population (and therefore deflate the rate and CI) by 1000x.
 
 **Aggregate (sum) the line level data**
+
 
 ``` r
 temp1 <- temp1[, .(disease = sum(disease)), by = c("age", "pop")]
@@ -152,7 +161,8 @@ head(temp1)
 |  55|  960|      54|
 |  56|  950|      46|
 
-**Run age_standardize again << this time with aggregated disease events**
+**Run age_standardize again \<\< this time with aggregated disease events**
+
 
 ``` r
 ex1.1 <- age_standardize(ph.data = temp1,
@@ -170,7 +180,7 @@ head(ex1.1)
 |-----:|----:|----------:|---------:|---------:|--------:|-------:|-------:|:----------------------------------------|
 |   491| 9550|      51.41|     46.97|     56.17|    51.28|   46.52|   56.44|2000 U.S. Std Population (11 age groups) |
 
-Now that count, pop, and rates seem reasonable, let's see what happens if we change the reference population. We'll arbitrarily set the references population to the 36th in the list provided by `list_ref_pop()` (i.e., 'World (WHO 2000-2025) Std Million (single ages to 99)'). 
+Now that count, pop, and rates seem reasonable, let's see what happens if we change the reference population. We'll arbitrarily set the references population to the 36th in the list provided by `list_ref_pop()` (i.e., 'World (WHO 2000-2025) Std Million (single ages to 99)').
 
 
 ``` r
@@ -191,10 +201,12 @@ head(ex1.2)
 
 As we'd expect, the crude rates are identical since the reference population is irrelevant for those calculations (51.41 vs 51.41). However, the age-standardized rates changed from 51.28 to 51.34. Remember, if you want to compare your age-adjusted rates to those published by other health jurisdictions, it's important that you use the same reference population.
 
-***
+------------------------------------------------------------------------
 
 ## Example #2: Stratification
-**Let's create a new dataset, with counts aggregated by age and gender (F|M)**
+
+**Let's create a new dataset, with counts aggregated by age and gender (F\|M)**
+
 
 ``` r
 set.seed(98104)
@@ -219,6 +231,7 @@ head(temp2)
 |M      |   2|  95|      47|
 
 **Let's examine the overall rates**
+
 
 ``` r
 ex2.1 <- age_standardize(ph.data = temp2,
@@ -261,9 +274,10 @@ head(ex2.2)
 
 Here we see that the crude rates are nearly identical (507.74 vs 507.96), but the adjusted rate is higher for females (513.35 vs 509.97).
 
-***
+------------------------------------------------------------------------
 
 ## Example #3: Using your own standard population
+
 **Create a reference population for the gendered dataset above**
 
 To keep things simple, we will create a reference population based on single ages rather than age bins. As specified in the arguments description above, we will name the standard population column 'stdpop'.
@@ -312,23 +326,35 @@ head(temp3)
 The data set already contains a `stdpop` column, so we can set `ref.popname = "none"`. Also note that I need to specify `collapse = F` because the function expects data to be pre-aggregated when I have the column `stdpop`.
 
 
+``` r
+ex3.1 <- age_standardize(ph.data = temp3,
+                       ref.popname = "none",
+                       collapse = F,
+                       my.count = "disease", 
+                       my.pop = "pop", 
+                       per = 1000, 
+                       conf.level = 0.95, 
+                       group_by = "gender")
 
-
+head(ex3.1)
 ```
-##    gender count   pop crude.rate crude.lci crude.uci adj.rate adj.lci adj.uci            reference_pop
-##    <char> <num> <num>      <num>     <num>     <num>    <num>   <num>   <num>                   <char>
-## 1:      F  5050  9946     507.74    493.83    521.94   507.33  493.37  521.61 stdpop column in `temp3`
-## 2:      M  5107 10054     507.96    494.12    522.08   508.91  495.00  523.14 stdpop column in `temp3`
-```
 
-Notice that the crude rates are identical to those in ex2.2, but the adjusted rates differ due to the use of our custom reference population. 
 
-***
+|gender | count|   pop| crude.rate| crude.lci| crude.uci| adj.rate| adj.lci| adj.uci|reference_pop            |
+|:------|-----:|-----:|----------:|---------:|---------:|--------:|-------:|-------:|:------------------------|
+|F      |  5050|  9946|     507.74|    493.83|    521.94|   507.33|  493.37|  521.61|stdpop column in `temp3` |
+|M      |  5107| 10054|     507.96|    494.12|    522.08|   508.91|  495.00|  523.14|stdpop column in `temp3` |
+
+Notice that the crude rates are identical to those in ex2.2, but the adjusted rates differ due to the use of our custom reference population.
+
+------------------------------------------------------------------------
 
 ## Example #4: When else should I specify `collapse = F`?
+
 In example #3 above, we specified `collapse = F` because `age_standardardize()` expects the data to be pre-aggregated when you provide a `stdpop` column. The other time when you will want to set `collapse = F` is if you have data that has already been collapsed down to a standard reference population's age bins. **This is uncommon.** It isn't worth your time and energy to manually collapse the data -- so don't do it! This functionality is here just in case you receive data that has already been structured this way.
 
 **Let's reuse the dataset with age, disease, pop, and gender from example #2**
+
 
 ``` r
 temp4 <- copy(temp2)
@@ -356,22 +382,17 @@ head(temp4[])
 ```
 
 
-``` r
-head(temp4[])
-```
-
-```
-##        agecat gender count   pop
-##        <char> <char> <int> <int>
-## 1:          0      F    45    96
-## 2:          0      M    47   106
-## 3:  1-4 years      F   179   379
-## 4:  1-4 years      M   200   397
-## 5: 5-14 years      F   522   986
-## 6: 5-14 years      M   500   963
-```
+|agecat     |gender | count| pop|
+|:----------|:------|-----:|---:|
+|0          |F      |    45|  96|
+|0          |M      |    47| 106|
+|1-4 years  |F      |   179| 379|
+|1-4 years  |M      |   200| 397|
+|5-14 years |F      |   522| 986|
+|5-14 years |M      |   500| 963|
 
 **Now run age_standardize with `collapse = F`**
+
 
 ``` r
 ex4.1 <- age_standardize(ph.data = copy(temp4),
@@ -387,29 +408,22 @@ head(ex4.1)
 ```
 
 
-``` r
-head(ex4.1)
-```
-
-```
-##    gender count   pop crude.rate crude.lci crude.uci adj.rate adj.lci adj.uci                            reference_pop
-##    <char> <num> <num>      <num>     <num>     <num>    <num>   <num>   <num>                                   <char>
-## 1:      F  5050  9946     507.74    493.83    521.94   513.35  497.55  529.56 2000 U.S. Std Population (11 age groups)
-## 2:      M  5107 10054     507.96    494.12    522.08   509.97  494.20  526.15 2000 U.S. Std Population (11 age groups)
-```
+|gender | count|   pop| crude.rate| crude.lci| crude.uci| adj.rate| adj.lci| adj.uci|reference_pop                            |
+|:------|-----:|-----:|----------:|---------:|---------:|--------:|-------:|-------:|:----------------------------------------|
+|F      |  5050|  9946|     507.74|    493.83|    521.94|   513.35|  497.55|  529.56|2000 U.S. Std Population (11 age groups) |
+|M      |  5107| 10054|     507.96|    494.12|    522.08|   509.97|  494.20|  526.15|2000 U.S. Std Population (11 age groups) |
 
 Note the results in ex4.1 are exactly the same as those in ex2.2. This makes sense since age_standardize() collapsed the data in a similar (but more efficient manner) when creating ex2.2.
 
-
-***
+------------------------------------------------------------------------
 
 ## Example #5: Real world analysis
 
-You're staffing data requests today and receive the following message: "*Hi! For a class, I'd like to get the 2019 teen (13 to 19) birth rate for King County and WA State as a whole. Since the age distribution in the county may differ from the rest of the state, it would be appreciated if you could provide crude and age-standardized rates. If you could standardize to "World (WHO 2000-2025) Std Million (single ages to 84)", that would be great! Thank you, S. Capstone*" 
+You're staffing data requests today and receive the following message: "*Hi! For a class, I'd like to get the 2019 15 to 19 birth rate for King County and WA State as a whole. Since the age distribution in the county may differ from the rest of the state, it would be appreciated if you could provide crude and age-standardized rates. If you could standardize to "World (WHO 2000-2025) Std Million (single ages to 84)", that would be great! Thank you, S. Capstone*"
 
-You quickly pull up [CHAT](https://www.doh.wa.gov/ForPublicHealthandHealthcareProviders/PublicHealthSystemResourcesandServices/CommunityHealthAssessmentandImprovement/CHAT) only to find that this specific indicator doesn't exist. You remember that [CHI](https://kingcounty.gov/chi/) has an adolescent birth rate indicator, but are downcast when you find that it applies to those 15 to 17. In desperation, you resign yourself to using `rads`. 
+You quickly pull up [CHAT](https://www.doh.wa.gov/ForPublicHealthandHealthcareProviders/PublicHealthSystemResourcesandServices/CommunityHealthAssessmentandImprovement/CHAT) only to find that this specific indicator doesn't exist. You remember that [CHI](https://kingcounty.gov/chi/) has an adolescent birth rate indicator, but are downcast when you find that it applies to those 15 to 17. In desperation, you resign yourself to using `rads`.
 
-**Get birth counts for 13 to 19 year olds in 2019**
+**Get birth counts for 15 to 19 year olds in 2019**
 
 
 ``` r
@@ -417,7 +431,7 @@ You quickly pull up [CHAT](https://www.doh.wa.gov/ForPublicHealthandHealthcarePr
   wabirth <- get_data_birth(cols = c("chi_age", "chi_year"), year = 2019, kingco = F)
   
   births <- rbind(kcbirth[, geo := "King County"], wabirth[, geo := "WA State"])
-  births <- births[chi_age %in% 13:19]
+      births <- births[chi_age %in% 15:19]
   
   # collapse / aggregate
   births <- births[, .(births = .N), by = c("chi_age", "geo")] 
@@ -427,30 +441,25 @@ You quickly pull up [CHAT](https://www.doh.wa.gov/ForPublicHealthandHealthcarePr
 ```
 
 
-``` r
-head(births)
-```
-
-```
-##      age         geo births
-##    <int>      <char>  <int>
-## 1:    13 King County      1
-## 2:    14 King County      4
-## 3:    15 King County     10
-## 4:    16 King County     23
-## 5:    17 King County     44
-## 6:    18 King County    111
-```
+| age|geo         | births|
+|---:|:-----------|------:|
+|  15|King County |     10|
+|  16|King County |     23|
+|  17|King County |     44|
+|  18|King County |    111|
+|  19|King County |    227|
+|  15|WA State    |     69|
 
 **Get the female populations corresponding to the birth counts**
 
+
 ``` r
-  kcpop <- get_population(kingco = T, years = 2019, ages = 13:19, 
+  kcpop <- get_population(kingco = T, years = 2019, ages = 15:19, 
                           genders = "Female", group_by = "ages", 
                           geo_vintage = 2020, census_vintage = 2020)
   kcpop <- kcpop[, .(age, geo = geo_id, pop)] 
   
-  wapop <- get_population(kingco = F, years = 2019, ages = 13:19, 
+  wapop <- get_population(kingco = F, years = 2019, ages = 15:19, 
                           genders = "Female", group_by = "ages", 
                           geo_type = "zip", geo_vintage = 2020, 
                           census_vintage = 2020)
@@ -461,22 +470,17 @@ head(births)
 ```
 
 
-``` r
-head(pop)
-```
-
-```
-##      age         geo      pop
-##    <int>      <char>    <num>
-## 1:    18 King County 12277.00
-## 2:    19 King County 12496.99
-## 3:    13 King County 12403.00
-## 4:    15 King County 12164.00
-## 5:    16 King County 12103.00
-## 6:    17 King County 12155.00
-```
+| age|geo         |      pop|
+|---:|:-----------|--------:|
+|  18|King County | 12277.00|
+|  19|King County | 12496.99|
+|  15|King County | 12164.00|
+|  16|King County | 12103.00|
+|  17|King County | 12155.00|
+|  16|WA State    | 37190.02|
 
 **Merge population onto to birth counts**
+
 
 ``` r
   temp5 <- merge(births, pop, by = c("age", "geo"), all = T)
@@ -484,36 +488,18 @@ head(pop)
   head(temp5)
 ```
 
-```
-## Key: <age, geo>
-##      age         geo births      pop
-##    <int>      <char>  <int>    <num>
-## 1:    13 King County      1 12403.00
-## 2:    13    WA State      6 38673.18
-## 3:    14 King County      4 12273.00
-## 4:    14    WA State     16 38298.43
-## 5:    15 King County     10 12164.00
-## 6:    15    WA State     69 37614.02
-```
-  
 
-``` r
-head(temp5)
-```
+| age|geo         | births|      pop|
+|---:|:-----------|------:|--------:|
+|  15|King County |     10| 12164.00|
+|  15|WA State    |     69| 37614.02|
+|  16|King County |     23| 12103.00|
+|  16|WA State    |    190| 37190.02|
+|  17|King County |     44| 12155.00|
+|  17|WA State    |    348| 36706.23|
 
-```
-## Key: <age, geo>
-##      age         geo births      pop
-##    <int>      <char>  <int>    <num>
-## 1:    13 King County      1 12403.00
-## 2:    13    WA State      6 38673.18
-## 3:    14 King County      4 12273.00
-## 4:    14    WA State     16 38298.43
-## 5:    15 King County     10 12164.00
-## 6:    15    WA State     69 37614.02
-```
-  
 **Run `age_standardize()`**
+
 
 ``` r
   ex5.1 <- age_standardize(ph.data = temp5,
@@ -526,9 +512,16 @@ head(temp5)
                            group_by = "geo")
   head(ex5.1)
 ```
-According to your analysis, the crude King County teen birth rate is approximately half (4.89 / 10.82 = 0.452) of the WA State teen birth rate. This relationship remains largely unchanged after age-standardization  (4.81 / 10.7 = 0.45).
-  
-***
+
+
+|geo         | count|       pop| crude.rate| crude.lci| crude.uci| adj.rate| adj.lci| adj.uci|reference_pop                                         |
+|:-----------|-----:|---------:|----------:|---------:|---------:|--------:|-------:|-------:|:-----------------------------------------------------|
+|King County |   415|  61195.99|       6.78|      6.14|      7.47|     6.67|    6.04|    7.34|World (WHO 2000-2025) Std Million (single ages to 84) |
+|WA State    |  2838| 187407.59|      15.14|     14.59|     15.71|    14.91|   14.37|   15.47|World (WHO 2000-2025) Std Million (single ages to 84) |
+
+According to your analysis, the crude King County teen birth rate is approximately half (6.78 / 15.14 = 0.448) of the WA State teen birth rate. This relationship remains largely unchanged after age-standardization (6.67 / 14.91 = 0.447).
+
+------------------------------------------------------------------------
 
 ## Conclusion
 
