@@ -16,8 +16,8 @@ list_ref_pop()[1:5]
 ```
 
 ```
-## [1] "2000 U.S. Std Population (11 age groups)"                       "2000 U.S. Std Population (18 age groups - Census P25-1130)"     "2000 U.S. Std Population (19 age groups - Census P25-1130)"     "2000 U.S. Std Population (single ages to 84 - Census P25-1130)"
-## [5] "2000 U.S. Std Population (single ages to 99 - Census P25-1130)"
+## [1] "2000 U.S. Std Population (11 age groups)"                       "2000 U.S. Std Population (18 age groups - Census P25-1130)"     "2000 U.S. Std Population (19 age groups - Census P25-1130)"    
+## [4] "2000 U.S. Std Population (single ages to 84 - Census P25-1130)" "2000 U.S. Std Population (single ages to 99 - Census P25-1130)"
 ```
 
 The first one is the default reference population used by APDE and WA DOH. Taking a peek behind the curtain shows that each reference standard is a simple table of age ranges with their corresponding populations. 
@@ -534,4 +534,4 @@ According to your analysis, the crude King County teen birth rate is approximate
 
 If you've walked through this vignette and more or less understood what's going on, you're in good shape! If you're still confused, please walk through it again and then reach out if you still have questions. Good luck!
 
--- *Updated March 06, 2025*
+-- *Updated March 20, 2025*
