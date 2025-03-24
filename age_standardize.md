@@ -17,11 +17,8 @@ list_ref_pop()[1:5]
 ```
 
 ```
-## [1] "2000 U.S. Std Population (11 age groups)"                      
-## [2] "2000 U.S. Std Population (18 age groups - Census P25-1130)"    
-## [3] "2000 U.S. Std Population (19 age groups - Census P25-1130)"    
-## [4] "2000 U.S. Std Population (single ages to 84 - Census P25-1130)"
-## [5] "2000 U.S. Std Population (single ages to 99 - Census P25-1130)"
+## [1] "2000 U.S. Std Population (11 age groups)"                       "2000 U.S. Std Population (18 age groups - Census P25-1130)"     "2000 U.S. Std Population (19 age groups - Census P25-1130)"    
+## [4] "2000 U.S. Std Population (single ages to 84 - Census P25-1130)" "2000 U.S. Std Population (single ages to 99 - Census P25-1130)"
 ```
 
 The first one is the default reference population used by APDE and WA DOH. Taking a peek behind the curtain shows that each reference standard is a simple table of age ranges with their corresponding populations.
@@ -71,6 +68,8 @@ Arguments are the values that we send to a function when it is called. The stand
 7)  `conf.level` \<- a numeric value between 0.00 & 0.99, designates the confidence level (i.e., 1 - alpha) to be used in the calculations. The default is 0.95
 
 8)  `group_by` \<- a character vector, specifies the variable(s) by which to stratify the rate results (if any). The default is NULL (i.e., no stratification)
+
+9)  `diagnostic_report` \<- If `group_by` is used and there are groups with missing ages, setting `diagnostic_report = TRUE` returns a diagnostic table instead of normal results. Use this option if a warning about missing age groups appears when running the function normally.
 
 ## Preparing your dataset
 
@@ -477,7 +476,7 @@ You quickly pull up [CHAT](https://www.doh.wa.gov/ForPublicHealthandHealthcarePr
 |  15|King County | 12164.00|
 |  16|King County | 12103.00|
 |  17|King County | 12155.00|
-|  16|WA State    | 37190.02|
+|  19|WA State    | 38463.39|
 
 **Merge population onto to birth counts**
 
@@ -527,4 +526,4 @@ According to your analysis, the crude King County teen birth rate is approximate
 
 If you've walked through this vignette and more or less understood what's going on, you're in good shape! If you're still confused, please walk through it again and then reach out if you still have questions. Good luck!
 
--- *Updated March 20, 2025*
+-- *Updated March 24, 2025*
