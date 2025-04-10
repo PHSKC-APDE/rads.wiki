@@ -70,7 +70,7 @@ names(deaths)
 ```
 
 ```
-## [1] "chi_age"             "chi_year"            "nonseattle"          "underlying_cod_code"
+## [1] "underlying_cod_code" "chi_year"            "chi_age"             "nonseattle"
 ```
 
 ``` r
@@ -78,7 +78,7 @@ nrow(deaths) # should be ~65,000 based on apriori knowledge
 ```
 
 ```
-## [1] 67260
+## [1] 67514
 ```
 
 We see that the column names and the number of rows are what we expected. Now, let's identify the deaths from falls using the `rads::death_injury_matrix_count` function. To learn about this function, type `?death_injury_matrix_count` in your console or walk through the [death_functions wiki](https://github.com/PHSKC-APDE/rads/wiki). For now, just trust that this is the correct syntax:
@@ -98,9 +98,9 @@ head(deaths[deaths >9]) # only display non-suppressed data
 |mechanism |intent        | deaths| chi_age|
 |:---------|:-------------|------:|-------:|
 |Fall      |Unintentional |     10|      55|
-|Fall      |Unintentional |     11|      56|
+|Fall      |Unintentional |     12|      56|
 |Fall      |Unintentional |     12|      61|
-|Fall      |Unintentional |     10|      62|
+|Fall      |Unintentional |     12|      62|
 |Fall      |Unintentional |     13|      63|
 |Fall      |Unintentional |     14|      64|
 
@@ -116,9 +116,9 @@ head(deaths[count >9]) # only display non-suppressed data
 |intent        | age| count|
 |:-------------|---:|-----:|
 |Unintentional |  55|    10|
-|Unintentional |  56|    11|
+|Unintentional |  56|    12|
 |Unintentional |  61|    12|
-|Unintentional |  62|    10|
+|Unintentional |  62|    12|
 |Unintentional |  63|    13|
 |Unintentional |  64|    14|
 
@@ -203,9 +203,9 @@ head(deaths[count > 9]) # only display non-suppressed data
 | age|intent        | count|    pop|
 |---:|:-------------|-----:|------:|
 |  55|Unintentional |    10| 137420|
-|  56|Unintentional |    11| 135726|
+|  56|Unintentional |    12| 135726|
 |  61|Unintentional |    12| 124202|
-|  62|Unintentional |    10| 121765|
+|  62|Unintentional |    12| 121765|
 |  63|Unintentional |    13| 117825|
 |  64|Unintentional |    14| 109608|
 
@@ -231,9 +231,9 @@ head(est)
 |:----------------------|-----:|--------:|----------:|---------:|---------:|--------:|-------:|-------:|:----------------------------------------|
 |Homicide               |     0| 10953756|       0.00|      0.00|      0.03|     0.00|    0.00|    0.04|2000 U.S. Std Population (11 age groups) |
 |Legal intervention/war |     0| 10953756|       0.00|      0.00|      0.03|     0.00|    0.00|    0.04|2000 U.S. Std Population (11 age groups) |
-|Suicide                |    70| 10953756|       0.64|      0.50|      0.81|     0.61|    0.47|    0.78|2000 U.S. Std Population (11 age groups) |
+|Suicide                |    71| 10953756|       0.65|      0.51|      0.82|     0.62|    0.48|    0.79|2000 U.S. Std Population (11 age groups) |
 |Undetermined           |     9| 10953756|       0.08|      0.04|      0.16|     0.08|    0.04|    0.15|2000 U.S. Std Population (11 age groups) |
-|Unintentional          |  1209| 10953756|      11.04|     10.42|     11.68|    10.91|   10.30|   11.55|2000 U.S. Std Population (11 age groups) |
+|Unintentional          |  1220| 10953756|      11.14|     10.52|     11.78|    11.01|   10.39|   11.65|2000 U.S. Std Population (11 age groups) |
 
 Here we see that the King County **crude** and **adjusted** fall death rates can differ substantially (e.g., Unintentional) or slightly (e.g., Undetermined). 
 
@@ -247,7 +247,7 @@ In this example we will calculate the adjusted rate of deaths from any cause by 
 ``` r
 deaths <- get_data_death(cols = c('chi_age', 
                                   'chi_year',
-                                  'chi_geo_hra2010_short', 
+                                  'apde_geo_hra2010_short', 
                                   'underlying_cod_code'), 
                                year = c(2019), 
                                kingco = T)
@@ -260,7 +260,7 @@ Now let's crosswalk from King County HRAs to Regions using `rads::get_walk()`.
 xwalk <- rads::get_xwalk(geo1 = 'region10', geo2 = 'hra10')
 
 deaths <- merge(deaths, xwalk, 
-                by.x = "chi_geo_hra2010_short", by.y = "hra10", 
+                by.x = "apde_geo_hra2010_short", by.y = "hra10", 
                 all.x = T, all.y = F)
 
 deaths <- deaths[, .(age = chi_age, underlying_cod_code, Region = region10)]
@@ -269,7 +269,7 @@ nrow(deaths[is.na(Region)]) # rows with missing Region information
 ```
 
 ```
-## [1] 322
+## [1] 332
 ```
 
 
@@ -280,12 +280,12 @@ head(deaths)
 
 | age|underlying_cod_code |Region |
 |---:|:-------------------|:------|
-|  66|K703                |NA     |
-|  35|Y350                |NA     |
-|  76|I250                |NA     |
-|  46|K703                |NA     |
-|  65|N10                 |NA     |
-|  25|F191                |NA     |
+|  53|I250                |NA     |
+|  81|I469                |NA     |
+|  65|K700                |NA     |
+|  83|I350                |NA     |
+|  90|D649                |NA     |
+|  71|C220                |NA     |
 
 As you can see, there are few rows where the death data are missing a Region (due to a missing HRA). For simplicity sake, let's drop these rows.
 
@@ -305,12 +305,12 @@ head(deaths)
 
 | age|Region | count|
 |---:|:------|-----:|
-|  61|South  |    64|
-|  70|South  |    99|
-|  82|South  |   123|
-|  56|South  |    44|
-|  83|South  |   133|
-|  85|South  |   129|
+|  63|South  |    77|
+|  66|South  |    93|
+|  72|South  |   124|
+|  84|South  |   143|
+|  62|South  |    80|
+|  78|South  |   109|
 
 Finally, let's take a peak at the number of deaths by region:
 
@@ -322,12 +322,12 @@ deaths[, sum(count), Region]
 
 |Region  |   V1|
 |:-------|----:|
-|South   | 5207|
-|Seattle | 3986|
-|East    | 2853|
-|North   | 1095|
+|South   | 5236|
+|Seattle | 3991|
+|East    | 2857|
+|North   | 1107|
 
-This table of deaths by region shows that the number of deaths in South King County is five times higher than those in North King County (5207 vs. 1095). Does that mean the death *rates* in South King County are five times higher than those in North King County? Let's get the corresponding population data and find out.
+This table of deaths by region shows that the number of deaths in South King County is five times higher than those in North King County (5236 vs. 1107). Does that mean the death *rates* in South King County are five times higher than those in North King County? Let's get the corresponding population data and find out.
 
 ### STEP 2: Create a table of **population denominators**
 
@@ -427,12 +427,12 @@ head(est)
 
 |Region  | count|      pop| crude.rate| crude.lci| crude.uci| adj.rate| adj.lci| adj.uci|reference_pop                            |
 |:-------|-----:|--------:|----------:|---------:|---------:|--------:|-------:|-------:|:----------------------------------------|
-|East    |  2853| 576908.4|     494.53|    476.55|    513.02|   487.80|  469.93|  506.25|2000 U.S. Std Population (11 age groups) |
-|North   |  1095| 134966.9|     811.31|    763.96|    860.82|   643.67|  605.36|  684.15|2000 U.S. Std Population (11 age groups) |
-|Seattle |  3986| 728014.1|     547.52|    530.65|    564.78|   565.28|  547.58|  583.52|2000 U.S. Std Population (11 age groups) |
-|South   |  5207| 787865.5|     660.90|    643.07|    679.10|   643.22|  625.60|  661.22|2000 U.S. Std Population (11 age groups) |
+|East    |  2857| 576908.4|     495.23|    477.23|    513.73|   488.53|  470.64|  506.99|2000 U.S. Std Population (11 age groups) |
+|North   |  1107| 134966.9|     820.20|    772.59|    869.98|   650.89|  612.36|  691.59|2000 U.S. Std Population (11 age groups) |
+|Seattle |  3991| 728014.1|     548.20|    531.33|    565.48|   566.03|  548.32|  584.29|2000 U.S. Std Population (11 age groups) |
+|South   |  5236| 787865.5|     664.58|    646.70|    682.83|   647.10|  629.43|  665.17|2000 U.S. Std Population (11 age groups) |
 
-Here we see that the the **crude rate is lower** in South King County (660.9) compared to North King County (811.31). This flips the relationship we saw with the counts (5207 vs 1095), but does not account for differences in the population structure in the two regions. In contrast, the **adjusted rate is higher** in South King County (643.22) vs. North King County(643.67) .
+Here we see that the the **crude rate is lower** in South King County (664.58) compared to North King County (820.2). This flips the relationship we saw with the counts (5236 vs 1107), but does not account for differences in the population structure in the two regions. In contrast, the **adjusted rate is higher** in South King County (647.1) vs. North King County(650.89) .
 
 # Conclusion
 
@@ -450,5 +450,5 @@ We hope this vignettes has convinced you of two things:
 
 If you've walked through this vignette and more or less understood what's going on, you're in good shape! If you're still confused, please walk through it again and then reach out if you still have questions. Good luck!
 
--- *Updated March 06, 2025*
+-- *Updated April 10, 2025*
 
