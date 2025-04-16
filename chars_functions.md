@@ -55,19 +55,19 @@ library(data.table)
 
 # get_data_chars()
 
-`get_data_chars()` takes four potential arguments:
+`get_data_chars()` takes nine potential arguments:
 
-- `cols`: the names of the columns that you want to download. You will
-  dramatically speed up the download time if you only specify the
-  columns of genuine interest. However, calculation of CHARS injuries
-  uses many columns, not just the `DIAG1` column. So, if you are
-  interested in injuries, you might want to tough it out and download
-  all the relevant years of CHARS data.
+- `cols`: character. the names of the columns that you want to download.
+  You will dramatically speed up the download time if you only specify
+  the columns of genuine interest. However, calculation of CHARS
+  injuries uses many columns, not just the `DIAG1` column. So, if you
+  are interested in injuries, you might want to tough it out and
+  download all the relevant years of CHARS data.
 - `year`: the year(s) of interest, from 2012 to the present.
-- `kingco`: logical (T\|F) OR ‘zip’. True or false specifies whether to
-  limit the download to King County, based on the county of residence
-  variable. If you pass `kingco = 'zip'`, it will download King County,
-  but will define it based on zip codes instead.
+- `kingco`: logical (T\|F) . True or false specifies whether to limit
+  the download to King County, based on **truncated** ZIP codes (980##
+  and 981##).
+- `version`: character. Either `'final'` or `'stage'.`
 - `wastate`: logical (T\|F). When false, data will include Oregon.
 - `inpatient`: logical (T\|F). When false, data will include observation
   patients (i.e., outpatients).
@@ -77,16 +77,16 @@ library(data.table)
   100 to match population data top coding.
 
 If you do not specify any of the arguments, you will get all CHARS data
-columns, for the latest year, for King County (defined by the county of
-residence indicator), limited to inpatients, including those who died
-while hospitalized, with deaths top coded to 100.
+columns, for the latest year, for King County (defined by truncated ZIP
+codes), limited to inpatients, including those who died while
+hospitalized, with deaths top coded to 100.
 
 ``` r
-charsDT <- get_data_chars(year = 2021)
+charsDT <- get_data_chars(year = 2023)
 dim(charsDT) # dimensions of the downloaded CHARS data  
 ```
 
-    [1] 149099    146
+    [1] 178316    145
 
 ``` r
 names(charsDT)[1:6] # names of the first 6 columns
@@ -104,13 +104,50 @@ unique(charsDT$chi_geo_kc) # confirm data is limited to King County
 unique(charsDT$chi_year) # check the year
 ```
 
-    [1] 2021
+    [1] 2023
 
 ``` r
 max(charsDT$chi_age, na.rm = T) # check top coding
 ```
 
     [1] 100
+
+## :warning: A note about King County population denominators
+
+**Important note:** Since King County in CHARS data is defined by
+truncated ZIP codes (980## and 981##), the correct denominator when
+calculating rates should be defined the same way. To be clear, this
+means you should **NOT** **use `get_population(kingco = T)`** for King
+County CHARS denominators. Instead, you should get ZIP code population
+data and aggregate it for King County.
+
+Here’s an example of how to obtain a King County population denominator
+by age, gender, and race (with Hispanic as a race):
+
+``` r
+# Get ZIP code level population data
+denominator <- get_population(kingco = FALSE, 
+                             geo_type = 'zip', 
+                             group_by = c('ages', 'genders', 'race_eth'))
+
+# Subset to ZIP that begin with 980/981
+denominator <- denominator[grepl('^980|^981', geo_id)]
+
+# Sum the population across all these ZIP codes by gender, race/eth, and age
+denominator <- denominator[, .(pop = sum(pop)), .(gender, race_eth, age)]
+
+# Label it as King County
+denominator[, geo_id := 'King County']
+```
+
+| gender | race_eth | age |        pop | geo_id      |
+|:-------|:---------|----:|-----------:|:------------|
+| Male   | Hispanic |  20 | 2369.01744 | King County |
+| Female | AIAN     |  67 |   50.69499 | King County |
+| Male   | Hispanic |  71 |  338.80096 | King County |
+| Female | Hispanic |  62 |  703.97759 | King County |
+| Female | Asian    |  21 | 3502.11796 | King County |
+| Female | Asian    |  96 |   92.76393 | King County |
 
 # chars_icd_ccs()
 
@@ -225,7 +262,7 @@ However, before we begin, let’s review the possible arguments used by
 
 | icdcm_desc                                    | hospitalizations |
 |:----------------------------------------------|:-----------------|
-| Hypertensive heart disease with heart failure | 1,748            |
+| Hypertensive heart disease with heart failure | 2,313            |
 
 ## getting CHARS counts by ICD-10-CM description
 
@@ -237,11 +274,11 @@ However, before we begin, let’s review the possible arguments used by
 | icdcm_desc | hospitalizations |
 |:---|:---|
 | Hypertensive heart disease | 0 |
-| Hypertensive heart disease with heart failure | 1,748 |
+| Hypertensive heart disease with heart failure | 2,313 |
 | Hypertensive heart disease without heart failure | 3 |
 | Pre-existing hypertensive heart disease compl preg/chldbrth | 0 |
 | Pre-existing hypertensive heart disease comp pregnancy | 0 |
-| Pre-existing hypertensive heart disease comp childbirth | 0 |
+| Pre-existing hypertensive heart disease comp childbirth | 1 |
 | Pre-existing hypertensive heart disease comp the puerperium | 0 |
 
 Note that, since the string matches are not case sensitive and find
@@ -256,7 +293,7 @@ to specify the full string exactly.
 
 | icdcm_desc                                    | hospitalizations |
 |:----------------------------------------------|:-----------------|
-| Hypertensive heart disease with heart failure | 1,748            |
+| Hypertensive heart disease with heart failure | 2,313            |
 
 ## getting CHARS counts by CCSR detailed description
 
@@ -267,10 +304,10 @@ to specify the full string exactly.
 
 | detailed_desc | hospitalizations |
 |:--------------|:-----------------|
-| Hypertension  | 5,908            |
+| Hypertension  | 7,326            |
 
-Note that the number of hospitalizations has increased (5,908 \>\>
-1,748). This is because there are 75 values of `icdcm_code` when
+Note that the number of hospitalizations has increased (7,326 \>\>
+2,313). This is because there are 75 values of `icdcm_code` when
 `chars_icd_ccs()[detailed == 'Hypertension']`. In other words, it
 aggregates icdcm = ‘I110’ along with 73 other icdcm codes.
 
@@ -283,10 +320,10 @@ aggregates icdcm = ‘I110’ along with 73 other icdcm codes.
 
 | midlevel_desc | hospitalizations |
 |:--------------|:-----------------|
-| Hypertension  | 6,233            |
+| Hypertension  | 7,696            |
 
 When using the midlevel aggregation, we see that our count increased yet
-again (6,233 \> 5,908). This is because there are 2 detailed level
+again (7,696 \> 7,326). This is because there are 2 detailed level
 aggregations that are combined into this single midlevel value. We can
 see this when we type
 `unique(chars_icd_ccs()[midlevel == 'Hypertension']$detailed)`, which
@@ -303,7 +340,7 @@ returns:
 
 | broad_desc                         | hospitalizations |
 |:-----------------------------------|:-----------------|
-| Diseases of the circulatory system | 20,917           |
+| Diseases of the circulatory system | 25,413           |
 
 Since there are even fewer CCSR broad categories (23), it further
 aggregates individual causes of hospitalization.
@@ -317,7 +354,7 @@ aggregates individual causes of hospitalization.
 
 | superlevel_desc  | hospitalizations |
 |:-----------------|:-----------------|
-| Chronic diseases | 55,349           |
+| Chronic diseases | 67,264           |
 
 Again, there are even fewer superlevel categories, so it further
 aggregates individual causes of hospitalization.
@@ -411,7 +448,7 @@ potential arguments:
 
 | mechanism     | intent  | hospitalizations |
 |:--------------|:--------|-----------------:|
-| Any mechanism | assault |              278 |
+| Any mechanism | assault |              288 |
 
 ## Specifying more than one intent and ignoring the mechanism
 
@@ -423,8 +460,8 @@ potential arguments:
 
 | mechanism     | intent       | hospitalizations |
 |:--------------|:-------------|-----------------:|
-| Any mechanism | assault      |              278 |
-| Any mechanism | undetermined |               52 |
+| Any mechanism | assault      |              288 |
+| Any mechanism | undetermined |               66 |
 
 Note that you can also specify more than one intent or mechanism using a
 vector with separated values.
@@ -448,7 +485,7 @@ vector with separated values.
 
 | mechanism             | intent     | hospitalizations |
 |:----------------------|:-----------|-----------------:|
-| motor_vehicle_traffic | Any intent |              756 |
+| motor_vehicle_traffic | Any intent |              850 |
 
 ## What happens if you specify ‘none’ for both the mechanism and intent?
 
@@ -462,7 +499,7 @@ You get hospitalizations due to any injury.
 
 | mechanism     | intent     | hospitalizations |
 |:--------------|:-----------|:-----------------|
-| Any mechanism | Any intent | 7,462            |
+| Any mechanism | Any intent | 9,405            |
 
 ## What happens if you don’t specify the mechanism and intent?
 
@@ -475,13 +512,13 @@ at just the top 10 for convenience.
 
 | mechanism     | intent        | hospitalizations |
 |:--------------|:--------------|:-----------------|
-| Any mechanism | Any intent    | 7,462            |
-| Any mechanism | assault       | 278              |
-| Any mechanism | intentional   | 572              |
-| Any mechanism | legal         | 7                |
-| Any mechanism | undetermined  | 52               |
-| Any mechanism | unintentional | 6,553            |
-| bites_stings  | Any intent    | 25               |
+| Any mechanism | Any intent    | 9,405            |
+| Any mechanism | assault       | 288              |
+| Any mechanism | intentional   | 562              |
+| Any mechanism | legal         | 3                |
+| Any mechanism | undetermined  | 66               |
+| Any mechanism | unintentional | 8,486            |
+| bites_stings  | Any intent    | 29               |
 | bites_stings  | assault       | 0                |
 | bites_stings  | intentional   | 0                |
 | bites_stings  | legal         | 0                |
@@ -505,8 +542,8 @@ at just the top 10 for convenience.
 
 | def    | mechanism     | intent     | hospitalizations |
 |:-------|:--------------|:-----------|:-----------------|
-| narrow | Any mechanism | Any intent | 7,462            |
-| broad  | Any mechanism | Any intent | 11,618           |
+| narrow | Any mechanism | Any intent | 9,405            |
+| broad  | Any mechanism | Any intent | 14,814           |
 
 These tables show that there is a huge difference in the number of
 hospitalizations, dependent upon the definition that you use. Unless you
@@ -524,4 +561,4 @@ If you’ve read through this vignette and the corresponding help files
 and are still confused, please feel free to reach out for assistance.
 You may have found a bug, who knows? Good luck!
 
-– *Updated March 06, 2025*
+– *Updated April 16, 2025*

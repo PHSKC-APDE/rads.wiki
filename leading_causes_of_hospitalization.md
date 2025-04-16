@@ -22,9 +22,9 @@
   ICD-10-CM diagnoses, which aggregates more than 70,000 ICD-10-CM
   diagnosis codes into over 530 clinically meaningful categories.’ The
   CCSR is the inspiration for the ‘CCS’ table available through
-  `rads::chars_icd_ccs()` / `[ref].[icdcm_codes]`. As of March 06, 2025,
-  the CCS table provides the aggregation of 15,016 ICD-9-CM codes and
-  101,355 ICD-10-CM codes into 8 `superlevel`, 23 `broad` level, 177
+  `rads::chars_icd_ccs()` and `[ref].[icdcm_codes]`. As of April 16,
+  2025, the CCS table provides the aggregation of 15,016 ICD-9-CM codes
+  and 101,355 ICD-10-CM codes into 8 `superlevel`, 23 `broad` level, 177
   `midlevel`, and 516 `detailed` level categories.
 
 - The CCS `detailed` level categorizations form the basis for our
@@ -53,10 +53,10 @@
 
 - The [CHARS directory in the CHI
   repo](https://github.com/PHSKC-APDE/chi/tree/main/chars) has the code
-  used to create the leading causes of death for CHNA / CHI. It is
-  somewhat complex because of the various iterations needed for these
-  projects. However, underneath the complexity, it *should* follow the
-  structure described above.
+  used to create the leading causes of hospitalization for CHNA / CHI.
+  It is somewhat complex because of the various iterations needed for
+  these projects. However, underneath the complexity, it *should* follow
+  the structure described above.
 
 ### Overview
 
@@ -112,7 +112,8 @@ Split off the the chars data that will be used with
 # Identify and save the non-external cause data
 chars_non_injury <- chars[!(injury_nature_narrow == 1 &
                               !is.na(injury_intent) &
-                              !is.na(injury_mechanism))]
+                              !is.na(injury_mechanism)) &
+                            !is.na(diag1)] # cannot use without diagnosis code
 ```
 
 ## (3) Get counts
@@ -207,11 +208,13 @@ counts_ccs <- counts_ccs[detailed_desc %in% detailed.causes]
 ### Combine counts
 
 ``` r
-# Tidy CCS table
+# Merge on superlevel designation
 counts_ccs <- merge(counts_ccs, 
-                    unique(rads::chars_icd_ccs()[, .(detailed, superlevel)]), # merge on superlevel
+                    unique(rads::chars_icd_ccs()[, .(detailed, superlevel)]), 
                     by.x = 'detailed_desc', by.y = 'detailed', 
                     all.x = TRUE, all.y = FALSE)
+
+# Tidy CCS table
 counts_ccs <- counts_ccs[, .(cause_category = superlevel, 
                              cause = detailed_desc, 
                              gender = chi_sex, 
@@ -234,6 +237,9 @@ counts <- rbind(counts_any,
 # Drop if missing gender because cannot merge with population
 counts <- counts[!is.na(gender)]
 
+# Drop if missing age because cannot be used for age standardization
+counts <- counts[!is.na(age)]
+
 # Make sure age is an integer for merging with population
 counts[, age := as.integer(age)] 
 ```
@@ -246,20 +252,20 @@ head(counts[hospitalizations >= 10]); tail(counts[hospitalizations >= 10])
 
 | cause_category | cause      | gender | age | hospitalizations |
 |:---------------|:-----------|:-------|----:|-----------------:|
-| All causes     | All causes | Male   |   0 |            64276 |
-| All causes     | All causes | Female |   0 |            60547 |
-| All causes     | All causes | Male   |  34 |             2358 |
-| All causes     | All causes | Male   |  61 |             5967 |
-| All causes     | All causes | Male   |  26 |             1799 |
-| All causes     | All causes | Male   |  63 |             5865 |
+| All causes     | All causes | Male   |   0 |            73910 |
+| All causes     | All causes | Female |   0 |            69644 |
+| All causes     | All causes | Female |  39 |             6826 |
+| All causes     | All causes | Female |  81 |             5124 |
+| All causes     | All causes | Male   |  48 |             3763 |
+| All causes     | All causes | Female |  29 |            10540 |
 
 | cause_category | cause         | gender | age | hospitalizations |
 |:---------------|:--------------|:-------|----:|-----------------:|
-| Injuries       | unintentional | Male   |  95 |               84 |
-| Injuries       | unintentional | Male   |  96 |               71 |
-| Injuries       | unintentional | Male   |  97 |               59 |
-| Injuries       | unintentional | Male   |  98 |               37 |
-| Injuries       | unintentional | Male   |  99 |               17 |
+| Injuries       | unintentional | Male   |  95 |               87 |
+| Injuries       | unintentional | Male   |  96 |               76 |
+| Injuries       | unintentional | Male   |  97 |               70 |
+| Injuries       | unintentional | Male   |  98 |               38 |
+| Injuries       | unintentional | Male   |  99 |               21 |
 | Injuries       | unintentional | Male   | 100 |               30 |
 
 ### Ensure the count table has a row for every permutation of factors
@@ -273,7 +279,7 @@ events.
 ``` r
 # Get unique components for creation of dummy table
 category_cause <- unique(counts[, .(cause_category, cause)]) 
-gender_age <- CJ(gender = unique(counts$gender), age = 0:100) # cross join gender & age
+gender_age <- CJ(gender = unique(counts$gender), age = 0:100) 
 
 # Generate the dummy table
 dummy <- merge(category_cause[, constant := 1], 
@@ -294,13 +300,25 @@ counts[is.na(hospitalizations), hospitalizations := 0]
 
 ## (4) Merge corresponding population onto the count data
 
-Be sure that your call to rads::get_population provides the same years
+Be sure that your call to `rads::get_population` provides the same years
 and demographic strata that you have in your death counts!
 
+Also ***remember that King County in CHARS data is defined by truncated
+ZIP codes (980## and 981##)*** and the population denominator should be
+defined the same way.
+
 ``` r
-# Get corresponding population
-pop <- get_population(years = 2017:2021, group_by = c('genders', 'ages'))
-pop <- pop[, .(pop, age, gender)]
+# Get ZIP code level population data
+pop <- get_population(kingco = FALSE,
+                      years = 2017:2021,
+                      geo_type = 'zip', 
+                      group_by = c('ages', 'genders'))
+
+# Subset to ZIP that begin with 980/981
+pop <- pop[grepl('^980|^981', geo_id)]
+
+# Sum the population across all these ZIP codes by gender and age
+pop <- pop[, .(pop = sum(pop)), .(gender, age)]
 
 # Merge the population data onto the count data
 combo <- merge(counts, 
@@ -324,23 +342,30 @@ rates <- rates[, reference_pop := NULL]
 Take a peek at the rates …
 
 ``` r
-head(rates[count >= 10])
+head(rates)
 ```
 
 | gender | cause | cause_category | count | pop | crude.rate | crude.lci | crude.uci | adj.rate | adj.lci | adj.uci |
 |:---|:---|:---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Female | All causes | All causes | 457945 | 5555437 | 8243.19 | 8219.33 | 8267.10 | 7888.88 | 7865.59 | 7912.23 |
-| Female | Alcohol-related disorders | Behavioral health disorders | 3170 | 5553697 | 57.08 | 55.11 | 59.10 | 52.28 | 50.45 | 54.16 |
-| Female | Anxiety and fear-related disorders | Behavioral health disorders | 361 | 5553697 | 6.50 | 5.85 | 7.21 | 6.94 | 6.23 | 7.71 |
-| Female | Bipolar and related disorders | Behavioral health disorders | 4700 | 5553697 | 84.63 | 82.23 | 87.08 | 81.78 | 79.42 | 84.20 |
-| Female | Cannabis-related disorders | Behavioral health disorders | 68 | 5553697 | 1.22 | 0.95 | 1.55 | 1.24 | 0.96 | 1.58 |
-| Female | Depressive disorders | Behavioral health disorders | 7886 | 5553697 | 142.00 | 138.88 | 145.16 | 149.20 | 145.87 | 152.59 |
+| Female | All causes | All causes | 524205 | 6399249 | 8191.66 | 8169.50 | 8213.87 | 7838.84 | 7817.21 | 7860.53 |
+| Female | Alcohol-related disorders | Behavioral health disorders | 3652 | 6397427 | 57.09 | 55.25 | 58.97 | 52.19 | 50.49 | 53.94 |
+| Female | Anxiety and fear-related disorders | Behavioral health disorders | 422 | 6397427 | 6.60 | 5.98 | 7.26 | 7.05 | 6.38 | 7.77 |
+| Female | Bipolar and related disorders | Behavioral health disorders | 5330 | 6397427 | 83.31 | 81.09 | 85.58 | 81.06 | 78.87 | 83.31 |
+| Female | Cannabis-related disorders | Behavioral health disorders | 75 | 6397427 | 1.17 | 0.92 | 1.47 | 1.19 | 0.93 | 1.50 |
+| Female | Depressive disorders | Behavioral health disorders | 9091 | 6397427 | 142.10 | 139.20 | 145.06 | 150.70 | 147.57 | 153.89 |
 
-## (6) Identify leading causes based on COUNTS (using random ties method)
+## (6) Identify leading causes based on RATES (using random ties method)
+
+:bangbang: Prior to 2023 APDE ranked leading causes based on COUNTS.
+However, DOH’s change to providing truncated ZIP codes inflates the
+counts because the ZIP codes we use to define the county are known to
+span into some adjoining counties. We therefore rank the causes of
+hospitalization by RATES.
 
 ``` r
 # Create ranking (minus one, because want 'All causes' to have a rank of zero)
-ranking <- rates[, ranking := frank(-count, ties.method = 'dense') -1, .(gender)]
+ranking <- rates[, ranking := frank(-adj.rate, ties.method = 'dense') -1, 
+                 .(gender)]
 
 # Keep top 10 rankings
 ranking <- ranking[ranking %in% 0:10]
@@ -357,25 +382,28 @@ ranking <- ranking[, .(gender,
                        rate = adj.rate, 
                        rate_lower = adj.lci, 
                        rate_upper = adj.uci)]
+
+# Replace the count with NA to prevent misinterpretation
+ranking[, count := NA]
 ```
 
 View the top three leading causes of hospitalization by gender …
 
 ``` r
-print(ranking[count >= 10, .SD[1:4], gender])
+print(ranking[, .SD[1:4], gender])
 ```
 
 | gender | ranking | cause_category | cause | count | rate | rate_lower | rate_upper |
 |:---|---:|:---|:---|---:|---:|---:|---:|
-| Female | 0 | All causes | All causes | 457945 | 7888.88 | 7865.59 | 7912.23 |
-| Female | 1 | Infectious diseases | Septicemia | 23684 | 379.21 | 374.33 | 384.15 |
-| Female | 2 | Injuries | unintentional | 16796 | 267.61 | 263.51 | 271.76 |
-| Female | 3 | Chronic diseases | Hypertension | 15843 | 252.01 | 248.05 | 256.02 |
-| Male | 0 | All causes | All causes | 348097 | 6565.31 | 6543.05 | 6587.63 |
-| Male | 1 | Infectious diseases | Septicemia | 26244 | 484.89 | 478.89 | 490.96 |
-| Male | 2 | Injuries | unintentional | 16720 | 311.65 | 306.83 | 316.54 |
-| Male | 3 | Chronic diseases | Hypertension | 11950 | 231.02 | 226.79 | 235.32 |
+| Female | 0 | All causes | All causes | NA | 7838.84 | 7817.21 | 7860.53 |
+| Female | 1 | Infectious diseases | Septicemia | NA | 369.97 | 365.49 | 374.49 |
+| Female | 2 | Injuries | unintentional | NA | 260.63 | 256.88 | 264.43 |
+| Female | 3 | Chronic diseases | Hypertension | NA | 246.02 | 242.38 | 249.71 |
+| Male | 0 | All causes | All causes | NA | 6473.26 | 6452.67 | 6493.89 |
+| Male | 1 | Infectious diseases | Septicemia | NA | 474.24 | 468.72 | 479.82 |
+| Male | 2 | Injuries | unintentional | NA | 302.37 | 297.94 | 306.85 |
+| Male | 3 | Chronic diseases | Hypertension | NA | 220.42 | 216.57 | 224.32 |
 
 ## :star2: Finished!
 
-– *Updated March 06, 2025*
+– *Updated April 16, 2025*
