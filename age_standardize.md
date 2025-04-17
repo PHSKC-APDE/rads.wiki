@@ -17,8 +17,9 @@ list_ref_pop()[1:5]
 ```
 
 ```
-## [1] "2000 U.S. Std Population (11 age groups)"                       "2000 U.S. Std Population (18 age groups - Census P25-1130)"     "2000 U.S. Std Population (19 age groups - Census P25-1130)"    
-## [4] "2000 U.S. Std Population (single ages to 84 - Census P25-1130)" "2000 U.S. Std Population (single ages to 99 - Census P25-1130)"
+## [1] "2000 U.S. Std Population (11 age groups)"                       "2000 U.S. Std Population (18 age groups - Census P25-1130)"    
+## [3] "2000 U.S. Std Population (19 age groups - Census P25-1130)"     "2000 U.S. Std Population (single ages to 84 - Census P25-1130)"
+## [5] "2000 U.S. Std Population (single ages to 99 - Census P25-1130)"
 ```
 
 The first one is the default reference population used by APDE and WA DOH. Taking a peek behind the curtain shows that each reference standard is a simple table of age ranges with their corresponding populations.
@@ -476,7 +477,7 @@ You quickly pull up [CHAT](https://www.doh.wa.gov/ForPublicHealthandHealthcarePr
 |  15|King County | 12164.00|
 |  16|King County | 12103.00|
 |  17|King County | 12155.00|
-|  19|WA State    | 38463.39|
+|  18|WA State    | 46102.00|
 
 **Merge population onto to birth counts**
 
@@ -491,11 +492,11 @@ You quickly pull up [CHAT](https://www.doh.wa.gov/ForPublicHealthandHealthcarePr
 | age|geo         | births|      pop|
 |---:|:-----------|------:|--------:|
 |  15|King County |     10| 12164.00|
-|  15|WA State    |     69| 37614.02|
+|  15|WA State    |     69| 45952.23|
 |  16|King County |     23| 12103.00|
-|  16|WA State    |    190| 37190.02|
+|  16|WA State    |    190| 45429.22|
 |  17|King County |     44| 12155.00|
-|  17|WA State    |    348| 36706.23|
+|  17|WA State    |    348| 44930.21|
 
 **Run `age_standardize()`**
 
@@ -516,9 +517,9 @@ You quickly pull up [CHAT](https://www.doh.wa.gov/ForPublicHealthandHealthcarePr
 |geo         | count|       pop| crude.rate| crude.lci| crude.uci| adj.rate| adj.lci| adj.uci|reference_pop                                         |
 |:-----------|-----:|---------:|----------:|---------:|---------:|--------:|-------:|-------:|:-----------------------------------------------------|
 |King County |   415|  61195.99|       6.78|      6.14|      7.47|     6.67|    6.04|    7.34|World (WHO 2000-2025) Std Million (single ages to 84) |
-|WA State    |  2838| 187407.59|      15.14|     14.59|     15.71|    14.91|   14.37|   15.47|World (WHO 2000-2025) Std Million (single ages to 84) |
+|WA State    |  2838| 230488.22|      12.31|     11.86|     12.77|    12.03|   11.60|   12.49|World (WHO 2000-2025) Std Million (single ages to 84) |
 
-According to your analysis, the crude King County teen birth rate is approximately half (6.78 / 15.14 = 0.448) of the WA State teen birth rate. This relationship remains largely unchanged after age-standardization (6.67 / 14.91 = 0.447).
+According to your analysis, the crude King County teen birth rate is approximately half (6.78 / 12.31 = 0.551) of the WA State teen birth rate. This relationship remains largely unchanged after age-standardization (6.67 / 12.03 = 0.554).
 
 ------------------------------------------------------------------------
 
@@ -526,4 +527,4 @@ According to your analysis, the crude King County teen birth rate is approximate
 
 If you've walked through this vignette and more or less understood what's going on, you're in good shape! If you're still confused, please walk through it again and then reach out if you still have questions. Good luck!
 
--- *Updated March 24, 2025*
+-- *`Updated April 16, 2025 (rads v1.3.5)*
