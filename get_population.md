@@ -72,7 +72,7 @@ get_population()[]
 
 |     pop|geo_type |geo_id      |year |age   |gender       |race_eth                                                 |
 |-------:|:--------|:-----------|:----|:-----|:------------|:--------------------------------------------------------|
-| 2347800|kc       |King County |2023 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+| 2378100|kc       |King County |2024 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
 
 ## Example analyses
 
@@ -93,7 +93,7 @@ get_population(geo_type = 'wa',
 
 |     pop|geo_type |geo_id           |year |age   |gender       |race_eth                                                 | geo_id_code|
 |-------:|:--------|:----------------|:----|:-----|:------------|:--------------------------------------------------------|-----------:|
-| 7951150|wa       |Washington State |2023 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |          53|
+| 8035700|wa       |Washington State |2024 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |          53|
 
 **King County**
 
@@ -105,7 +105,7 @@ get_population(round = TRUE)[]
 
 |     pop|geo_type |geo_id      |year |age   |gender       |race_eth                                                 |
 |-------:|:--------|:-----------|:----|:-----|:------------|:--------------------------------------------------------|
-| 2347800|kc       |King County |2023 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+| 2378100|kc       |King County |2024 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
 
 **King County Regions**
 
@@ -119,10 +119,10 @@ get_population(geo_type = c("region"),
 
 |    pop|geo_type |geo_id  |year |age   |gender       |race_eth                                                 |geo_id_code |
 |------:|:--------|:-------|:----|:-----|:------------|:--------------------------------------------------------|:-----------|
-| 610531|region   |East    |2023 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |1           |
-| 815949|region   |South   |2023 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |4           |
-| 779200|region   |Seattle |2023 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |3           |
-| 142120|region   |North   |2023 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |2           |
+| 614564|region   |East    |2024 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |1           |
+| 821706|region   |South   |2024 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |4           |
+| 797700|region   |Seattle |2024 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |3           |
+| 144130|region   |North   |2024 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |2           |
 
 **King County Regions with `round=FALSE`**
 
@@ -137,10 +137,10 @@ rads::get_population(geo_type = 'region',
 
 |      pop|geo_type |geo_id  |year |age   |gender       |race_eth                                                 |geo_id_code |
 |--------:|:--------|:-------|:----|:-----|:------------|:--------------------------------------------------------|:-----------|
-| 610530.8|region   |East    |2023 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |1           |
-| 815949.2|region   |South   |2023 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |4           |
-| 779200.0|region   |Seattle |2023 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |3           |
-| 142120.0|region   |North   |2023 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |2           |
+| 614563.9|region   |East    |2024 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |1           |
+| 821706.1|region   |South   |2024 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |4           |
+| 797700.0|region   |Seattle |2024 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |3           |
+| 144130.0|region   |North   |2024 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |2           |
 
 **King County HRAs**
 
@@ -153,12 +153,12 @@ head(get_population(geo_type = c("hra"),
 
 |      pop|geo_type |geo_id                                                  |year |age   |gender       |race_eth                                                 |geo_id_code |
 |--------:|:--------|:-------------------------------------------------------|:----|:-----|:------------|:--------------------------------------------------------|:-----------|
-| 40630.78|hra      |Bellevue - Northeast                                    |2023 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |40          |
-| 40366.91|hra      |Bellevue - Central                                      |2023 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |36          |
-| 34751.07|hra      |Seattle - South Beacon Hill, Georgetown, and South Park |2023 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |30          |
-| 32481.40|hra      |Federal Way - North Corridor                            |2023 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |7           |
-| 58554.37|hra      |Kirkland - South                                        |2023 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |51          |
-| 43110.00|hra      |Bothell and Woodinville                                 |2023 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |60          |
+| 40640.25|hra      |Bellevue - Central                                      |2024 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |36          |
+| 40896.51|hra      |Bellevue - Northeast                                    |2024 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |40          |
+| 35054.98|hra      |Seattle - South Beacon Hill, Georgetown, and South Park |2024 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |30          |
+| 22000.00|hra      |Covington                                               |2024 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |11          |
+| 61910.00|hra      |Shoreline                                               |2024 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |61          |
+| 50566.25|hra      |Bear Creek and Greater Sammamish                        |2024 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |54          |
 
 **King County Zip codes**
 
@@ -171,12 +171,12 @@ head(get_population(geo_type = c("zip"),
 
 |       pop|geo_type |geo_id |year |age   |gender       |race_eth                                                 |
 |---------:|:--------|:------|:----|:-----|:------------|:--------------------------------------------------------|
-| 27208.473|zip      |98116  |2023 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
-| 39147.697|zip      |98002  |2023 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
-| 44400.461|zip      |98058  |2023 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
-|  7068.869|zip      |98047  |2023 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
-| 40468.373|zip      |98004  |2023 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
-| 30539.880|zip      |98107  |2023 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+| 24569.014|zip      |98178  |2024 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+| 29092.852|zip      |98011  |2024 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+| 26185.765|zip      |98075  |2024 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+| 44086.439|zip      |98125  |2024 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+| 28503.065|zip      |98102  |2024 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+|  3981.577|zip      |98051  |2024 |0-100 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
 
 
 **King County Census Tracts**
@@ -191,14 +191,14 @@ head(get_population(geo_type = c("tract"),
 ```
 
 
-|      pop|geo_type |geo_id      |year |age |gender       |race_eth                                                 |
-|--------:|:--------|:-----------|:----|:---|:------------|:--------------------------------------------------------|
-| 28.97523|tract    |53033022001 |2023 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
-| 38.43758|tract    |53033032706 |2023 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
-| 45.18529|tract    |53033032222 |2023 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
-| 86.33043|tract    |53033030306 |2023 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
-| 31.13833|tract    |53033025402 |2023 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
-| 68.58064|tract    |53033029406 |2023 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+|       pop|geo_type |geo_id      |year |age |gender       |race_eth                                                 |
+|---------:|:--------|:-----------|:----|:---|:------------|:--------------------------------------------------------|
+|  27.97442|tract    |53033001300 |2024 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+| 102.56269|tract    |53033030005 |2024 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+|  32.93070|tract    |53033020401 |2024 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+|  34.35188|tract    |53033025806 |2024 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+|  57.21224|tract    |53033024001 |2024 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+|  34.70830|tract    |53033011500 |2024 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
 
 **King County Census Block Groups**
 
@@ -212,14 +212,14 @@ head(get_population(geo_type = c("blkgrp"),
 ```
 
 
-|      pop|geo_type |geo_id       |year |age |gender       |race_eth                                                 |
-|--------:|:--------|:------------|:----|:---|:------------|:--------------------------------------------------------|
-| 46.54465|blkgrp   |530330305032 |2023 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
-| 22.78636|blkgrp   |530330323181 |2023 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
-| 32.22955|blkgrp   |530330302013 |2023 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
-| 21.02796|blkgrp   |530330317092 |2023 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
-| 25.79480|blkgrp   |530330319091 |2023 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
-| 18.57304|blkgrp   |530330117001 |2023 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+|       pop|geo_type |geo_id       |year |age |gender       |race_eth                                                 |
+|---------:|:--------|:------------|:----|:---|:------------|:--------------------------------------------------------|
+| 31.445280|blkgrp   |530330309024 |2024 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+| 12.074794|blkgrp   |530330106011 |2024 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+| 22.764878|blkgrp   |530330255003 |2024 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+| 12.027419|blkgrp   |530330252012 |2024 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+|  3.713155|blkgrp   |530330061004 |2024 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+| 12.242667|blkgrp   |530330227031 |2024 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
 
 **King County Census Blocks**
 
@@ -236,12 +236,12 @@ head(get_population(geo_type = c("blk"),
 
 |       pop|geo_type |geo_id          |year |age |gender       |race_eth                                                 |
 |---------:|:--------|:---------------|:----|:---|:------------|:--------------------------------------------------------|
-| 0.2281676|blk      |530330072031015 |2023 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
-| 2.1287912|blk      |530330295081004 |2023 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
-| 0.1382672|blk      |530330219051003 |2023 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
-| 0.6805427|blk      |530330290031009 |2023 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
-| 4.6944051|blk      |530330248002012 |2023 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
-| 3.6707334|blk      |530330024002001 |2023 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+| 0.6037123|blk      |530330254023018 |2024 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+| 5.1092879|blk      |530330044021004 |2024 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+| 0.6744307|blk      |530330268012000 |2024 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+| 1.4181219|blk      |530330279011007 |2024 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+| 2.7855590|blk      |530330312025016 |2024 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+| 0.1404601|blk      |530330053051010 |2024 |18  |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
 
 ### Other simple arguments
 
@@ -282,7 +282,7 @@ get_population(ages = 65:70)[]
 
 |      pop|geo_type |geo_id      |year |age   |gender       |race_eth                                                 |
 |--------:|:--------|:-----------|:----|:-----|:------------|:--------------------------------------------------------|
-| 131879.5|kc       |King County |2023 |65-70 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+| 132119.3|kc       |King County |2024 |65-70 |Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
 
 **King County multiple ages stratified**
 
@@ -293,12 +293,12 @@ get_population(ages = 65:70, group_by = "ages")[]
 
 |      pop|geo_type |geo_id      |year | age|gender       |race_eth                                                 |
 |--------:|:--------|:-----------|:----|---:|:------------|:--------------------------------------------------------|
-| 21284.97|kc       |King County |2023 |  68|Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
-| 23289.36|kc       |King County |2023 |  66|Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
-| 24280.91|kc       |King County |2023 |  65|Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
-| 20455.28|kc       |King County |2023 |  69|Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
-| 20365.60|kc       |King County |2023 |  70|Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
-| 22203.41|kc       |King County |2023 |  67|Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+| 21677.85|kc       |King County |2024 |  68|Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+| 23299.48|kc       |King County |2024 |  66|Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+| 24062.47|kc       |King County |2024 |  65|Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+| 20725.29|kc       |King County |2024 |  69|Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+| 19775.33|kc       |King County |2024 |  70|Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+| 22578.88|kc       |King County |2024 |  67|Female, Male |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
 
 **King County female only**
 
@@ -310,7 +310,7 @@ get_population(genders = "F")[]
 
 |     pop|geo_type |geo_id      |year |age   |gender |race_eth                                                 |
 |-------:|:--------|:-----------|:----|:-----|:------|:--------------------------------------------------------|
-| 1168852|kc       |King County |2023 |0-100 |Female |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+| 1182773|kc       |King County |2024 |0-100 |Female |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
 
 **King County gender stratified**
 
@@ -322,8 +322,8 @@ get_population(group_by = "genders")[]
 
 |     pop|geo_type |geo_id      |year |age   |gender |race_eth                                                 |
 |-------:|:--------|:-----------|:----|:-----|:------|:--------------------------------------------------------|
-| 1178948|kc       |King County |2023 |0-100 |Male   |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
-| 1168852|kc       |King County |2023 |0-100 |Female |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+| 1195327|kc       |King County |2024 |0-100 |Male   |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
+| 1182773|kc       |King County |2024 |0-100 |Female |AIAN, Asian, Black, Hispanic, Multiple race, NHPI, White |
 
 **King County AIAN (not Hispanic)**
 
@@ -336,7 +336,7 @@ get_population(races = "aian",
 
 |   pop|geo_type |geo_id      |year |age   |gender       |race_eth |
 |-----:|:--------|:-----------|:----|:-----|:------------|:--------|
-| 11431|kc       |King County |2023 |0-100 |Female, Male |AIAN     |
+| 11284|kc       |King County |2024 |0-100 |Female, Male |AIAN     |
 
 **King County AIAN (regardless of Hispanic ethnicity)**
 
@@ -350,7 +350,7 @@ get_population(races = "aian",
 
 |   pop|geo_type |geo_id      |year |age   |gender       |race |
 |-----:|:--------|:-----------|:----|:-----|:------------|:----|
-| 26651|kc       |King County |2023 |0-100 |Female, Male |AIAN |
+| 27123|kc       |King County |2024 |0-100 |Female, Male |AIAN |
 
 
 **King County stratified by Hispanic as race**
@@ -362,15 +362,15 @@ get_population(race_type = "race_eth",
 ```
 
 
-|        pop|geo_type |geo_id      |year |age   |gender       |race_eth      |
-|----------:|:--------|:-----------|:----|:-----|:------------|:-------------|
-| 1231286.22|kc       |King County |2023 |0-100 |Female, Male |White         |
-|   11431.00|kc       |King County |2023 |0-100 |Female, Male |AIAN          |
-|  161306.01|kc       |King County |2023 |0-100 |Female, Male |Multiple race |
-|  158298.90|kc       |King County |2023 |0-100 |Female, Male |Black         |
-|   21710.99|kc       |King County |2023 |0-100 |Female, Male |NHPI          |
-|  266461.97|kc       |King County |2023 |0-100 |Female, Male |Hispanic      |
-|  497304.91|kc       |King County |2023 |0-100 |Female, Male |Asian         |
+|     pop|geo_type |geo_id      |year |age   |gender       |race_eth      |
+|-------:|:--------|:-----------|:----|:-----|:------------|:-------------|
+| 1230939|kc       |King County |2024 |0-100 |Female, Male |White         |
+|   11284|kc       |King County |2024 |0-100 |Female, Male |AIAN          |
+|  165584|kc       |King County |2024 |0-100 |Female, Male |Multiple race |
+|  161584|kc       |King County |2024 |0-100 |Female, Male |Black         |
+|   22478|kc       |King County |2024 |0-100 |Female, Male |NHPI          |
+|  272996|kc       |King County |2024 |0-100 |Female, Male |Hispanic      |
+|  513235|kc       |King County |2024 |0-100 |Female, Male |Asian         |
 
 **King County stratified by race (Hispanic as ethnicity)**
 
@@ -381,14 +381,14 @@ get_population(race_type = "race",
 ```
 
 
-|        pop|geo_type |geo_id      |year |age   |gender       |race          |
-|----------:|:--------|:-----------|:----|:-----|:------------|:-------------|
-| 1387737.22|kc       |King County |2023 |0-100 |Female, Male |White         |
-|   26651.00|kc       |King County |2023 |0-100 |Female, Male |AIAN          |
-|  238532.00|kc       |King County |2023 |0-100 |Female, Male |Multiple race |
-|  167860.89|kc       |King County |2023 |0-100 |Female, Male |Black         |
-|   23386.99|kc       |King County |2023 |0-100 |Female, Male |NHPI          |
-|  503631.91|kc       |King County |2023 |0-100 |Female, Male |Asian         |
+|     pop|geo_type |geo_id      |year |age   |gender       |race          |
+|-------:|:--------|:-----------|:----|:-----|:------------|:-------------|
+| 1391318|kc       |King County |2024 |0-100 |Female, Male |White         |
+|   27123|kc       |King County |2024 |0-100 |Female, Male |AIAN          |
+|  244489|kc       |King County |2024 |0-100 |Female, Male |Multiple race |
+|  171318|kc       |King County |2024 |0-100 |Female, Male |Black         |
+|   24185|kc       |King County |2024 |0-100 |Female, Male |NHPI          |
+|  519667|kc       |King County |2024 |0-100 |Female, Male |Asian         |
 
 ### Complex arguments
 
@@ -406,18 +406,18 @@ print(setorder(reg_yr_gen, region, year, gender)[1:12])
 
 |region |year |gender |       pop|
 |:------|:----|:------|---------:|
-|East   |2017 |Female | 277920.69|
-|East   |2017 |Male   | 277717.34|
-|East   |2018 |Female | 282790.19|
-|East   |2018 |Male   | 282817.77|
-|East   |2019 |Female | 288268.06|
-|East   |2019 |Male   | 288640.38|
-|North  |2017 |Female |  66009.97|
-|North  |2017 |Male   |  63751.39|
-|North  |2018 |Female |  67053.21|
-|North  |2018 |Male   |  64812.04|
-|North  |2019 |Female |  68616.06|
-|North  |2019 |Male   |  66350.83|
+|East   |2017 |Female | 277919.83|
+|East   |2017 |Male   | 277718.20|
+|East   |2018 |Female | 282789.50|
+|East   |2018 |Male   | 282818.46|
+|East   |2019 |Female | 288267.60|
+|East   |2019 |Male   | 288640.84|
+|North  |2017 |Female |  66011.00|
+|North  |2017 |Male   |  63750.36|
+|North  |2018 |Female |  67053.90|
+|North  |2018 |Male   |  64811.35|
+|North  |2019 |Female |  68616.25|
+|North  |2019 |Male   |  66350.64|
 
 **King County regions stratified by year -- Female Hispanic and Asian-NH residents aged 16-25 only -- not rounded**
 
@@ -436,18 +436,18 @@ get_population(ages = 16:25,
 
 |        pop|geo_type |geo_id  |year |age   |gender |race_eth |geo_id_code |
 |----------:|:--------|:-------|:----|:-----|:------|:--------|:-----------|
-|  3301.6953|region   |East    |2019 |16-25 |Female |Hispanic |1           |
-|  3132.1682|region   |East    |2018 |16-25 |Female |Hispanic |1           |
-|  7696.4881|region   |South   |2017 |16-25 |Female |Asian    |4           |
-|  6089.3799|region   |East    |2017 |16-25 |Female |Asian    |1           |
-|  1142.1072|region   |North   |2017 |16-25 |Female |Asian    |2           |
-|  5515.9492|region   |Seattle |2017 |16-25 |Female |Hispanic |3           |
-|  2967.5679|region   |East    |2017 |16-25 |Female |Hispanic |1           |
-| 12905.7877|region   |Seattle |2019 |16-25 |Female |Asian    |3           |
-| 12301.7398|region   |Seattle |2018 |16-25 |Female |Asian    |3           |
-|  1013.2828|region   |North   |2019 |16-25 |Female |Hispanic |2           |
-|  7849.7054|region   |South   |2018 |16-25 |Female |Asian    |4           |
-|   967.2234|region   |North   |2018 |16-25 |Female |Hispanic |2           |
+|  3301.5919|region   |East    |2019 |16-25 |Female |Hispanic |1           |
+|  3132.0506|region   |East    |2018 |16-25 |Female |Hispanic |1           |
+|  7696.0761|region   |South   |2017 |16-25 |Female |Asian    |4           |
+|  6089.2159|region   |East    |2017 |16-25 |Female |Asian    |1           |
+|  1142.0371|region   |North   |2017 |16-25 |Female |Asian    |2           |
+|  2967.4452|region   |East    |2017 |16-25 |Female |Hispanic |1           |
+|  5515.6825|region   |Seattle |2017 |16-25 |Female |Hispanic |3           |
+| 12905.5073|region   |Seattle |2019 |16-25 |Female |Asian    |3           |
+| 12301.1721|region   |Seattle |2018 |16-25 |Female |Asian    |3           |
+|  1013.2724|region   |North   |2019 |16-25 |Female |Hispanic |2           |
+|  7849.3768|region   |South   |2018 |16-25 |Female |Asian    |4           |
+|   967.1974|region   |North   |2018 |16-25 |Female |Hispanic |2           |
 
 ## 'hispanic' as a `group_by` value
 
@@ -470,14 +470,14 @@ Sometimes a user might want to access population data by Hispanic ethnicity. To 
 
 |region  |hispanic     |       pop|
 |:-------|:------------|---------:|
-|East    |Hispanic     |  47748.83|
-|East    |Not Hispanic | 562781.93|
-|North   |Hispanic     |  14433.55|
-|North   |Not Hispanic | 127686.45|
-|Seattle |Hispanic     |  77899.56|
-|Seattle |Not Hispanic | 701300.44|
-|South   |Hispanic     | 126380.03|
-|South   |Not Hispanic | 689569.21|
+|East    |Hispanic     |  49317.01|
+|East    |Not Hispanic | 565246.86|
+|North   |Hispanic     |  15176.94|
+|North   |Not Hispanic | 128953.06|
+|Seattle |Hispanic     |  78327.60|
+|Seattle |Not Hispanic | 719372.40|
+|South   |Hispanic     | 130174.44|
+|South   |Not Hispanic | 691531.69|
 
 **Return all race x Hispanic ethnicity combinations**
 
@@ -490,20 +490,20 @@ print(setorder(race_x_eth, race_eth, hispanic))
 ```
 
 
-|year |race_eth      |hispanic     |         pop|
-|:----|:-------------|:------------|-----------:|
-|2023 |AIAN          |Hispanic     |   15219.996|
-|2023 |AIAN          |Not Hispanic |   11430.999|
-|2023 |Asian         |Hispanic     |    6326.998|
-|2023 |Asian         |Not Hispanic |  497304.908|
-|2023 |Black         |Hispanic     |    9561.997|
-|2023 |Black         |Not Hispanic |  158298.896|
-|2023 |Multiple race |Hispanic     |   77225.989|
-|2023 |Multiple race |Not Hispanic |  161306.011|
-|2023 |NHPI          |Hispanic     |    1676.000|
-|2023 |NHPI          |Not Hispanic |   21710.990|
-|2023 |White         |Hispanic     |  156450.994|
-|2023 |White         |Not Hispanic | 1231286.223|
+|year |race_eth      |hispanic     |     pop|
+|:----|:-------------|:------------|-------:|
+|2024 |AIAN          |Hispanic     |   15839|
+|2024 |AIAN          |Not Hispanic |   11284|
+|2024 |Asian         |Hispanic     |    6432|
+|2024 |Asian         |Not Hispanic |  513235|
+|2024 |Black         |Hispanic     |    9734|
+|2024 |Black         |Not Hispanic |  161584|
+|2024 |Multiple race |Hispanic     |   78905|
+|2024 |Multiple race |Not Hispanic |  165584|
+|2024 |NHPI          |Hispanic     |    1707|
+|2024 |NHPI          |Not Hispanic |   22478|
+|2024 |White         |Hispanic     |  160379|
+|2024 |White         |Not Hispanic | 1230939|
 
 **Return population of White residents by Hispanic ethnicity**
 
@@ -519,8 +519,8 @@ print(setorder(race_x_eth, race_eth, hispanic))
 
 |year |race_eth |hispanic     |     pop|
 |:----|:--------|:------------|-------:|
-|2023 |White    |Hispanic     |  156451|
-|2023 |White    |Not Hispanic | 1231286|
+|2024 |White    |Hispanic     |  160379|
+|2024 |White    |Not Hispanic | 1230939|
 
 ## Using get_population with a pre-existing connection to hhsaw
 
@@ -551,4 +551,4 @@ print(all.equal(r1,r2))
 ## [1] TRUE
 ```
 
--- *Updated March 06, 2025*
+-- *`Updated April 16, 2025 (rads v1.3.5)*

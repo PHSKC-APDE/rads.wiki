@@ -452,12 +452,12 @@ head(rates[count >= 10]) # suppress view
 
 | gender | ranking | cause_category | cause | count | rate | rate_lower | rate_upper |
 |:---|---:|:---|:---|---:|---:|---:|---:|
-| Female | NA | All causes | All causes | 34015 | 530.13 | 524.44 | 535.87 |
-| Female | NA | Infectious disease | COVID-19 (U07.1) | 986 | 15.35 | 14.39 | 16.36 |
-| Female | NA | Infectious disease | Certain other intestinal infections | 127 | 1.98 | 1.65 | 2.37 |
+| Female | NA | All causes | All causes | 34136 | 531.97 | 526.27 | 537.72 |
+| Female | NA | Infectious disease | COVID-19 (U07.1) | 993 | 15.46 | 14.51 | 16.48 |
+| Female | NA | Infectious disease | Certain other intestinal infections | 130 | 2.03 | 1.69 | 2.43 |
 | Female | NA | Infectious disease | Septicemia | 297 | 4.67 | 4.15 | 5.25 |
 | Female | NA | Infectious disease | Viral hepatitis | 47 | 0.71 | 0.52 | 0.96 |
-| Female | NA | Infectious disease | HIV disease | 16 | 0.25 | 0.14 | 0.42 |
+| Female | NA | Infectious disease | HIV disease | 17 | 0.27 | 0.16 | 0.45 |
 
 ### Infant deaths (ages\< 1)
 
@@ -520,14 +520,14 @@ print(ranking[count >= 10, .SD[1:4], gender])
 
 | gender | ranking | cause_category | cause | count | rate | rate_lower | rate_upper |
 |:---|---:|:---|:---|---:|---:|---:|---:|
-| Female | 0 | All causes | All causes | 34015 | 530.13 | 524.44 | 535.87 |
-| Female | 1 | Chronic disease | Cancer | 7160 | 114.01 | 111.35 | 116.73 |
-| Female | 2 | Chronic disease | Heart disease | 6079 | 92.46 | 90.13 | 94.85 |
-| Female | 3 | Chronic disease | Alzheimer’s disease | 3145 | 47.20 | 45.55 | 48.90 |
-| Male | 0 | All causes | All causes | 37058 | 754.04 | 746.18 | 761.95 |
-| Male | 1 | Chronic disease | Heart disease | 7889 | 163.34 | 159.66 | 167.08 |
-| Male | 2 | Chronic disease | Cancer | 7549 | 150.37 | 146.91 | 153.90 |
-| Male | 3 | Injury/violence | Unintentional injuries | 3482 | 62.25 | 60.15 | 64.41 |
+| Female | 0 | All causes | All causes | 34136 | 531.97 | 526.27 | 537.72 |
+| Female | 1 | Chronic disease | Cancer | 7176 | 114.22 | 111.56 | 116.94 |
+| Female | 2 | Chronic disease | Heart disease | 6096 | 92.74 | 90.40 | 95.13 |
+| Female | 3 | Chronic disease | Alzheimer’s disease | 3153 | 47.31 | 45.65 | 49.01 |
+| Male | 0 | All causes | All causes | 37227 | 758.27 | 750.39 | 766.22 |
+| Male | 1 | Chronic disease | Heart disease | 7915 | 164.09 | 160.41 | 167.85 |
+| Male | 2 | Chronic disease | Cancer | 7576 | 151.09 | 147.61 | 154.63 |
+| Male | 3 | Injury/violence | Unintentional injuries | 3522 | 62.97 | 60.86 | 65.14 |
 
 ### Infant deaths (ages\< 1)
 
@@ -562,4 +562,4 @@ print(infranking[count >= 10, .SD[1:4], gender])
 
 ## :star2: Finished!
 
-– *Updated March 06, 2025*
+– *\`Updated April 16, 2025 (rads v1.3.5)*

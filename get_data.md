@@ -70,7 +70,7 @@ str(birth)
 
 ```
 ## Classes 'data.table' and 'data.frame':	86154 obs. of  2 variables:
-##  $ chi_geo_kc: Factor w/ 1 level "King County": NA NA NA NA NA NA NA NA NA NA ...
+##  $ chi_geo_kc: Factor w/ 1 level "King County": NA NA NA NA 1 NA 1 NA 1 NA ...
 ##  $ chi_year  : int  2019 2019 2019 2019 2019 2019 2019 2019 2019 2019 ...
 ##  - attr(*, ".internal.selfref")=<externalptr>
 ```
@@ -94,14 +94,14 @@ head(birth)
 ```
 
 
-|chi_geo_kc | chi_year|
-|:----------|--------:|
-|NA         |     2019|
-|NA         |     2019|
-|NA         |     2019|
-|NA         |     2019|
-|NA         |     2019|
-|NA         |     2019|
+|chi_geo_kc  | chi_year|
+|:-----------|--------:|
+|NA          |     2019|
+|NA          |     2019|
+|NA          |     2019|
+|NA          |     2019|
+|King County |     2019|
+|NA          |     2019|
 
 ## Save time by identifying columns of interest
 
@@ -158,4 +158,4 @@ list_apde_data()
 ## [1] "birth" "brfss" "chars" "death" "hys"   "pums"
 ```
 
--- *Updated March 06, 2025*
+-- *`Updated April 16, 2025 (rads v1.3.5)*

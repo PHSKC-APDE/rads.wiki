@@ -406,4 +406,4 @@ print(ranking[, .SD[1:4], gender])
 
 ## :star2: Finished!
 
-– *Updated April 16, 2025*
+– *\`Updated April 16, 2025 (rads v1.3.5)*

@@ -477,7 +477,7 @@ You quickly pull up [CHAT](https://www.doh.wa.gov/ForPublicHealthandHealthcarePr
 |  15|King County | 12164.00|
 |  16|King County | 12103.00|
 |  17|King County | 12155.00|
-|  18|WA State    | 46102.00|
+|  15|WA State    | 45952.23|
 
 **Merge population onto to birth counts**
 

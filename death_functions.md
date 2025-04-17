@@ -74,7 +74,7 @@ ex0 <- get_data_death()
 ncol(ex0) # number of columns in the downloaded death data  
 ```
 
-    [1] 344
+    [1] 329
 
 ``` r
 names(ex0)[1:6] # names of the first 6 columns
@@ -93,7 +93,7 @@ unique(ex0$chi_geo_kc) # confirm data is limited to King County
 unique(ex0$chi_year) # check the year
 ```
 
-    [1] 2022
+    [1] 2023
 
 ``` r
 max(ex0$chi_age, na.rm = T) # check top coding
@@ -118,7 +118,7 @@ cleaned_icd_codes <- death_icd10_clean(icd_codes)
 ```
 
     Warning in death_icd10_clean(icd_codes): 
-    ⚠ There is at least one row where `icdcol` contains a hyphen (-), period (.), 
+    ⚠️ There is at least one row where `icdcol` contains a hyphen (-), period (.), 
     space or some other non alpha-numeric character. These characters have been deleted, 
     e.g., A85.2 will become A852. This is necessary because rads death functions expect
     pure alpha numeric ICD codes.
@@ -140,7 +140,7 @@ mydt[, cleaned_icd_codes := death_icd10_clean(icd_codes)]
 ```
 
     Warning in death_icd10_clean(icd_codes): 
-    ⚠  There is/are 1 value(s) in `icdcol` that do not follow the proper 
+    ⚠️  There is/are 1 value(s) in `icdcol` that do not follow the proper 
     ICD pattern. All ICDs that do not begin with a letter and end with
     a numeric have been replaced with NA.
 
@@ -222,29 +222,29 @@ Check the dimensions and column names
 dim(ex1)
 ```
 
-    [1] 14353     3
+    [1] 14405     3
 
 ``` r
 names(ex1)
 ```
 
-    [1] "chi_year"            "chi_geo_kc"          "underlying_cod_code"
+    [1] "underlying_cod_code" "chi_year"            "chi_geo_kc"         
 
 Let’s take a peek at the first 10 rows where the underlying cause of
 death is not missing to see the data structure.
 
-| chi_year | chi_geo_kc  | underlying_cod_code |
-|---------:|:------------|:--------------------|
-|     2020 | King County | P012                |
-|     2020 | King County | P021                |
-|     2020 | King County | I429                |
-|     2020 | King County | I330                |
-|     2020 | King County | J440                |
-|     2020 | King County | C259                |
-|     2020 | King County | J440                |
-|     2020 | King County | I059                |
-|     2020 | King County | E142                |
-|     2020 | King County | B182                |
+| underlying_cod_code | chi_year | chi_geo_kc  |
+|:--------------------|---------:|:------------|
+| I802                |     2020 | King County |
+| X44                 |     2020 | King County |
+| U071                |     2020 | King County |
+| K859                |     2020 | King County |
+| I251                |     2020 | King County |
+| I250                |     2020 | King County |
+| B182                |     2020 | King County |
+| C159                |     2020 | King County |
+| G309                |     2020 | King County |
+| J441                |     2020 | King County |
 
 Count deaths due to COVID-19 or viral hepatitis
 
@@ -255,8 +255,8 @@ dt1 <- death_113_count(ph.data = ex1,
 
 | cause.of.death   | causeid | deaths |
 |:-----------------|:--------|:-------|
-| All causes       | NA      | 14,353 |
-| COVID-19 (U07.1) | NA      | 969    |
+| All causes       | NA      | 14,405 |
+| COVID-19 (U07.1) | NA      | 976    |
 | Viral hepatitis  | 14      | 28     |
 
 Glancing at the table above, you’ll see that you have the two causes of
@@ -276,8 +276,8 @@ dt1.alt <- death_113_count(ph.data = ex1,
 
 | cause.of.death   | causeid | deaths |
 |:-----------------|:--------|:-------|
-| All causes       | NA      | 14,353 |
-| COVID-19 (U07.1) | NA      | 969    |
+| All causes       | NA      | 14,405 |
+| COVID-19 (U07.1) | NA      | 976    |
 | Viral hepatitis  | 14      | 28     |
 
 ### example \#2: 2019 & 2020 top five causes of death in `death_113_count()`
@@ -310,16 +310,16 @@ setorder(dt113_19_20, chi_year, rank)
 
 | cause.of.death | causeid | deaths | chi_year | rank |
 |:---|:---|:---|---:|---:|
-| All other diseases (Residual) | 95 | 1,693 | 2019 | 1 |
-| Alzheimer’s disease | 48 | 896 | 2019 | 2 |
-| All other forms of chronic ischemic heart disease | 55 | 787 | 2019 | 3 |
-| Cerebrovascular diseases | 61 | 688 | 2019 | 4 |
-| All other forms of heart disease | 59 | 612 | 2019 | 5 |
-| All other diseases (Residual) | 95 | 1,733 | 2020 | 1 |
-| COVID-19 (U07.1) | NA | 969 | 2020 | 2 |
-| Alzheimer’s disease | 48 | 904 | 2020 | 3 |
-| All other forms of chronic ischemic heart disease | 55 | 771 | 2020 | 4 |
-| Cerebrovascular diseases | 61 | 642 | 2020 | 5 |
+| All other diseases (Residual) | 95 | 1,701 | 2019 | 1 |
+| Alzheimer’s disease | 48 | 899 | 2019 | 2 |
+| All other forms of chronic ischemic heart disease | 55 | 789 | 2019 | 3 |
+| Cerebrovascular diseases | 61 | 690 | 2019 | 4 |
+| All other forms of heart disease | 59 | 614 | 2019 | 5 |
+| All other diseases (Residual) | 95 | 1,735 | 2020 | 1 |
+| COVID-19 (U07.1) | NA | 976 | 2020 | 2 |
+| Alzheimer’s disease | 48 | 906 | 2020 | 3 |
+| All other forms of chronic ischemic heart disease | 55 | 776 | 2020 | 4 |
+| Cerebrovascular diseases | 61 | 644 | 2020 | 5 |
 
 *Note!* Calculating the leading causes of death that we report publicly
 is more complicated. Please refer to the [CHI repository
@@ -349,11 +349,11 @@ dt3 <- dt3[cause.of.death == 'COVID-19 (U07.1)'] # limit output to COVID-19
 
 | cause.of.death   | causeid | deaths | ypll_65 |
 |:-----------------|:--------|:-------|:--------|
-| COVID-19 (U07.1) | NA      | 969    | 1,396   |
+| COVID-19 (U07.1) | NA      | 976    | 1,409   |
 
 The table above tells us that, if everyone who died from COVID-19 in
 2020 had lived to at least age 65, they would have lived a total of
-1,396 additional years.
+1,409 additional years.
 
 # death_130_count()
 
@@ -451,8 +451,8 @@ dt4.alt <- death_injury_matrix_count(ph.data = ex4,
 
 | mechanism     | intent     | deaths | chi_sex |
 |:--------------|:-----------|:-------|:--------|
-| Any mechanism | Any intent | 416    | Female  |
-| Any mechanism | Any intent | 931    | Male    |
+| Any mechanism | Any intent | 417    | Female  |
+| Any mechanism | Any intent | 934    | Male    |
 
 ### example \#5: 2016-2020 King County homicides (intent) by firearms (mechanism), stratified by sex
 
@@ -476,7 +476,7 @@ dt5 <- death_injury_matrix_count(ph.data = ex5,
 | mechanism | intent   | deaths | chi_sex |
 |:----------|:---------|-------:|:--------|
 | Firearm   | Homicide |     43 | Female  |
-| Firearm   | Homicide |    218 | Male    |
+| Firearm   | Homicide |    220 | Male    |
 
 ### example \#6: years of potential life lost due to firearm homicides 2016-2020
 
@@ -499,7 +499,7 @@ dt6 <- death_injury_matrix_count(ph.data = ex6,
 
 | mechanism | intent   | deaths | ypll_65 |
 |:----------|:---------|-------:|:--------|
-| Firearm   | Homicide |    261 | 8,727   |
+| Firearm   | Homicide |    263 | 8,796   |
 
 # death_other_count()
 
@@ -591,9 +591,9 @@ dt8 <- death_other_count(ph.data = ex8,
 
 | cause.of.death | deaths | ypll_65 |
 |:---------------|:-------|:--------|
-| All causes     | 15,033 | 68,480  |
-| Cancer         | 2,988  | 8,268   |
-| Heart disease  | 2,879  | 5,440   |
+| All causes     | 15,065 | 68,660  |
+| Cancer         | 2,990  | 8,268   |
+| Heart disease  | 2,882  | 5,478   |
 
 # life_table()
 
@@ -639,14 +639,14 @@ the actual table
 summary(ex9)
 ```
 
-     date_of_birth        date_of_death          chi_sex     
-     Min.   :1906-03-05   Min.   :2016-01-01   Female:32800  
-     1st Qu.:1929-06-03   1st Qu.:2017-03-31   Male  :34442  
-     Median :1939-08-04   Median :2018-07-18   NA's  :   18  
-     Mean   :1943-06-18   Mean   :2018-07-14                 
-     3rd Qu.:1953-05-04   3rd Qu.:2019-10-27                 
-     Max.   :2020-12-28   Max.   :2020-12-31                 
-     NA's   :2                                               
+     date_of_birth        date_of_death          chi_sex         
+     Min.   :1906-03-05   Min.   :2016-01-01   Length:67514      
+     1st Qu.:1929-06-04   1st Qu.:2017-04-01   Class :character  
+     Median :1939-08-08   Median :2018-07-18   Mode  :character  
+     Mean   :1943-06-21   Mean   :2018-07-14                     
+     3rd Qu.:1953-05-06   3rd Qu.:2019-10-27                     
+     Max.   :2020-12-28   Max.   :2020-12-31                     
+     NA's   :3                                                   
 
 Use `life_table_prep()` to aggregate the age interval specific count of
 deaths and the average fraction of the interval lived by those who died
@@ -662,12 +662,12 @@ dt9 = life_table_prep(ph.data = ex9,
 
 | ages | chi_sex | deaths |  fraction |
 |:-----|:--------|-------:|----------:|
+| NA   | Female  |      1 | 0.0000000 |
 | NA   | Male    |      2 | 0.0000000 |
-| 0-1  | Female  |    212 | 0.0613904 |
-| 0-1  | Male    |    268 | 0.0559866 |
+| 0-1  | Female  |    214 | 0.0608167 |
+| 0-1  | Male    |    270 | 0.0556378 |
 | 1-5  | NA      |      1 | 0.7156164 |
 | 1-5  | Female  |     28 | 0.2480545 |
-| 1-5  | Male    |     34 | 0.4037292 |
 
 Filter/delete rows with missing ages or non-binary sex because neither
 would have a corresponding population.
@@ -685,8 +685,8 @@ setnames(dt9, "chi_sex", "gender")
 
 | ages  | gender | deaths |  fraction |
 |:------|:-------|-------:|----------:|
-| 0-1   | Female |    212 | 0.0613904 |
-| 0-1   | Male   |    268 | 0.0559866 |
+| 0-1   | Female |    214 | 0.0608167 |
+| 0-1   | Male   |    270 | 0.0556378 |
 | 1-5   | Female |     28 | 0.2480545 |
 | 1-5   | Male   |     34 | 0.4037292 |
 | 10-15 | Female |     26 | 0.5178314 |
@@ -703,14 +703,14 @@ pop <- get_population(kingco = T,
 pop <- pop[, .(gender, age, pop)]
 ```
 
-| gender | age |      pop |
-|:-------|----:|---------:|
-| Male   |   0 | 61522.99 |
-| Female |   0 | 58893.99 |
-| Male   |   1 | 61493.99 |
-| Female |   1 | 58797.99 |
-| Male   |   2 | 62147.99 |
-| Female |   2 | 59179.99 |
+| gender | age |   pop |
+|:-------|----:|------:|
+| Male   |   0 | 61523 |
+| Female |   0 | 58894 |
+| Male   |   1 | 61494 |
+| Female |   1 | 58798 |
+| Male   |   2 | 62148 |
+| Female |   2 | 59180 |
 
 Now we need to aggregate the population data to use the same age
 intervals as the death data.
@@ -724,14 +724,14 @@ pop[age >= max(my.cuts), ages := paste0(max(my.cuts), "+")] # tidy
 pop <- pop[, .(pop = sum(pop)), .(gender, ages)] #tidy
 ```
 
-| gender | ages |       pop |
-|:-------|:-----|----------:|
-| Male   | 0-1  |  61522.99 |
-| Female | 0-1  |  58893.99 |
-| Male   | 1-5  | 248549.97 |
-| Female | 1-5  | 237206.97 |
-| Male   | 5-10 | 320543.96 |
-| Female | 5-10 | 304803.96 |
+| gender | ages |    pop |
+|:-------|:-----|-------:|
+| Male   | 0-1  |  61523 |
+| Female | 0-1  |  58894 |
+| Male   | 1-5  | 248550 |
+| Female | 1-5  | 237207 |
+| Male   | 5-10 | 320544 |
+| Female | 5-10 | 304804 |
 
 Merge the properly formatted death and population data together.
 
@@ -742,14 +742,14 @@ dt9 <- merge(dt9,
              all = T)
 ```
 
-| gender | ages  | deaths |  fraction |       pop |
-|:-------|:------|-------:|----------:|----------:|
-| Female | 0-1   |    212 | 0.0613904 |  58893.99 |
-| Female | 1-5   |     28 | 0.2480545 | 237206.97 |
-| Female | 10-15 |     26 | 0.5178314 | 306189.97 |
-| Female | 15-18 |     42 | 0.4281800 | 180200.99 |
-| Female | 18-20 |     29 | 0.3798422 | 123086.89 |
-| Female | 20-25 |    102 | 0.4517549 | 345662.75 |
+| gender | ages  | deaths |  fraction |      pop |
+|:-------|:------|-------:|----------:|---------:|
+| Female | 0-1   |    214 | 0.0608167 |  58894.0 |
+| Female | 1-5   |     28 | 0.2480545 | 237207.0 |
+| Female | 10-15 |     26 | 0.5178314 | 306190.0 |
+| Female | 15-18 |     42 | 0.4281800 | 180201.0 |
+| Female | 18-20 |     29 | 0.3798422 | 123086.9 |
+| Female | 20-25 |    102 | 0.4517549 | 345662.8 |
 
 Run `life_table()` function to create life tables for males and females.
 
@@ -769,8 +769,8 @@ dt9.lifetable[ages == '0-1',]
 
 | gender | fraction | ages | pop | deaths | mx | qx | lx | dx | ax | Lx | Tx | ex | ex_lower | ex_upper | ex_se |
 |:---|---:|:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Female | 0.0613904 | 0-1 | 58893.99 | 212 | 0.00360 | 0.00359 | 1e+05 | 359 | 0.06 | 99663 | 8405106 | 84.05 | 83.94 | 84.16 | 0.05726 |
-| Male | 0.0559866 | 0-1 | 61522.99 | 268 | 0.00436 | 0.00434 | 1e+05 | 434 | 0.06 | 99590 | 7957729 | 79.58 | 79.45 | 79.70 | 0.06377 |
+| Female | 0.0608167 | 0-1 | 58894 | 214 | 0.00363 | 0.00362 | 1e+05 | 362 | 0.06 | 99660 | 8401216 | 84.01 | 83.9 | 84.12 | 0.05728 |
+| Male | 0.0556378 | 0-1 | 61523 | 270 | 0.00439 | 0.00437 | 1e+05 | 437 | 0.06 | 99587 | 7952525 | 79.53 | 79.4 | 79.65 | 0.06376 |
 
 # Conclusion
 
@@ -783,4 +783,4 @@ If you’ve read through this vignette and the corresponding help files
 and are still confused, please feel free to reach out for assistance.
 You may have found a bug, who knows? Good luck!
 
-– *Updated March 06, 2025*
+– *\`Updated April 16, 2025 (rads v1.3.5)*

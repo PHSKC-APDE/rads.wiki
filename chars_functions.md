@@ -140,14 +140,14 @@ denominator <- denominator[, .(pop = sum(pop)), .(gender, race_eth, age)]
 denominator[, geo_id := 'King County']
 ```
 
-| gender | race_eth | age |        pop | geo_id      |
-|:-------|:---------|----:|-----------:|:------------|
-| Male   | Hispanic |  20 | 2369.01744 | King County |
-| Female | AIAN     |  67 |   50.69499 | King County |
-| Male   | Hispanic |  71 |  338.80096 | King County |
-| Female | Hispanic |  62 |  703.97759 | King County |
-| Female | Asian    |  21 | 3502.11796 | King County |
-| Female | Asian    |  96 |   92.76393 | King County |
+| gender | race_eth | age |       pop | geo_id      |
+|:-------|:---------|----:|----------:|:------------|
+| Male   | Asian    |  31 | 6758.7273 | King County |
+| Female | Asian    |  90 |  344.7699 | King County |
+| Male   | Hispanic |  40 | 2746.4555 | King County |
+| Female | Hispanic |   4 | 2823.6680 | King County |
+| Female | Hispanic |   6 | 2763.7782 | King County |
+| Female | Black    |  36 | 1588.3752 | King County |
 
 # chars_icd_ccs()
 
@@ -561,4 +561,4 @@ If you’ve read through this vignette and the corresponding help files
 and are still confused, please feel free to reach out for assistance.
 You may have found a bug, who knows? Good luck!
 
-– *Updated April 16, 2025*
+– *\`Updated April 16, 2025 (rads v1.3.5)*

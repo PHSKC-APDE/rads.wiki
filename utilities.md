@@ -142,16 +142,16 @@ head(dict, 10)
 
 | source      | varname | vartype   | values   | factor_labels | desc | notes | dict_updated |
 |:------------|:--------|:----------|:---------|:--------------|:-----|:------|:-------------|
-| sample_data | name    | character | Alicia   | NA            | NA   | NA    | 2025-03-06   |
-| sample_data | name    | character | Bianca   | NA            | NA   | NA    | 2025-03-06   |
-| sample_data | name    | character | Clarence | NA            | NA   | NA    | 2025-03-06   |
-| sample_data | name    | character | Dwane    | NA            | NA   | NA    | 2025-03-06   |
-| sample_data | name    | character | Eve      | NA            | NA   | NA    | 2025-03-06   |
-| sample_data | gender  | factor    | 1        | F             | NA   | NA    | 2025-03-06   |
-| sample_data | gender  | factor    | 2        | M             | NA   | NA    | 2025-03-06   |
-| sample_data | age     | integer   | 25       | NA            | NA   | NA    | 2025-03-06   |
-| sample_data | age     | integer   | 30       | NA            | NA   | NA    | 2025-03-06   |
-| sample_data | age     | integer   | 35       | NA            | NA   | NA    | 2025-03-06   |
+| sample_data | name    | character | Alicia   | NA            | NA   | NA    | 2025-04-16   |
+| sample_data | name    | character | Bianca   | NA            | NA   | NA    | 2025-04-16   |
+| sample_data | name    | character | Clarence | NA            | NA   | NA    | 2025-04-16   |
+| sample_data | name    | character | Dwane    | NA            | NA   | NA    | 2025-04-16   |
+| sample_data | name    | character | Eve      | NA            | NA   | NA    | 2025-04-16   |
+| sample_data | gender  | factor    | 1        | F             | NA   | NA    | 2025-04-16   |
+| sample_data | gender  | factor    | 2        | M             | NA   | NA    | 2025-04-16   |
+| sample_data | age     | integer   | 25       | NA            | NA   | NA    | 2025-04-16   |
+| sample_data | age     | integer   | 30       | NA            | NA   | NA    | 2025-04-16   |
+| sample_data | age     | integer   | 35       | NA            | NA   | NA    | 2025-04-16   |
 
 ### Suppressing sensitive information
 
@@ -167,16 +167,16 @@ head(dict_suppressed, 10)
 
 | source | varname | vartype | values | factor_labels | desc | notes | dict_updated |
 |:---|:---|:---|:---|:---|:---|:---|:---|
-| sample_data | name | character | *suppressed* | NA | NA | NA | 2025-03-06 |
-| sample_data | gender | factor | 1 | F | NA | NA | 2025-03-06 |
-| sample_data | gender | factor | 2 | M | NA | NA | 2025-03-06 |
-| sample_data | age | integer | 25 | NA | NA | NA | 2025-03-06 |
-| sample_data | age | integer | 30 | NA | NA | NA | 2025-03-06 |
-| sample_data | age | integer | 35 | NA | NA | NA | 2025-03-06 |
-| sample_data | age | integer | 40 | NA | NA | NA | 2025-03-06 |
-| sample_data | age | integer | 45 | NA | NA | NA | 2025-03-06 |
-| sample_data | score | numeric | 78.5 | NA | NA | NA | 2025-03-06 |
-| sample_data | score | numeric | 85.5 | NA | NA | NA | 2025-03-06 |
+| sample_data | name | character | *suppressed* | NA | NA | NA | 2025-04-16 |
+| sample_data | gender | factor | 1 | F | NA | NA | 2025-04-16 |
+| sample_data | gender | factor | 2 | M | NA | NA | 2025-04-16 |
+| sample_data | age | integer | 25 | NA | NA | NA | 2025-04-16 |
+| sample_data | age | integer | 30 | NA | NA | NA | 2025-04-16 |
+| sample_data | age | integer | 35 | NA | NA | NA | 2025-04-16 |
+| sample_data | age | integer | 40 | NA | NA | NA | 2025-04-16 |
+| sample_data | age | integer | 45 | NA | NA | NA | 2025-04-16 |
+| sample_data | score | numeric | 78.5 | NA | NA | NA | 2025-04-16 |
+| sample_data | score | numeric | 85.5 | NA | NA | NA | 2025-04-16 |
 
 ### Incorporating reference information
 
@@ -202,14 +202,14 @@ head(dict_with_ref, 8)
 
 | source | varname | vartype | values | factor_labels | desc | notes | dict_updated |
 |:---|:---|:---|:---|:---|:---|:---|:---|
-| sample_data | name | character | Alicia | NA | Full name | May contain special characters | 2025-03-06 |
-| sample_data | name | character | Bianca | NA | Full name | May contain special characters | 2025-03-06 |
-| sample_data | name | character | Clarence | NA | Full name | May contain special characters | 2025-03-06 |
-| sample_data | name | character | Dwane | NA | Full name | May contain special characters | 2025-03-06 |
-| sample_data | name | character | Eve | NA | Full name | May contain special characters | 2025-03-06 |
-| sample_data | gender | factor | 1 | F | Gender | Binary classification | 2025-03-06 |
-| sample_data | gender | factor | 2 | M | Gender | Binary classification | 2025-03-06 |
-| sample_data | age | integer | 25 | NA | Age in years | Rounded to nearest year | 2025-03-06 |
+| sample_data | name | character | Alicia | NA | Full name | May contain special characters | 2025-04-16 |
+| sample_data | name | character | Bianca | NA | Full name | May contain special characters | 2025-04-16 |
+| sample_data | name | character | Clarence | NA | Full name | May contain special characters | 2025-04-16 |
+| sample_data | name | character | Dwane | NA | Full name | May contain special characters | 2025-04-16 |
+| sample_data | name | character | Eve | NA | Full name | May contain special characters | 2025-04-16 |
+| sample_data | gender | factor | 1 | F | Gender | Binary classification | 2025-04-16 |
+| sample_data | gender | factor | 2 | M | Gender | Binary classification | 2025-04-16 |
+| sample_data | age | integer | 25 | NA | Age in years | Rounded to nearest year | 2025-04-16 |
 
 ### Handling numerous unique values
 
@@ -232,14 +232,14 @@ head(large_dict, 8)
 
 | source | varname | vartype | values | factor_labels | desc | notes | dict_updated |
 |:---|:---|:---|:---|:---|:---|:---|:---|
-| large_sample | id | integer | min = 1, max = 1000 | NA | NA | NA | 2025-03-06 |
-| large_sample | category | character | a | NA | NA | NA | 2025-03-06 |
-| large_sample | category | character | b | NA | NA | NA | 2025-03-06 |
-| large_sample | category | character | c | NA | NA | NA | 2025-03-06 |
-| large_sample | category | character | d | NA | NA | NA | 2025-03-06 |
-| large_sample | category | character | e | NA | NA | NA | 2025-03-06 |
-| large_sample | category | character | … | NA | NA | NA | 2025-03-06 |
-| large_sample | value | numeric | min = -3.33, max = 3.73 | NA | NA | NA | 2025-03-06 |
+| large_sample | id | integer | min = 1, max = 1000 | NA | NA | NA | 2025-04-16 |
+| large_sample | category | character | a | NA | NA | NA | 2025-04-16 |
+| large_sample | category | character | b | NA | NA | NA | 2025-04-16 |
+| large_sample | category | character | c | NA | NA | NA | 2025-04-16 |
+| large_sample | category | character | d | NA | NA | NA | 2025-04-16 |
+| large_sample | category | character | e | NA | NA | NA | 2025-04-16 |
+| large_sample | category | character | … | NA | NA | NA | 2025-04-16 |
+| large_sample | value | numeric | min = -3.33, max = 3.73 | NA | NA | NA | 2025-04-16 |
 
 ## format_time() and format_time_simple()
 
@@ -640,13 +640,13 @@ Benefits include:
 
     🙂 Success! Your desired TSQL data types are suitable for your dataset.
 
-    2025-03-06 15:16:35.274088: Loading chunk 1 of 4: rows 1-3,333
+    2025-04-16 17:46:10.03339: Loading chunk 1 of 4: rows 1-3,333
 
-    2025-03-06 15:16:36.492422: Loading chunk 2 of 4: rows 3,334-6,666
+    2025-04-16 17:46:10.456926: Loading chunk 2 of 4: rows 3,334-6,666
 
-    2025-03-06 15:16:36.814636: Loading chunk 3 of 4: rows 6,667-9,999
+    2025-04-16 17:46:10.82979: Loading chunk 3 of 4: rows 6,667-9,999
 
-    2025-03-06 15:16:37.104481: Loading chunk 4 of 4: rows 10,000-10,000
+    2025-04-16 17:46:11.188331: Loading chunk 4 of 4: rows 10,000-10,000
 
     🙂 🎉 🎊 🌈 
      Congratulations! All the rows in {ph.data} were successfully uploaded.
@@ -663,7 +663,7 @@ to HHSAW when possible.
 
     <OdbcConnection> DColombara@kingcounty.gov@kcitazrhpasqlprp16
       Database: hhs_analytics_workspace
-      Microsoft SQL Server Version: 12.00.0220
+      Microsoft SQL Server Version: 12.00.0429
 
 # Conclusion
 
@@ -675,4 +675,4 @@ challenges more efficiently.
 Remember to consult the individual function documentation for more
 detailed information on usage and parameters. Happy coding!
 
-– *Updated March 06, 2025*
+– *\`Updated April 16, 2025 (rads v1.3.5)*

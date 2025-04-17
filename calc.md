@@ -573,5 +573,4 @@ Some additional notes:
 
 You've been introduced to `calc()`, but you'll only become competent at using it by using it. Try it out with your favorite dataset. Play with it. Try to break it and, if you're successful, submit a [GitHub issue](https://github.com/PHSKC-APDE/rads/issues/new). Enjoy!
 
--- *Updated March 06, 2025*
-
+-- *`Updated April 16, 2025 (rads v1.3.5)*

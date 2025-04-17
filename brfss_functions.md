@@ -80,7 +80,7 @@ nrow(vars_2019_2023)
 | addepev3  | 2019-2023 |
 | age       | 2019-2023 |
 
-    [1] 291
+    [1] 299
 
 Notice that the `year(s)` column is not constant because BRFSS does not
 ask every question in every year.
@@ -404,25 +404,39 @@ regardless of whether you’re working with a
 
 ## Calculate prediabetes & obesity prevalence by HRA20 & sex (using an [imputationList](https://cran.r-project.org/web/packages/mitools/mitools.pdf))
 
+We will do this in two parts since only one value of `what` can be
+specified can be specified when ph.data is an
+[imputationList](https://cran.r-project.org/web/packages/mitools/mitools.pdf)
+
 ``` r
-prediab_obese_hra20_sex <- calc(
-  ph.data = brfss_hra,
-  what = c("prediab1", "obese"),
-  by = c("hra20_name", "chi_sex"),
-  metrics = c("mean", "rse"),
-  proportion = TRUE
+prediab_obese_hra20_sex <- rbind(
+  calc(
+    ph.data = brfss_hra,
+    what = c("prediab1"),
+    by = c("hra20_name", "chi_sex"),
+    metrics = c("mean", "rse"),
+    proportion = TRUE
+  ), 
+  calc(
+    ph.data = brfss_hra,
+    what = c("obese"),
+    by = c("hra20_name", "chi_sex"),
+    metrics = c("mean", "rse"),
+    proportion = TRUE
+  )
 )
+
 head(prediab_obese_hra20_sex)
 ```
 
 | hra20_name | chi_sex | variable | level | mean | mean_se | mean_lower | mean_upper | rse |
 |:---|:---|:---|:---|---:|---:|---:|---:|---:|
-| Auburn - North | Male | obese | NA | 0.2833958 | 0.0528228 | 0.1783826 | 0.3884089 | 15.35364 |
 | Auburn - North | Male | prediab1 | NA | 0.0908839 | 0.0404166 | 0.0101633 | 0.1716045 | 36.37217 |
-| Auburn - North | Female | obese | NA | 0.4112237 | 0.0572341 | 0.2975009 | 0.5249465 | 11.53972 |
 | Auburn - North | Female | prediab1 | NA | 0.1275012 | 0.0521343 | 0.0230377 | 0.2319647 | 31.66348 |
-| Auburn - South | Male | obese | NA | 0.3688067 | 0.0760979 | 0.2170410 | 0.5205723 | 16.70754 |
 | Auburn - South | Male | prediab1 | NA | 0.0890185 | 0.0542901 | -0.0206931 | 0.1987302 | 46.01217 |
+| Auburn - South | Female | prediab1 | NA | 0.1292806 | 0.0749252 | -0.0219830 | 0.2805441 | 43.67390 |
+| Bear Creek and Greater Sammamish | Male | prediab1 | NA | 0.1473026 | 0.0460883 | 0.0566849 | 0.2379204 | 28.97528 |
+| Bear Creek and Greater Sammamish | Female | prediab1 | NA | 0.1317566 | 0.0646126 | 0.0020176 | 0.2614955 | 34.99476 |
 
 # Comparing `calc(..., where = ...)` with `pool_brfss_weights`
 
@@ -515,4 +529,4 @@ straightforward. Remember:
 
 Happy analyzing!
 
-– *Updated March 10, 2025*
+– *\`Updated April 16, 2025 (rads v1.3.5)*
