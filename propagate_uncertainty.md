@@ -493,7 +493,7 @@ north_log_or <- log(sax_data$north_kc_or)
 east_se_log <- (log(sax_data$east_kc_upper) - log(sax_data$east_kc_lower)) / (2 * 1.96)
 north_se_log <- (log(sax_data$north_kc_upper) - log(sax_data$north_kc_lower)) / (2 * 1.96)
 
-# Now that everythign is on log scale, can use traditional error propagation
+# Now that everything is on log scale, can use traditional error propagation
 log_diff <- east_log_or - north_log_or
 se_log_diff <- sqrt(east_se_log^2 + north_se_log^2)
 
