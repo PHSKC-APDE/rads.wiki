@@ -133,7 +133,7 @@ sample sizes and can use the normal distribution assumption.
 If your confidence intervals aren’t roughly symmetric around the point
 estimate, traditional formulas will give incorrect results.
 
-## A Better Approach: Monte Carlo Simulation
+# A Better Approach: Monte Carlo Simulation
 
 For cases described above, we need a method that doesn’t assume
 normality or symmetry. Monte Carlo simulation works by:
@@ -148,7 +148,7 @@ normality or symmetry. Monte Carlo simulation works by:
 This approach is valid regardless of the underlying distributions and
 automatically captures the correct uncertainty propagation.
 
-# Visualizing the Monte Carlo Approach
+## Visualizing the Monte Carlo Approach
 
 Let’s see how Monte Carlo simulation works by comparing it with the
 familiar case of estimates from normal distributions. These are
@@ -583,4 +583,4 @@ your point estimates, traditional formulas will give you incorrect
 results. When in doubt, use `propagate_uncertainty()` - it will give you
 the right answer whether your distributions are normal or not.
 
-– *Updated July 14, 2025 (rads v1.3.5.1)*
+– *Updated July 15, 2025 (rads v1.3.6)*
