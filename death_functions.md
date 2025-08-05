@@ -21,6 +21,8 @@ The core `rads` death functions are:
   Causes of **infant** Death (PLUS COVID-19)
 - `death_injury_matrix_count()`: generate counts of external cause
   (a.k.a., injury related) deaths by intent and mechanism
+- `death_multicause_count()`: generate death counts needing **BOTH**
+  underlying and contributing causes
 - `death_other_count()`: generate counts for select causes of death that
   are **not** **included** in `death_113_count()`, `death_130_count()`,
   & `death_injury_matrix_count()`, but are of interest to APDE.
@@ -34,13 +36,17 @@ to use these functions are given below.
 ***A few quick notes before we begin …***
 
 - `death_113_count()`, `death_130_count()`,
-  `death_injury_matrix_count()`, & `death_other_count()` only work with
-  ICD-10 cause of death codes (i.e., those used since 1999).
+  `death_injury_matrix_count()`, `death_multicause_count()` &
+  `death_other_count()` only work with ICD-10 cause of death codes
+  (i.e., those used since 1999).
 - If you want to create age-adjusted rates, we recommend you read the
   [age_standardize](https://github.com/PHSKC-APDE/rads/wiki/age_standardize)
   and
   [calculating_rates_with_rads](https://github.com/PHSKC-APDE/rads/wiki/calculating_rates_with_rads)
   vignettes after reading through this one.
+- To perform a leading causes of death analysis, please follow the [Six
+  Step Process on the
+  wiki](https://github.com/PHSKC-APDE/rads/wiki/leading_causes_of_death)
 
 # Set up the environment
 
@@ -58,7 +64,7 @@ library(data.table)
   dramatically speed up the download time if you only specify the
   columns of genuine interest.
 - `year`: the year(s) of interest, from 1980 to the present.
-- `kingco`: logical (T\|F) specifying whether to limit the download to
+- `kingco`: logical (T\|F) specifying whether to limit the analysis to
   King County.
 - `topcode`: logical (T\|F) specifying whether you want to top code
   `chi_age` at 100 to match population data.
@@ -74,7 +80,7 @@ ex0 <- get_data_death()
 ncol(ex0) # number of columns in the downloaded death data  
 ```
 
-    [1] 329
+    [1] 328
 
 ``` r
 names(ex0)[1:6] # names of the first 6 columns
@@ -144,10 +150,6 @@ mydt[, cleaned_icd_codes := death_icd10_clean(icd_codes)]
     ICD pattern. All ICDs that do not begin with a letter and end with
     a numeric have been replaced with NA.
 
-``` r
-head(mydt)
-```
-
 | icd_codes | cleaned_icd_codes |
 |:----------|:------------------|
 | G309      | G309              |
@@ -189,20 +191,19 @@ Here is a snapshot of the top 10 rows from `death_113()`
   data with ICD codes
 - `causeids`: specifies the causeid(s) for NCHS 113 Causes of Death
   (1:113)
-- `cause`: optional. A character vector specifying the causes of death
-  of interest. When specified, it is used in lieu of the `causeids`. It
-  is case insensitive and matches partial strings.
+- `cause`: a character vector specifying the causes of death of
+  interest. When specified, it is used in lieu of the `causeids`. It is
+  case insensitive and matches partial strings.
 - `icdcol`: name of the column with the ICD codes of interest. Defaults
   to “underlying_cod_code”, which is used in APDE’s data.
-- `kingco`: logical (T\|F) specifying whether to limit the data analysis
-  to King County. Only works if ph.data still has the `chi_geo_kc`
-  column.
+- `kingco`: logical (T\|F) specifying whether to limit the analysis to
+  King County.
 - `group_by`: identifies the variables by which you want to group
   (a.k.a., stratify) the results.
-- `ypll_age`: optional. The age in years (an integer) used for
-  calculating Years of Potential Life Lost.
-- `death_age_col`: optional. Name of the age column used if `ypll_age`
-  is specified.
+- `ypll_age`: The age in years (an integer) used for calculating Years
+  of Potential Life Lost.
+- `death_age_col`: Name of the age column used if `ypll_age` is
+  specified.
 
 Please refer to the help file for more details.
 
@@ -235,16 +236,16 @@ death is not missing to see the data structure.
 
 | underlying_cod_code | chi_year | chi_geo_kc  |
 |:--------------------|---------:|:------------|
-| I802                |     2020 | King County |
-| X44                 |     2020 | King County |
-| U071                |     2020 | King County |
-| K859                |     2020 | King County |
-| I251                |     2020 | King County |
-| I250                |     2020 | King County |
-| B182                |     2020 | King County |
-| C159                |     2020 | King County |
-| G309                |     2020 | King County |
-| J441                |     2020 | King County |
+| K703                |     2020 | King County |
+| C259                |     2020 | King County |
+| C56                 |     2020 | King County |
+| A419                |     2020 | King County |
+| I634                |     2020 | King County |
+| C910                |     2020 | King County |
+| I48                 |     2020 | King County |
+| F03                 |     2020 | King County |
+| R99                 |     2020 | King County |
+| C451                |     2020 | King County |
 
 Count deaths due to COVID-19 or viral hepatitis
 
@@ -261,7 +262,7 @@ dt1 <- death_113_count(ph.data = ex1,
 
 Glancing at the table above, you’ll see that you have the two causes of
 death of interest, PLUS the total of death from any cause (‘All
-causes’)*.*
+causes’).
 
 We could have specified ‘Viral hepatitis’ using `causeids` rather than
 the `cause` text string for the same result. Also, we really can’t
@@ -271,7 +272,7 @@ automatically by this function.
 
 ``` r
 dt1.alt <- death_113_count(ph.data = ex1, 
-                       causeids = 14)
+                           causeids = 14)
 ```
 
 | cause.of.death   | causeid | deaths |
@@ -335,7 +336,7 @@ ex3 <- get_data_death(year = 2020,
                       cols = c('chi_age', 'underlying_cod_code'))
 ```
 
-Now, identify deaths due to COVID-19. Remember COVID-19 is not a one of
+Now, identify deaths due to COVID-19. Remember COVID-19 is not one of
 the official 113 causes of death, so let’s arbitrarily get causeid \#1
 (Salmonella infections), knowing that it will also give us COVID-19.
 
@@ -393,19 +394,18 @@ lines …
   intent’. ‘\*’ is a wildcard for all possible intents.
 - `mechanism`: specifies the mechanism(s) of interest as per options
   available in `death_injury_matrix`. ‘none’ will ignore mechanism and
-  return ‘Any mechansim’. ‘\*’ is a wildcard for all possible
+  return ‘Any mechanism’. ‘\*’ is a wildcard for all possible
   mechanisms.
 - `icdcol`: name of the column with the ICD codes of interest. Defaults
   to “underlying_cod_code”, which is used in APDE’s data.
-- `kingco`: logical (T\|F) specifying whether to limit the data analysis
-  to King County. Only works if ph.data still has the `chi_geo_kc`
-  column.
+- `kingco`: logical (T\|F) specifying whether to limit the analysis to
+  King County.
 - `group_by`: identifies the variables by which you want to group
   (a.k.a., stratify) the results.
-- `ypll_age`: optional. The age in years (an integer) used for
-  calculating Years of Potential Life Lost.
-- `death_age_col`: optional. Name of the age column used if `ypll_age`
-  is specified.
+- `ypll_age`: The age in years (an integer) used for calculating Years
+  of Potential Life Lost.
+- `death_age_col`: Name of the age column used if `ypll_age` is
+  specified.
 
 Please refer to the help file for more details.
 
@@ -418,7 +418,7 @@ ex4 <- get_data_death(year = 2020,
                       cols = c('chi_sex', 'underlying_cod_code'))
 ```
 
-Run death_injury_matrix_count and show the first six rows
+Run `death_injury_matrix_count` and show the first six rows
 
 ``` r
 dt4 <- death_injury_matrix_count(ph.data = ex4, 
@@ -443,10 +443,10 @@ regard to intent or mechanism).
 
 ``` r
 dt4.alt <- death_injury_matrix_count(ph.data = ex4, 
-                                 intent = "none", 
-                                 mechanism = "none",
-                                 kingco = FALSE, 
-                                 group_by = 'chi_sex')
+                                     intent = "none", 
+                                     mechanism = "none",
+                                     kingco = FALSE, 
+                                     group_by = 'chi_sex')
 ```
 
 | mechanism     | intent     | deaths | chi_sex |
@@ -463,7 +463,7 @@ ex5 <- get_data_death(year = 2016:2020,
                       cols = c('chi_sex', 'underlying_cod_code'))
 ```
 
-Run death_injury_matrix_count
+Run `death_injury_matrix_count`
 
 ``` r
 dt5 <- death_injury_matrix_count(ph.data = ex5, 
@@ -487,7 +487,7 @@ ex6 <- get_data_death(year = 2016:2020,
                       cols = c('chi_age', 'underlying_cod_code'))
 ```
 
-Run death_injury_matrix_count
+Run `death_injury_matrix_count`
 
 ``` r
 dt6 <- death_injury_matrix_count(ph.data = ex6, 
@@ -501,6 +501,81 @@ dt6 <- death_injury_matrix_count(ph.data = ex6,
 |:----------|:---------|-------:|:--------|
 | Firearm   | Homicide |    263 | 8,796   |
 
+# death_multicause_count()
+
+`death_multicause_count()` allows the user to get counts causes of death
+requiring **BOTH** *underlying* **AND** *contributing* causes. To view
+available analytic ready multicause death categories, simply type
+`death_multicause()`. If you want to add additional causes of death to
+this list, [please submit a GitHub
+issue](https://github.com/PHSKC-APDE/rads/issues/new?template=issue_form.yml).
+In the meantime the function will allow you to specify the underlying
+cause of death and contributing cause of death ICD-10 of interest.
+
+``` r
+kable(death_multicause(), format = "markdown")
+```
+
+| cause_name | description |
+|:---|:---|
+| Opioid | Requires any of 160 underlying cause codes AND any of 6 contributing cause codes |
+
+`death_multicause_count()` takes eleven potential arguments:
+
+- `ph.data`: the name of a person level data.table/data.frame of death
+  data with ICD codes, with at least one column of ICD10 underlying
+  cause codes and columns for contributing cause codes.
+- `cause_name`: a character vector specifying the multicause death
+  definition from the reference table. For example, “Opioid”. To see
+  available options, use `death_multicause()`.
+- `underlying_codes`: a character vector of ICD10 codes that must appear
+  in the underlying cause of death. Only used if `cause_name` is NULL.
+  For example, c(“X40”, “X41”, “X42”).
+- `contributing_codes`: a character vector of ICD10 codes that must
+  appear in the contributing causes of death. Only used if `cause_name`
+  is NULL. For example, c(“T400”, “T401”).
+- `icdcol`: name of the column with the underlying cause of death ICD
+  codes. Defaults to “underlying_cod_code”, which is used in APDE’s
+  data.
+- `contributing_cols`: a character vector specifying the stem of the
+  column names containing contributing cause codes. The function expects
+  columns named with this stem followed by numbers 1-20. E.g.,
+  “record_axis_code” leads the function to expect columns named
+  ‘record_axis_code_1’, ‘record_axis_code_2’, … ‘record_axis_code_20’.
+- `contributing_logic`: a character vector specifying whether “ANY” or
+  “ALL” of the `contributing_codes` must be present.
+- `kingco`: logical (T\|F) specifying whether to limit the analysis to
+  King County.
+- `group_by`: identifies the variables by which you want to group
+  (a.k.a., stratify) the results.
+- `ypll_age`: The age in years (an integer) used for calculating Years
+  of Potential Life Lost.
+- `death_age_col`: Name of the age column used if `ypll_age` is
+  specified.
+
+Please refer to the help file for more details.
+
+### example \#7: Count the number of opioid deaths for 2019-2023, stratified by sex
+
+``` r
+ex7 <- get_data_death(year = 2019:2023, 
+                      cols = c('chi_sex', 'underlying_cod_code', 
+                               paste0('record_axis_code_', 1:20)))
+```
+
+``` r
+dt7 <- death_multicause_count(ph.data = ex7, 
+                                 cause_name = "Opioid", 
+                                 kingco = FALSE, 
+                                 group_by = "chi_sex")
+dt7 <- dt7[cause.of.death != 'All causes' & chi_sex %in% c("Female", "Male")]
+```
+
+| cause.of.death | deaths | chi_sex |
+|:---------------|:-------|:--------|
+| Opioid         | 751    | Female  |
+| Opioid         | 2,054  | Male    |
+
 # death_other_count()
 
 `death_other_count()` allows the user to get death counts for cause of
@@ -509,7 +584,7 @@ and `death_injury_matrix_count()`, but that are still of general
 interest to APDE. To review a list of all available ‘other’ causes of
 death, simply type `death_other()` into your R console. If you want to
 add additional causes of death to this list, [please submit a GitHub
-issue](https://github.com/PHSKC-APDE/rads/issues/new).
+issue](https://github.com/PHSKC-APDE/rads/issues/new?template=issue_form.yml).
 
 ``` r
 death_other()
@@ -528,39 +603,38 @@ death_other()
   data with ICD codes
 - `cause`: a character vector specifying the cause(s) of death of
   interest taken from the list provided by `death_other()`. It is case
-  insensitive and matches partial strings
+  insensitive and matches partial strings.
 - `icdcol`: name of the column with the ICD codes of interest. Defaults
-  to “underlying_cod_code”, which is used in APDE’s data
-- `kingco`: logical (T\|F) specifying whether to limit the data analysis
-  to King County. Only works if ph.data still has the `chi_geo_kc`
-  column.
+  to “underlying_cod_code”, which is used in APDE’s data.
+- `kingco`: logical (T\|F) specifying whether to limit the analysis to
+  King County.
 - `group_by`: identifies the variables by which you want to group
   (a.k.a., stratify) the results.
-- `ypll_age`: optional. The age in years (an integer) used for
-  calculating Years of Potential Life Lost.
-- `death_age_col`: optional. Name of the age column used if `ypll_age`
-  is specified.
+- `ypll_age`: The age in years (an integer) used for calculating Years
+  of Potential Life Lost.
+- `death_age_col`: Name of the age column used if `ypll_age` is
+  specified.
 
 Please refer to the help file for more details.
 
-### example \#7: Count the number of heat stress deaths for 2017-2021, stratified by year
+### example \#8: Count the number of heat stress deaths for 2017-2021, stratified by year
 
 Get the data
 
 ``` r
-ex7 <- get_data_death(year = 2017:2021, 
+ex8 <- get_data_death(year = 2017:2021, 
                       cols = c('chi_year', 'underlying_cod_code'))
 ```
 
 Run `death_other_count`
 
 ``` r
-dt7 <- death_other_count(ph.data = ex7, 
-                                 cause = "heat", 
-                                 kingco = FALSE, 
-                                 group_by = "chi_year")
-dt7 <- dt7[cause.of.death != 'All causes']
-setorder(dt7, chi_year, cause.of.death)
+dt8 <- death_other_count(ph.data = ex8, 
+                         cause = "heat", 
+                         kingco = FALSE, 
+                         group_by = "chi_year")
+dt8 <- dt8[cause.of.death != 'All causes']
+setorder(dt8, chi_year, cause.of.death)
 ```
 
 | cause.of.death   | deaths | chi_year |
@@ -571,22 +645,22 @@ setorder(dt7, chi_year, cause.of.death)
 | HeatStress_Death | 0      |     2020 |
 | HeatStress_Death | 28     |     2021 |
 
-### example \#8: Count the number of cancer and heart disease deaths in 2021
+### example \#9: Count the number of cancer and heart disease deaths in 2021
 
 Get the data
 
 ``` r
-ex8 <- get_data_death(year = 2021, 
+ex9 <- get_data_death(year = 2021, 
                       cols = c('chi_age', 'underlying_cod_code'))
 ```
 
 Run `death_other_count`
 
 ``` r
-dt8 <- death_other_count(ph.data = ex8, 
-                                 cause = "cancer|heart", 
-                                 kingco = FALSE, 
-                                 ypll_age = 65)
+dt9 <- death_other_count(ph.data = ex9, 
+                         cause = "cancer|heart", 
+                         kingco = FALSE, 
+                         ypll_age = 65)
 ```
 
 | cause.of.death | deaths | ypll_65 |
@@ -623,20 +697,20 @@ death data with `life_table_prep()`.** A simple example of how to use
 
 Please refer to the help file for more details.
 
-### example \#9: Get life expectancy at birth for King County residents born 2016-2020, stratified by sex
+### example \#10: Get life expectancy at birth for King County residents born 2016-2020, stratified by sex
 
 Get the critical death data
 
 ``` r
-ex9 <- get_data_death(year = 2016:2020, 
-                        cols = c('date_of_birth', 'date_of_death', 'chi_sex'))
+ex10 <- get_data_death(year = 2016:2020, 
+                       cols = c('date_of_birth', 'date_of_death', 'chi_sex'))
 ```
 
 To preserve privacy, let’s look at a summary of the table rather than
 the actual table
 
 ``` r
-summary(ex9)
+summary(ex10)
 ```
 
      date_of_birth        date_of_death          chi_sex         
@@ -656,7 +730,7 @@ WA DOH. These intervals can easily be customized if desired. Here we
 show just the top six rows so you can see the data structure.
 
 ``` r
-dt9 = life_table_prep(ph.data = ex9, 
+dt10 = life_table_prep(ph.data = ex10, 
                       group_by = 'chi_sex')
 ```
 
@@ -673,14 +747,14 @@ Filter/delete rows with missing ages or non-binary sex because neither
 would have a corresponding population.
 
 ``` r
-dt9 <- dt9[!is.na(chi_sex) & !is.na(ages)]
+dt10 <- dt10[!is.na(chi_sex) & !is.na(ages)]
 ```
 
 Rename `chi_sex` to `gender` so that it plays nicely with the population
 data below.
 
 ``` r
-setnames(dt9, "chi_sex", "gender")
+setnames(dt10, "chi_sex", "gender")
 ```
 
 | ages  | gender | deaths |  fraction |
@@ -736,10 +810,10 @@ pop <- pop[, .(pop = sum(pop)), .(gender, ages)] #tidy
 Merge the properly formatted death and population data together.
 
 ``` r
-dt9 <- merge(dt9, 
-             pop, 
-             by = c('gender', 'ages'), 
-             all = T)
+dt10 <- merge(dt10, 
+              pop, 
+              by = c('gender', 'ages'), 
+              all = T)
 ```
 
 | gender | ages  | deaths |  fraction |      pop |
@@ -754,8 +828,8 @@ dt9 <- merge(dt9,
 Run `life_table()` function to create life tables for males and females.
 
 ``` r
-dt9.lifetable <- life_table(ph.data = dt9, 
-                            group_by = 'gender')
+dt10.lifetable <- life_table(ph.data = dt10, 
+                             group_by = 'gender')
 ```
 
 Display the first row of the life table for each gender, which is for
@@ -764,7 +838,7 @@ see a detailed key of what all the columns mean, type `?life_table` in
 your R console and read the ‘Details’ section.
 
 ``` r
-dt9.lifetable[ages == '0-1',]
+dt10.lifetable[ages == '0-1',]
 ```
 
 | gender | fraction | ages | pop | deaths | mx | qx | lx | dx | ax | Lx | Tx | ex | ex_lower | ex_upper | ex_se |
@@ -783,4 +857,4 @@ If you’ve read through this vignette and the corresponding help files
 and are still confused, please feel free to reach out for assistance.
 You may have found a bug, who knows? Good luck!
 
-– *\`Updated April 16, 2025 (rads v1.3.5)*
+– *Updated August 05, 2025 (rads v1.4.0)*
