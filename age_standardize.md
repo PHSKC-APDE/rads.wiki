@@ -82,6 +82,21 @@ Your dataset must have the following three columns ...
 
 3)  the population corresponding to the age or agecat in your original data
 
+### Working with age-restricted groups
+
+When analyzing conditions that only affect certain age groups (e.g., teen births, working-age mortality, pediatric diseases), **subset your data to include only the relevant ages** before running `age_standardize()`. 
+
+For example, if analyzing 18-64 year old mortality, you could use:
+```r
+age_standardize(ph.data = mydata[age %in% 18:64], 
+                ...)
+```
+Avoid including all ages with zero counts/population for irrelevant age groups. Failure to do so may:
+
+- artificially dilute your age-adjusted rates
+- create numerical instability in confidence intervals
+- produce misleading comparisons
+
 ------------------------------------------------------------------------
 
 ## Example #1: The Basics
@@ -127,7 +142,7 @@ age_standardize(ph.data = temp1,
 
 | count|    pop| crude.rate| crude.lci| crude.uci| adj.rate| adj.lci| adj.uci|reference_pop                            |
 |-----:|------:|----------:|---------:|---------:|--------:|-------:|-------:|:----------------------------------------|
-|   491| 955000|       0.51|      0.47|      0.56|     0.51|    0.47|    0.56|2000 U.S. Std Population (11 age groups) |
+|   491| 955000|     0.5141|    0.4697|    0.5617|   0.5128|  0.4652|  0.5644|2000 U.S. Std Population (11 age groups) |
 
 *Does anything seem fishy? Think for a moment ...*
 
@@ -178,7 +193,7 @@ head(ex1.1)
 
 | count|  pop| crude.rate| crude.lci| crude.uci| adj.rate| adj.lci| adj.uci|reference_pop                            |
 |-----:|----:|----------:|---------:|---------:|--------:|-------:|-------:|:----------------------------------------|
-|   491| 9550|      51.41|     46.97|     56.17|    51.28|   46.52|   56.44|2000 U.S. Std Population (11 age groups) |
+|   491| 9550|    51.4136|    46.966|   56.1689|  51.2817| 46.5187| 56.4369|2000 U.S. Std Population (11 age groups) |
 
 Now that count, pop, and rates seem reasonable, let's see what happens if we change the reference population. We'll arbitrarily set the references population to the 36th in the list provided by `list_ref_pop()` (i.e., 'World (WHO 2000-2025) Std Million (single ages to 99)').
 
@@ -197,9 +212,9 @@ head(ex1.2)
 
 | count|  pop| crude.rate| crude.lci| crude.uci| adj.rate| adj.lci| adj.uci|reference_pop                                         |
 |-----:|----:|----------:|---------:|---------:|--------:|-------:|-------:|:-----------------------------------------------------|
-|   491| 9550|      51.41|     46.97|     56.17|    51.34|   46.89|   56.12|World (WHO 2000-2025) Std Million (single ages to 99) |
+|   491| 9550|    51.4136|    46.966|   56.1689|  51.3449| 46.8925| 56.1171|World (WHO 2000-2025) Std Million (single ages to 99) |
 
-As we'd expect, the crude rates are identical since the reference population is irrelevant for those calculations (51.41 vs 51.41). However, the age-standardized rates changed from 51.28 to 51.34. Remember, if you want to compare your age-adjusted rates to those published by other health jurisdictions, it's important that you use the same reference population.
+As we'd expect, the crude rates are identical since the reference population is irrelevant for those calculations (51.4136 vs 51.4136). However, the age-standardized rates changed from 51.2817 to 51.3449. Remember, if you want to compare your age-adjusted rates to those published by other health jurisdictions, it's important that you use the same reference population.
 
 ------------------------------------------------------------------------
 
@@ -245,9 +260,9 @@ head(ex2.1)
 ```
 
 
-| count|   pop| crude.rate| crude.lci| crude.uci| adj.rate| adj.lci| adj.uci|reference_pop                            |
-|-----:|-----:|----------:|---------:|---------:|--------:|-------:|-------:|:----------------------------------------|
-| 10157| 20000|     507.85|    498.02|    517.82|   511.68|  500.49|  523.07|2000 U.S. Std Population (11 age groups) |
+| count|   pop| crude.rate| crude.lci| crude.uci| adj.rate|  adj.lci| adj.uci|reference_pop                            |
+|-----:|-----:|----------:|---------:|---------:|--------:|--------:|-------:|:----------------------------------------|
+| 10157| 20000|     507.85|   498.021|  517.8242|  511.678| 500.4898| 523.071|2000 U.S. Std Population (11 age groups) |
 
 Notice that we didn't include the `ref.popname` argument. When it is not specified, `age_standardize()` uses the default which is `list_ref_pop()[1]` (i.e, 2000 U.S. Std Population (11 age groups)).
 
@@ -267,12 +282,12 @@ head(ex2.2)
 ```
 
 
-|gender | count|   pop| crude.rate| crude.lci| crude.uci| adj.rate| adj.lci| adj.uci|reference_pop                            |
-|:------|-----:|-----:|----------:|---------:|---------:|--------:|-------:|-------:|:----------------------------------------|
-|F      |  5050|  9946|     507.74|    493.83|    521.94|   513.35|  497.55|  529.56|2000 U.S. Std Population (11 age groups) |
-|M      |  5107| 10054|     507.96|    494.12|    522.08|   509.97|  494.20|  526.15|2000 U.S. Std Population (11 age groups) |
+|gender | count|   pop| crude.rate| crude.lci| crude.uci| adj.rate|  adj.lci|  adj.uci|reference_pop                            |
+|:------|-----:|-----:|----------:|---------:|---------:|--------:|--------:|--------:|:----------------------------------------|
+|F      |  5050|  9946|   507.7418|  493.8335|  521.9425| 513.3515| 497.5455| 529.5645|2000 U.S. Std Population (11 age groups) |
+|M      |  5107| 10054|   507.9570|  494.1202|  522.0831| 509.9693| 494.1989| 526.1540|2000 U.S. Std Population (11 age groups) |
 
-Here we see that the crude rates are nearly identical (507.74 vs 507.96), but the adjusted rate is higher for females (513.35 vs 509.97).
+Here we see that the crude rates are nearly identical (507.7418 vs 507.957), but the adjusted rate is higher for females (513.3515 vs 509.9693).
 
 ------------------------------------------------------------------------
 
@@ -340,10 +355,10 @@ head(ex3.1)
 ```
 
 
-|gender | count|   pop| crude.rate| crude.lci| crude.uci| adj.rate| adj.lci| adj.uci|reference_pop            |
-|:------|-----:|-----:|----------:|---------:|---------:|--------:|-------:|-------:|:------------------------|
-|F      |  5050|  9946|     507.74|    493.83|    521.94|   507.33|  493.37|  521.61|stdpop column in `temp3` |
-|M      |  5107| 10054|     507.96|    494.12|    522.08|   508.91|  495.00|  523.14|stdpop column in `temp3` |
+|gender | count|   pop| crude.rate| crude.lci| crude.uci| adj.rate|  adj.lci|  adj.uci|reference_pop            |
+|:------|-----:|-----:|----------:|---------:|---------:|--------:|--------:|--------:|:------------------------|
+|F      |  5050|  9946|   507.7418|  493.8335|  521.9425| 507.3281| 493.3696| 521.6061|stdpop column in `temp3` |
+|M      |  5107| 10054|   507.9570|  494.1202|  522.0831| 508.9129| 494.9979| 523.1440|stdpop column in `temp3` |
 
 Notice that the crude rates are identical to those in ex2.2, but the adjusted rates differ due to the use of our custom reference population.
 
@@ -408,10 +423,10 @@ head(ex4.1)
 ```
 
 
-|gender | count|   pop| crude.rate| crude.lci| crude.uci| adj.rate| adj.lci| adj.uci|reference_pop                            |
-|:------|-----:|-----:|----------:|---------:|---------:|--------:|-------:|-------:|:----------------------------------------|
-|F      |  5050|  9946|     507.74|    493.83|    521.94|   513.35|  497.55|  529.56|2000 U.S. Std Population (11 age groups) |
-|M      |  5107| 10054|     507.96|    494.12|    522.08|   509.97|  494.20|  526.15|2000 U.S. Std Population (11 age groups) |
+|gender | count|   pop| crude.rate| crude.lci| crude.uci| adj.rate|  adj.lci|  adj.uci|reference_pop                            |
+|:------|-----:|-----:|----------:|---------:|---------:|--------:|--------:|--------:|:----------------------------------------|
+|F      |  5050|  9946|   507.7418|  493.8335|  521.9425| 513.3515| 497.5455| 529.5645|2000 U.S. Std Population (11 age groups) |
+|M      |  5107| 10054|   507.9570|  494.1202|  522.0831| 509.9693| 494.1989| 526.1540|2000 U.S. Std Population (11 age groups) |
 
 Note the results in ex4.1 are exactly the same as those in ex2.2. This makes sense since age_standardize() collapsed the data in a similar (but more efficient manner) when creating ex2.2.
 
@@ -445,9 +460,9 @@ You quickly pull up [CHAT](https://www.doh.wa.gov/ForPublicHealthandHealthcarePr
 |---:|:-----------|------:|
 |  15|King County |     10|
 |  16|King County |     23|
-|  17|King County |     44|
+|  17|King County |     43|
 |  18|King County |    111|
-|  19|King County |    227|
+|  19|King County |    226|
 |  15|WA State    |     69|
 
 **Get the female populations corresponding to the birth counts**
@@ -477,7 +492,7 @@ You quickly pull up [CHAT](https://www.doh.wa.gov/ForPublicHealthandHealthcarePr
 |  15|King County | 12164.00|
 |  16|King County | 12103.00|
 |  17|King County | 12155.00|
-|  15|WA State    | 45952.23|
+|  17|WA State    | 44930.21|
 
 **Merge population onto to birth counts**
 
@@ -495,7 +510,7 @@ You quickly pull up [CHAT](https://www.doh.wa.gov/ForPublicHealthandHealthcarePr
 |  15|WA State    |     69| 45952.23|
 |  16|King County |     23| 12103.00|
 |  16|WA State    |    190| 45429.22|
-|  17|King County |     44| 12155.00|
+|  17|King County |     43| 12155.00|
 |  17|WA State    |    348| 44930.21|
 
 **Run `age_standardize()`**
@@ -516,10 +531,21 @@ You quickly pull up [CHAT](https://www.doh.wa.gov/ForPublicHealthandHealthcarePr
 
 |geo         | count|       pop| crude.rate| crude.lci| crude.uci| adj.rate| adj.lci| adj.uci|reference_pop                                         |
 |:-----------|-----:|---------:|----------:|---------:|---------:|--------:|-------:|-------:|:-----------------------------------------------------|
-|King County |   415|  61195.99|       6.78|      6.14|      7.47|     6.67|    6.04|    7.34|World (WHO 2000-2025) Std Million (single ages to 84) |
-|WA State    |  2838| 230488.22|      12.31|     11.86|     12.77|    12.03|   11.60|   12.49|World (WHO 2000-2025) Std Million (single ages to 84) |
+|King County |   413|  61195.99|     6.7488|    6.1135|    7.4322|   6.6377|  6.0128|  7.3105|World (WHO 2000-2025) Std Million (single ages to 84) |
+|WA State    |  2838| 230488.22|    12.3130|   11.8641|   12.7745|  12.0344| 11.5955| 12.4859|World (WHO 2000-2025) Std Million (single ages to 84) |
 
-According to your analysis, the crude King County teen birth rate is approximately half (6.78 / 12.31 = 0.551) of the WA State teen birth rate. This relationship remains largely unchanged after age-standardization (6.67 / 12.03 = 0.554).
+According to your analysis, the crude King County teen birth rate is approximately half (6.7488 / 12.313 = 0.548) of the WA State teen birth rate. This relationship remains largely unchanged after age-standardization (6.6377 / 12.0344 = 0.552).
+
+------------------------------------------------------------------------
+
+### (OPTIONAL) Calculating the standard error (SE) and relative standard error (RSE)
+
+The method used by rads to calculate the confidence intervals is that recommended by WA DOH, i.e., the [Fay-Feuer method](https://wonder.cdc.gov/controller/pdf/FayFeuerConfidenceIntervals.pdf). Unfortunately, this method does not have a corresponding SE. APDE consulted with a WA DOH biostatistician who said, **"*SE’s are not particularly useful for approximating the sampling distribution on the scale of adjusted rates*."** We therefore calculate **approximations** of the SE and RSE, as suggested by various state health departments. This means that the SE will be internally inconsistent with the confidence intervals ... *c'est la vie!*
+
+For reference, here are the approximations:
+$$SE = {\text{adjusted rate} \over{\sqrt{{\text{number of cases}}}}}$$
+
+$$RSE = {1 \over{\sqrt{\text{number of cases}}}}$$
 
 ------------------------------------------------------------------------
 
@@ -527,4 +553,4 @@ According to your analysis, the crude King County teen birth rate is approximate
 
 If you've walked through this vignette and more or less understood what's going on, you're in good shape! If you're still confused, please walk through it again and then reach out if you still have questions. Good luck!
 
--- *`Updated April 16, 2025 (rads v1.3.5)*
+-- *Updated August 28, 2025 (rads v1.4.1)*
