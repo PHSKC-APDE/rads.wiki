@@ -85,11 +85,11 @@ se_diff_traditional <- sqrt(smallville_se^2 + megalopolis_se^2)
 ci_lower_traditional <- diff_traditional - 1.96 * se_diff_traditional
 ci_upper_traditional <- diff_traditional + 1.96 * se_diff_traditional
 
-cat(paste0("Traditional method - Difference: ", round(diff_traditional, 2),
+print(paste0("Traditional method - Difference: ", round(diff_traditional, 2),
             " 95% CI: (", round(ci_lower_traditional, 2), ", ", round(ci_upper_traditional, 2), ")"))
 ```
 
-    Traditional method - Difference: -2.9 95% CI: (-3.39, -2.41)
+    [1] "Traditional method - Difference: -2.9 95% CI: (-3.39, -2.41)"
 
 ## When Traditional Methods Fail
 
@@ -235,8 +235,10 @@ approach, allowing you to apply it to estimates in data.tables.
 
 **Infrequently Modified Parameters:**
 
-- `alpha`: Significance level for confidence intervals. Default:
-  `0.05`  
+- `alpha`: Confidence level for **OUTPUT (contrast)** confidence
+  interval width. Default: `0.05` for 95% CI
+- `input_ci_level`: Confidence level of the **INPUT** confidence
+  intervals, Default: `0.95` for 95% CIs
 - `convergence_check`: Whether to assess Monte Carlo convergence.
   Default: `FALSE`
 - `h0_value`: Null hypothesis value for testing. Default: auto-detected
@@ -502,7 +504,7 @@ manual_ratio <- exp(log_diff)
 manual_lower <- exp(log_diff - 1.96 * se_log_diff)
 manual_upper <- exp(log_diff + 1.96 * se_log_diff)
 
-# Calculate p-value manually (testing if log difference ≠ 0)
+# Calculate p-value manually (testing if log difference != 0)
 manual_z <- log_diff / se_log_diff
 manual_pvalue <- 2 * (1 - pnorm(abs(manual_z)))
 ```
@@ -583,4 +585,4 @@ your point estimates, traditional formulas will give you incorrect
 results. When in doubt, use `propagate_uncertainty()` - it will give you
 the right answer whether your distributions are normal or not.
 
-– *Updated July 15, 2025 (rads v1.3.6)*
+– *Updated October 01, 2025 (rads v1.5.0)*
