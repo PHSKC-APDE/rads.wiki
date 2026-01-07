@@ -14,6 +14,7 @@ The core utility functions we’ll cover in this vignette are:
   Date objects
 - [`create_dictionary()`](#create_dictionary): Generate a comprehensive
   data dictionary for a data.table or data.frame
+- [`data_modeler()`](#data_modeler): Create uncorrelated data and code that recreates data for sharing publicly
 - [`format_time()`](#format_time-and-format_time_simple): Format numeric
   values into human-readable time chunks
 - [`format_time_simple()`](#format_time-and-format_time_simple): Format
@@ -36,7 +37,7 @@ The core utility functions we’ll cover in this vignette are:
 Let’s explore each of these functions with examples to demonstrate their
 usage and benefits.
 
-# Setting up the environment
+## Setting up the environment
 
 First, let’s load the necessary packages:
 
@@ -240,6 +241,45 @@ head(large_dict, 8)
 | large_sample | category | character | e | NA | NA | NA | 2025-04-16 |
 | large_sample | category | character | … | NA | NA | NA | 2025-04-16 |
 | large_sample | value | numeric | min = -3.33, max = 3.73 | NA | NA | NA | 2025-04-16 |
+
+## data_modeler()
+
+Data model receives a data.table object and returns a data.table of similar structure and content, but with uncorrelated data across columns. For example, a column of dates will become a column of dates of a similar range, and distribution, but randomly distributed across observations. Common use cases include:
+
++  demonstrating a statistic or visualization without exposing the audience to "real" data or results
++  sharing code, including code to generate a workable data set, to request help from others
++  creating data sets on the fly for unit testing or training
+
+There are two kinds of output that data_modeler() returns, either the data table itself, or a table of strings that can be evaluated to create the data table.
+
+In addition, data_modeler() can output a human readable version of the generation code that the user can copy and paste into their own scripts for sharing publically.
+
+### examples
+
+##### receiving data.table of synthetic data
+``` r
+
+```
+
+#### retrieving and handling code from terminal
+``` r
+
+
+```
+
+#### receiving data.table of code and processing manually
+``` r
+
+
+```
+
+
+### data privacy caveats
+
+data_modeler makes some guesses as to if a column's content should be randomized (such as person names or blood pressures) or kept but randomly distributed (such as levels of response to a question or city names). They way it does this is based on how unique the observation, and not based on specific content. Because of this, you should consider if and how a variable should first be de identified or otherwise generalized, hashed, or removed
+
+data_modeler creates an uncorrelated column of data to substitute the original by randomly reassigning values across that column. However, this does not ensure that meaningful information is not passed along. For instance, if the provided data set is of outcomes in a small population (e.g. indicator A on American Indian/Alaska Native population in a given zip code) the uncorrelated result would still show a similar rate of that outcome in that population. The analyst should consider if this is ok or not and take measures to correct if necessary by either changing the input data or modifying the synthetic data. A simple approach in the above example would be to add one or more population groups so that the outcome would be distributed (in an uncorrelated distribution) across both populations, removing the ability to estimate the rate for the smaller population.
+
 
 ## format_time() and format_time_simple()
 
