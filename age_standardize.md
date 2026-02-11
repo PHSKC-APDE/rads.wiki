@@ -1,3 +1,15 @@
+---
+title: "age_standardize()"
+output:
+  html_document:
+    df_print: paged
+  rmarkdown::html_vignette: default
+  github_document: default
+  urlcolor: blue
+  pdf_document: default
+vignette: |
+  %\VignetteEngine{knitr::knitr} %\VignetteIndexEntry{age_standardize}
+---
 
 
 
@@ -17,8 +29,10 @@ list_ref_pop()[1:5]
 ```
 
 ```
-## [1] "2000 U.S. Std Population (11 age groups)"                       "2000 U.S. Std Population (18 age groups - Census P25-1130)"    
-## [3] "2000 U.S. Std Population (19 age groups - Census P25-1130)"     "2000 U.S. Std Population (single ages to 84 - Census P25-1130)"
+## [1] "2000 U.S. Std Population (11 age groups)"                      
+## [2] "2000 U.S. Std Population (18 age groups - Census P25-1130)"    
+## [3] "2000 U.S. Std Population (19 age groups - Census P25-1130)"    
+## [4] "2000 U.S. Std Population (single ages to 84 - Census P25-1130)"
 ## [5] "2000 U.S. Std Population (single ages to 99 - Census P25-1130)"
 ```
 
@@ -440,27 +454,82 @@ You quickly pull up [CHAT](https://www.doh.wa.gov/ForPublicHealthandHealthcarePr
 
 ``` r
   kcbirth <- get_data_birth(cols = c("chi_age", "chi_year"), year = 2019, kingco = T)
+```
+
+```
+## Error in `validate_hhsaw_key()`:
+## ! Either your computer is not connected to KC systems (e.g. VPN is not connected), your hhsaw key is not properly configured, and/or your key value is outdated. To (re)set your hhsaw key use keyring::key_set(' hhsaw ', username = 'ALastname@kingcounty.gov')When prompted, be sure to enter the same password that you use to log into to your laptop.
+```
+
+``` r
   wabirth <- get_data_birth(cols = c("chi_age", "chi_year"), year = 2019, kingco = F)
-  
+```
+
+```
+## Error in `validate_hhsaw_key()`:
+## ! Either your computer is not connected to KC systems (e.g. VPN is not connected), your hhsaw key is not properly configured, and/or your key value is outdated. To (re)set your hhsaw key use keyring::key_set(' hhsaw ', username = 'ALastname@kingcounty.gov')When prompted, be sure to enter the same password that you use to log into to your laptop.
+```
+
+``` r
   births <- rbind(kcbirth[, geo := "King County"], wabirth[, geo := "WA State"])
+```
+
+```
+## Error:
+## ! object 'kcbirth' not found
+```
+
+``` r
       births <- births[chi_age %in% 15:19]
-  
+```
+
+```
+## Error:
+## ! object 'births' not found
+```
+
+``` r
   # collapse / aggregate
   births <- births[, .(births = .N), by = c("chi_age", "geo")] 
+```
+
+```
+## Error:
+## ! object 'births' not found
+```
+
+``` r
   setorder(births, geo, chi_age)
+```
+
+```
+## Error:
+## ! object 'births' not found
+```
+
+``` r
   setnames(births, "chi_age", "age")
+```
+
+```
+## Error:
+## ! object 'births' not found
+```
+
+``` r
   head(births)
 ```
 
+```
+## Error:
+## ! object 'births' not found
+```
 
-| age|geo         | births|
-|---:|:-----------|------:|
-|  15|King County |     10|
-|  16|King County |     23|
-|  17|King County |     43|
-|  18|King County |    111|
-|  19|King County |    226|
-|  15|WA State    |     69|
+
+```
+## Error:
+## ! object 'births' not found
+```
 
 **Get the female populations corresponding to the birth counts**
 
@@ -469,46 +538,93 @@ You quickly pull up [CHAT](https://www.doh.wa.gov/ForPublicHealthandHealthcarePr
   kcpop <- get_population(kingco = T, years = 2019, ages = 15:19, 
                           genders = "Female", group_by = "ages", 
                           geo_vintage = 2020, census_vintage = 2020)
+```
+
+```
+## Error in `validate_hhsaw_key()`:
+## ! Either your computer is not connected to KC systems (e.g. VPN is not connected), your hhsaw key is not properly configured, and/or your key value is outdated. To (re)set your hhsaw key use keyring::key_set(' hhsaw ', username = 'ALastname@kingcounty.gov')When prompted, be sure to enter the same password that you use to log into to your laptop.
+```
+
+``` r
   kcpop <- kcpop[, .(age, geo = geo_id, pop)] 
-  
+```
+
+```
+## Error:
+## ! object 'kcpop' not found
+```
+
+``` r
   wapop <- get_population(kingco = F, years = 2019, ages = 15:19, 
                           genders = "Female", group_by = "ages", 
                           geo_type = "zip", geo_vintage = 2020, 
                           census_vintage = 2020)
+```
+
+```
+## Error in `validate_hhsaw_key()`:
+## ! Either your computer is not connected to KC systems (e.g. VPN is not connected), your hhsaw key is not properly configured, and/or your key value is outdated. To (re)set your hhsaw key use keyring::key_set(' hhsaw ', username = 'ALastname@kingcounty.gov')When prompted, be sure to enter the same password that you use to log into to your laptop.
+```
+
+``` r
   wapop <- wapop[, .(pop = sum(pop), geo = "WA State"), by = "age"]
-  
+```
+
+```
+## Error:
+## ! object 'wapop' not found
+```
+
+``` r
   pop <- rbind(kcpop, wapop)
+```
+
+```
+## Error:
+## ! object 'kcpop' not found
+```
+
+``` r
   head(pop)
 ```
 
+```
+## Error:
+## ! object 'pop' not found
+```
 
-| age|geo         |      pop|
-|---:|:-----------|--------:|
-|  18|King County | 12277.00|
-|  19|King County | 12496.99|
-|  15|King County | 12164.00|
-|  16|King County | 12103.00|
-|  17|King County | 12155.00|
-|  18|WA State    | 46102.00|
+
+```
+## Error:
+## ! object 'pop' not found
+```
 
 **Merge population onto to birth counts**
 
 
 ``` r
   temp5 <- merge(births, pop, by = c("age", "geo"), all = T)
-  
+```
+
+```
+## Error:
+## ! object 'births' not found
+```
+
+``` r
   head(temp5)
 ```
 
+```
+## Error:
+## ! object 'temp5' not found
+```
 
-| age|geo         | births|      pop|
-|---:|:-----------|------:|--------:|
-|  15|King County |     10| 12164.00|
-|  15|WA State    |     69| 45952.23|
-|  16|King County |     23| 12103.00|
-|  16|WA State    |    190| 45429.22|
-|  17|King County |     43| 12155.00|
-|  17|WA State    |    348| 44930.21|
+
+```
+## Error:
+## ! object 'temp5' not found
+```
 
 **Run `age_standardize()`**
 
@@ -522,31 +638,25 @@ You quickly pull up [CHAT](https://www.doh.wa.gov/ForPublicHealthandHealthcarePr
                            per = 1000, 
                            conf.level = 0.95, 
                            group_by = "geo")
+```
+
+```
+## Error:
+## ! object 'temp5' not found
+```
+
+``` r
   head(ex5.1)
 ```
 
+```
+## Error:
+## ! object 'ex5.1' not found
+```
 
-|geo         | count|       pop| crude.rate| crude.lci| crude.uci| adj.rate| adj.lci| adj.uci|reference_pop                                         |
-|:-----------|-----:|---------:|----------:|---------:|---------:|--------:|-------:|-------:|:-----------------------------------------------------|
-|King County |   413|  61195.99|     6.7488|    6.1135|    7.4322|   6.6377|  6.0128|  7.3105|World (WHO 2000-2025) Std Million (single ages to 84) |
-|WA State    |  2838| 230488.22|    12.3130|   11.8641|   12.7745|  12.0344| 11.5955| 12.4859|World (WHO 2000-2025) Std Million (single ages to 84) |
 
-According to your analysis, the crude King County teen birth rate is approximately half (6.7488 / 12.313 = 0.548) of the WA State teen birth rate. This relationship remains largely unchanged after age-standardization (6.6377 / 12.0344 = 0.552).
+```
+## Error:
+## ! object 'ex5.1' not found
+```
 
-------------------------------------------------------------------------
-
-### (OPTIONAL) Calculating the standard error (SE) and relative standard error (RSE)
-
-The method used by rads to calculate the confidence intervals is that recommended by WA DOH, i.e., the [Fay-Feuer method](https://wonder.cdc.gov/controller/pdf/FayFeuerConfidenceIntervals.pdf). Unfortunately, this method does not have a corresponding SE. APDE consulted with a WA DOH biostatistician who said, **"*SE’s are not particularly useful for approximating the sampling distribution on the scale of adjusted rates*."** We therefore calculate **approximations** of the SE and RSE, as suggested by various state health departments. This means that the SE will be internally inconsistent with the confidence intervals ... *c'est la vie!*
-
-For reference, here are the approximations: $$SE = {\text{adjusted rate} \over{\sqrt{{\text{number of cases}}}}}$$
-
-$$RSE = {1 \over{\sqrt{\text{number of cases}}}}$$
-
-------------------------------------------------------------------------
-
-## Conclusion
-
-If you've walked through this vignette and more or less understood what's going on, you're in good shape! If you're still confused, please walk through it again and then reach out if you still have questions. Good luck!
-
--- *Updated September 03, 2025 (rads v1.4.1)*
