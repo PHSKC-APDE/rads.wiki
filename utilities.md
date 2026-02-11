@@ -14,7 +14,8 @@ The core utility functions we’ll cover in this vignette are:
   Date objects
 - [`create_dictionary()`](#create_dictionary): Generate a comprehensive
   data dictionary for a data.table or data.frame
-- [`data_modeler()`](#data_modeler): Create uncorrelated data and code that recreates data for sharing publicly
+- [`data_modeler()`](#data_modeler): Create uncorrelated data and code
+  that recreates data for sharing publicly
 - [`format_time()`](#format_time-and-format_time_simple): Format numeric
   values into human-readable time chunks
 - [`format_time_simple()`](#format_time-and-format_time_simple): Format
@@ -37,7 +38,7 @@ The core utility functions we’ll cover in this vignette are:
 Let’s explore each of these functions with examples to demonstrate their
 usage and benefits.
 
-## Setting up the environment
+# Setting up the environment
 
 First, let’s load the necessary packages:
 
@@ -45,6 +46,8 @@ First, let’s load the necessary packages:
 library(rads)
 library(data.table)
 ```
+
+# Functions
 
 ## calc_age()
 
@@ -103,14 +106,14 @@ dates[, simple_dates := as.Date(orig)]
 head(dates)
 ```
 
-| orig          | rads_dates | simple_dates |
-|:--------------|:-----------|:-------------|
-| 2024-07-25    | 2024-07-25 | 2024-07-25   |
-| 07/26/2024    | 2024-07-26 | NA           |
-| 07-27-2024    | 2024-07-27 | NA           |
-| 20240728      | 2024-07-28 | NA           |
-| 29 July, 2024 | 2024-07-29 | NA           |
-| July 30, 2024 | 2024-07-30 | NA           |
+| orig          | rads_dates  | simple_dates |
+|:--------------|:------------|:-------------|
+| 2024-07-25    | 2024-07-25  | 2024-07-25   |
+| 07/26/2024    | 2024-07-26  | NA           |
+| 07-27-2024    | 2024-07-27  | NA           |
+| 20240728      | 57317-03-24 | NA           |
+| 29 July, 2024 | 2024-07-29  | NA           |
+| July 30, 2024 | 2024-07-30  | NA           |
 
 This function is particularly useful when dealing with inconsistent date
 formats within a single vector or column of your data.
@@ -143,16 +146,16 @@ head(dict, 10)
 
 | source      | varname | vartype   | values   | factor_labels | desc | notes | dict_updated |
 |:------------|:--------|:----------|:---------|:--------------|:-----|:------|:-------------|
-| sample_data | name    | character | Alicia   | NA            | NA   | NA    | 2025-04-16   |
-| sample_data | name    | character | Bianca   | NA            | NA   | NA    | 2025-04-16   |
-| sample_data | name    | character | Clarence | NA            | NA   | NA    | 2025-04-16   |
-| sample_data | name    | character | Dwane    | NA            | NA   | NA    | 2025-04-16   |
-| sample_data | name    | character | Eve      | NA            | NA   | NA    | 2025-04-16   |
-| sample_data | gender  | factor    | 1        | F             | NA   | NA    | 2025-04-16   |
-| sample_data | gender  | factor    | 2        | M             | NA   | NA    | 2025-04-16   |
-| sample_data | age     | integer   | 25       | NA            | NA   | NA    | 2025-04-16   |
-| sample_data | age     | integer   | 30       | NA            | NA   | NA    | 2025-04-16   |
-| sample_data | age     | integer   | 35       | NA            | NA   | NA    | 2025-04-16   |
+| sample_data | name    | character | Alicia   | NA            | NA   | NA    | 2026-02-11   |
+| sample_data | name    | character | Bianca   | NA            | NA   | NA    | 2026-02-11   |
+| sample_data | name    | character | Clarence | NA            | NA   | NA    | 2026-02-11   |
+| sample_data | name    | character | Dwane    | NA            | NA   | NA    | 2026-02-11   |
+| sample_data | name    | character | Eve      | NA            | NA   | NA    | 2026-02-11   |
+| sample_data | gender  | factor    | 1        | F             | NA   | NA    | 2026-02-11   |
+| sample_data | gender  | factor    | 2        | M             | NA   | NA    | 2026-02-11   |
+| sample_data | age     | integer   | 25       | NA            | NA   | NA    | 2026-02-11   |
+| sample_data | age     | integer   | 30       | NA            | NA   | NA    | 2026-02-11   |
+| sample_data | age     | integer   | 35       | NA            | NA   | NA    | 2026-02-11   |
 
 ### Suppressing sensitive information
 
@@ -168,16 +171,16 @@ head(dict_suppressed, 10)
 
 | source | varname | vartype | values | factor_labels | desc | notes | dict_updated |
 |:---|:---|:---|:---|:---|:---|:---|:---|
-| sample_data | name | character | *suppressed* | NA | NA | NA | 2025-04-16 |
-| sample_data | gender | factor | 1 | F | NA | NA | 2025-04-16 |
-| sample_data | gender | factor | 2 | M | NA | NA | 2025-04-16 |
-| sample_data | age | integer | 25 | NA | NA | NA | 2025-04-16 |
-| sample_data | age | integer | 30 | NA | NA | NA | 2025-04-16 |
-| sample_data | age | integer | 35 | NA | NA | NA | 2025-04-16 |
-| sample_data | age | integer | 40 | NA | NA | NA | 2025-04-16 |
-| sample_data | age | integer | 45 | NA | NA | NA | 2025-04-16 |
-| sample_data | score | numeric | 78.5 | NA | NA | NA | 2025-04-16 |
-| sample_data | score | numeric | 85.5 | NA | NA | NA | 2025-04-16 |
+| sample_data | name | character | *suppressed* | NA | NA | NA | 2026-02-11 |
+| sample_data | gender | factor | 1 | F | NA | NA | 2026-02-11 |
+| sample_data | gender | factor | 2 | M | NA | NA | 2026-02-11 |
+| sample_data | age | integer | 25 | NA | NA | NA | 2026-02-11 |
+| sample_data | age | integer | 30 | NA | NA | NA | 2026-02-11 |
+| sample_data | age | integer | 35 | NA | NA | NA | 2026-02-11 |
+| sample_data | age | integer | 40 | NA | NA | NA | 2026-02-11 |
+| sample_data | age | integer | 45 | NA | NA | NA | 2026-02-11 |
+| sample_data | score | numeric | 78.5 | NA | NA | NA | 2026-02-11 |
+| sample_data | score | numeric | 85.5 | NA | NA | NA | 2026-02-11 |
 
 ### Incorporating reference information
 
@@ -203,14 +206,14 @@ head(dict_with_ref, 8)
 
 | source | varname | vartype | values | factor_labels | desc | notes | dict_updated |
 |:---|:---|:---|:---|:---|:---|:---|:---|
-| sample_data | name | character | Alicia | NA | Full name | May contain special characters | 2025-04-16 |
-| sample_data | name | character | Bianca | NA | Full name | May contain special characters | 2025-04-16 |
-| sample_data | name | character | Clarence | NA | Full name | May contain special characters | 2025-04-16 |
-| sample_data | name | character | Dwane | NA | Full name | May contain special characters | 2025-04-16 |
-| sample_data | name | character | Eve | NA | Full name | May contain special characters | 2025-04-16 |
-| sample_data | gender | factor | 1 | F | Gender | Binary classification | 2025-04-16 |
-| sample_data | gender | factor | 2 | M | Gender | Binary classification | 2025-04-16 |
-| sample_data | age | integer | 25 | NA | Age in years | Rounded to nearest year | 2025-04-16 |
+| sample_data | name | character | Alicia | NA | Full name | May contain special characters | 2026-02-11 |
+| sample_data | name | character | Bianca | NA | Full name | May contain special characters | 2026-02-11 |
+| sample_data | name | character | Clarence | NA | Full name | May contain special characters | 2026-02-11 |
+| sample_data | name | character | Dwane | NA | Full name | May contain special characters | 2026-02-11 |
+| sample_data | name | character | Eve | NA | Full name | May contain special characters | 2026-02-11 |
+| sample_data | gender | factor | 1 | F | Gender | Binary classification | 2026-02-11 |
+| sample_data | gender | factor | 2 | M | Gender | Binary classification | 2026-02-11 |
+| sample_data | age | integer | 25 | NA | Age in years | Rounded to nearest year | 2026-02-11 |
 
 ### Handling numerous unique values
 
@@ -233,53 +236,376 @@ head(large_dict, 8)
 
 | source | varname | vartype | values | factor_labels | desc | notes | dict_updated |
 |:---|:---|:---|:---|:---|:---|:---|:---|
-| large_sample | id | integer | min = 1, max = 1000 | NA | NA | NA | 2025-04-16 |
-| large_sample | category | character | a | NA | NA | NA | 2025-04-16 |
-| large_sample | category | character | b | NA | NA | NA | 2025-04-16 |
-| large_sample | category | character | c | NA | NA | NA | 2025-04-16 |
-| large_sample | category | character | d | NA | NA | NA | 2025-04-16 |
-| large_sample | category | character | e | NA | NA | NA | 2025-04-16 |
-| large_sample | category | character | … | NA | NA | NA | 2025-04-16 |
-| large_sample | value | numeric | min = -3.33, max = 3.73 | NA | NA | NA | 2025-04-16 |
+| large_sample | id | integer | min = 1, max = 1000 | NA | NA | NA | 2026-02-11 |
+| large_sample | category | character | a | NA | NA | NA | 2026-02-11 |
+| large_sample | category | character | b | NA | NA | NA | 2026-02-11 |
+| large_sample | category | character | c | NA | NA | NA | 2026-02-11 |
+| large_sample | category | character | d | NA | NA | NA | 2026-02-11 |
+| large_sample | category | character | e | NA | NA | NA | 2026-02-11 |
+| large_sample | category | character | … | NA | NA | NA | 2026-02-11 |
+| large_sample | value | numeric | min = -3.33, max = 3.73 | NA | NA | NA | 2026-02-11 |
 
 ## data_modeler()
 
-Data model receives a data.table object and returns a data.table of similar structure and content, but with uncorrelated data across columns. For example, a column of dates will become a column of dates of a similar range, and distribution, but randomly distributed across observations. Common use cases include:
+`data_modeler()` receives a data.table object and returns a data.table
+of similar structure and content, but with uncorrelated data across
+columns. For example, a column of dates will become a column of dates of
+a similar range, and distribution, but randomly distributed across
+observations. Common use cases include:
 
-+  demonstrating a statistic or visualization without exposing the audience to "real" data or results
-+  sharing code, including code to generate a workable data set, to request help from others
-+  creating data sets on the fly for unit testing or training
+- demonstrating a statistic or visualization without exposing the
+  audience to “real” data or results
+- sharing code that generates a data set for minimally viable examples
+  used in requesting help from, or teaching, others
+- creating data sets programmatically for (unit) testing or training
 
-There are two kinds of output that data_modeler() returns, either the data table itself, or a table of strings that can be evaluated to create the data table.
+There are two kinds of output that `data_modeler()` returns, either the
+data table itself, or a list object of strings that can be evaluated to
+create the data table. In addition, `data_modeler()` can
+output-to-terminal a human readable version of the generation code that
+the user can copy and paste into their own scripts for sharing publicly.
 
-In addition, data_modeler() can output a human readable version of the generation code that the user can copy and paste into their own scripts for sharing publically.
+`data_modeler()` makes some guesses as to if a column’s content should
+be randomized (such as person names or blood pressures) or kept but
+randomly distributed (such as levels of response to a question or city
+names). This is intended to generate random data or to retain original
+categories where appropriate. It bases these guesses on the data type
+(integer or string), and complexity (e.g. 75% being unique data), but
+not the meaning of the data (i.e. it doesn’t know that a number is a
+“zip code” and doesn’t know that a string is a “human name”). Variables
+that are identified as non-categorical will, in most cases, be replaced
+with a uniform distribution of noisy, but similarly shaped, data
+(e.g. floating point numbers of the same range and precision, but in a
+random uniform distribution, or a “lore ipsum” string of similar
+lengths). Variables identified as categorical will, in most cases, be
+replaced with identical categories in a similar distribution to the
+original, but randomly assigned across observations (a data set of 95%
+males and 5% females would still generate a data set of roughly 95%
+males and 5% females).
 
-### examples
+Two parameters are available to adjust the assumptions data_modeler uses
+to identify categorical values. These are “categorical_threshold” and
+“proportional_threshold”.
 
-##### receiving data.table of synthetic data
-``` r
-
-```
-
-#### retrieving and handling code from terminal
-``` r
-
-
-```
-
-#### receiving data.table of code and processing manually
-``` r
-
-
-```
-
+- “categorical_threshold”: defines how many unique categories can exist
+  in the variable before data_modeler assumes the variable isn’t
+  categorical. Above this number, and the value will not be considered
+  categorical. This currently defaults to 61.
+- “proportional_threshold”: defines the proportion of values that can be
+  unique before data_modeler() assumes the variable isn’t categorical.
+  This currently defaults to 0.75.
 
 ### data privacy caveats
 
-data_modeler makes some guesses as to if a column's content should be randomized (such as person names or blood pressures) or kept but randomly distributed (such as levels of response to a question or city names). They way it does this is based on how unique the observation, and not based on specific content. Because of this, you should consider if and how a variable should first be de identified or otherwise generalized, hashed, or removed
+#### uncorrelated may not always equal non-informative
 
-data_modeler creates an uncorrelated column of data to substitute the original by randomly reassigning values across that column. However, this does not ensure that meaningful information is not passed along. For instance, if the provided data set is of outcomes in a small population (e.g. indicator A on American Indian/Alaska Native population in a given zip code) the uncorrelated result would still show a similar rate of that outcome in that population. The analyst should consider if this is ok or not and take measures to correct if necessary by either changing the input data or modifying the synthetic data. A simple approach in the above example would be to add one or more population groups so that the outcome would be distributed (in an uncorrelated distribution) across both populations, removing the ability to estimate the rate for the smaller population.
+`data_modeler()` creates an uncorrelated column of data to substitute
+the original by randomly reassigning values across that column. However,
+this does not ensure that meaningful information is not passed along.
+Note that, in most cases, categorical observations are distributed in
+proportion to the source data. So, if the provided data set is of
+categorical outcomes in a single population, the uncorrelated result
+would still show a similar rate of that outcome in that population
+because all observations would be for the same population group. The
+analyst should consider if this is acceptable or not and take measures
+to correct if necessary by either changing the input data or modifying
+the synthetic data. A simple approach in the above example would be to
+add one or more additional population groups so that the outcomes would
+be distributed removing the ability to estimate the rate for the smaller
+population (in an uncorrelated result, the rate of the categorical
+outcome would tend to be similar in all populations.)
 
+### walkthrough
+
+For the examples below, we create a “real” data set and show how to use
+`data_modeler()` and how the synthetic and “real” data differ.
+
+Our demo “real” data has one indicator variable that represents an
+outcome that is never in the White population, sometimes in the Asian
+population, and always in other Races. In an uncorrelated (and so
+non-informative) synthetic data set, we would expect this indicator to
+no longer be biased by race.
+
+``` r
+DT.real.data <- data.table(
+   id = 1:1000,
+   chi_geo_kc = sample(c('King County',NA), 1000, replace = T),
+   chi_race_7 = factor(sample(c("Asian", "AIAN", "Black", "Hispanic", "NHPI", "White", "Other", "Multiple", NA), 1000, replace = T, prob = c(.19,.01,.07,.11,.01,.35,.07,.14,.02)), levels = c("Asian", "AIAN", "Black", "Hispanic", "NHPI", "White", "Other", "Multiple", NA)),
+   chi_sex = as.factor(sample(c("Male","Female"), 1000, replace = T)),
+   chi_geo_region = factor(sample(c("South", "North", "Seattle", "East"), 1000, replace = T), levels = c("South","North","Seattle","East")))
+
+# Attach a biased indicator.
+#indicator1, all White population are "never", all Asians population, "sometimes", and everyone else, "always"
+   DT.real.data[, indicator1 := ifelse(chi_race_7 == "White", "never",
+                         ifelse(chi_race_7 == "Asian", "sometimes",
+                                "always"))]
+```
+
+``` r
+##Observe that modeled data have the same structure as the original
+DT.synthetic.data <- data_modeler(ph.data = DT.real.data, #our "real" data
+                                number_of_observations =  100, #number of observations to create in the synthetic data
+                                comments = TRUE, #whether or not to include comments in code (only matters for return_code == TRUE or print_code == TRUE)
+                                return_code = FALSE, #return a list object of strings for creating the synthetic data instead of the data itself. leave FALSE to receive synthetic data
+                              print_code = FALSE) #print the generation code to terminal. useful for both review and if you wish to copy into other contexts, such as a shareable script or in a chat with a LLM/AI
+```
+
+You can observe that the data structures are the same for both data
+frames:
+
+```` markdown
+```{r}
+str(DT.real.data)
+str(DT.synthetic.data)
+```
+````
+
+    Classes 'data.table' and 'data.frame':  1000 obs. of  6 variables:
+     $ id            : int  1 2 3 4 5 6 7 8 9 10 ...
+     $ chi_geo_kc    : chr  NA "King County" NA NA ...
+     $ chi_race_7    : Factor w/ 8 levels "Asian","AIAN",..: 8 NA 6 3 8 7 1 6 6 1 ...
+     $ chi_sex       : Factor w/ 2 levels "Female","Male": 2 1 1 2 1 2 1 2 1 1 ...
+     $ chi_geo_region: Factor w/ 4 levels "South","North",..: 2 2 2 2 2 2 1 2 2 4 ...
+     $ indicator1    : chr  "always" NA "never" "always" ...
+     - attr(*, ".internal.selfref")=<externalptr> 
+    Classes 'data.table' and 'data.frame':  100 obs. of  6 variables:
+     $ id            : int  1 2 3 4 5 6 7 8 9 10 ...
+     $ chi_geo_kc    : chr  "King County" "King County" "King County" "King County" ...
+     $ chi_race_7    : Factor w/ 8 levels "Asian","AIAN",..: 1 5 8 5 1 2 5 1 6 8 ...
+     $ chi_sex       : Factor w/ 2 levels "Female","Male": 2 1 1 1 1 1 2 1 1 1 ...
+     $ chi_geo_region: Factor w/ 4 levels "South","North",..: 1 2 1 1 2 1 3 3 4 1 ...
+     $ indicator1    : chr  "never" "always" NA "always" ...
+     - attr(*, ".internal.selfref")=<externalptr> 
+
+But we can see that the original bias of White’s in the never group,
+Asians in the sometimes group, and all others in the always group now no
+longer holds.
+
+``` r
+prop.table(table(DT.real.data[,.(indicator1,chi_race_7)]))
+```
+
+               chi_race_7
+    indicator1        Asian        AIAN       Black    Hispanic        NHPI
+      always    0.000000000 0.013251784 0.082568807 0.114169215 0.007135576
+      never     0.000000000 0.000000000 0.000000000 0.000000000 0.000000000
+      sometimes 0.191641182 0.000000000 0.000000000 0.000000000 0.000000000
+               chi_race_7
+    indicator1        White       Other    Multiple
+      always    0.000000000 0.071355759 0.161060143
+      never     0.358817533 0.000000000 0.000000000
+      sometimes 0.000000000 0.000000000 0.000000000
+
+``` r
+prop.table(table(DT.synthetic.data[,.(indicator1,chi_race_7)]))
+```
+
+              chi_race_7
+    indicator1      Asian       AIAN      Black   Hispanic       NHPI      White
+        always 0.31666667 0.03333333 0.03333333 0.06666667 0.11666667 0.06666667
+        never  0.11666667 0.01666667 0.03333333 0.01666667 0.01666667 0.03333333
+              chi_race_7
+    indicator1      Other   Multiple
+        always 0.00000000 0.13333333
+        never  0.00000000 0.00000000
+
+Notice that you may see extreme, apparently biased, results in the
+outcomes. This is still randomly distributed and you can observe these
+change if you recreate the synthetic.
+
+You can review, share, and execute the code used to create the synthetic
+data in two ways. Manually by printing it to terminal and copying it
+into your R script, or by receiving and processing the text object. The
+first is more useful for review and sharing with others, the later is
+more useful for programmatic handling of the instruction set.
+
+``` r
+DT.synthetic.data <- data_modeler(ph.data = DT.real.data,
+                                number_of_observations =  100, 
+                                comments = TRUE, 
+                                return_code = FALSE,
+                              print_code = TRUE) # change this to true to copy code from your terminal output
+```
+
+    DT <- data.table( 
+    `id` = as.integer(1:100), # as an identifying (all unique) integer 
+    `chi_geo_kc` = sample(c(NA, "King County"), 100, replace = TRUE, prob = c(0.507, 0.493)), # as categorical character (non factor) 
+    `chi_race_7` = factor(sample(c("Multiple", NA, "White", "Black", "Other", "Asian", "Hispanic", "NHPI", "AIAN"), 100, replace = TRUE, prob = c(0.188, 0.013, 0.081, 0.112, 0.007, 0.352, 0.07, 0.158, 0.019)), levels = c("Asian", "AIAN", "Black", "Hispanic", "NHPI", "White", "Other", "Multiple"), ordered = FALSE), # as factor 
+    `chi_sex` = factor(sample(c("Male", "Female"), 100, replace = TRUE, prob = c(0.493, 0.507)), levels = c("Female", "Male"), ordered = FALSE), # as factor 
+    `chi_geo_region` = factor(sample(c("North", "South", "East", "Seattle"), 100, replace = TRUE, prob = c(0.233, 0.253, 0.256, 0.258)), levels = c("South", "North", "Seattle", "East"), ordered = FALSE), # as factor 
+    `indicator1` = sample(c("always", NA, "never", "sometimes"), 100, replace = TRUE, prob = c(0.441, 0.352, 0.188, 0.019))) # as categorical character (non factor)
+
+The code below is what is used to generate the synthetic data. Using
+this approach you can see the data, sample approach and rates for each
+variable. Because we ran `data_modeler()` with `comments = TRUE`, we
+also see a human-readable string at the end of each line describing how
+each variable was classified by data_modeler. This allows you to review
+the logic, make changes, and share the code with others.
+
+``` r
+DT <- data.table( 
+`id` = as.integer(1:100), # as an identifying (all unique) integer 
+`chi_geo_kc` = sample(c(NA, "King County"), 100, replace = TRUE, prob = c(0.494, 0.506)), # as categorical character (non factor) 
+`chi_race_7` = factor(sample(c("Black", "White", "AIAN", NA, "Asian", "Multiple", "Other", "NHPI", "Hispanic"), 100, replace = TRUE, prob = c(0.193, 0.014, 0.067, 0.11, 0.012, 0.36, 0.064, 0.157, 0.023)), levels = c("Asian", "AIAN", "Black", "Hispanic", "NHPI", "White", "Other", "Multiple"), ordered = FALSE), # as factor 
+`chi_sex` = factor(sample(c("Male", "Female"), 100, replace = TRUE, prob = c(0.518, 0.482)), levels = c("Female", "Male"), ordered = FALSE), # as factor 
+`chi_geo_region` = factor(sample(c("Seattle", "South", "North", "East"), 100, replace = TRUE, prob = c(0.241, 0.229, 0.258, 0.272)), levels = c("South", "North", "Seattle", "East"), ordered = FALSE), # as factor 
+`indicator1` = sample(c("always", "never", NA, "sometimes"), 100, replace = TRUE, prob = c(0.424, 0.36, 0.193, 0.023))) # as categorical character (non factor)
+```
+
+Note, the above approach requires the user to copy and paste output from
+their terminal. If you wish to check, modify, and extract the code
+without human intervention, you need to receive the text as a list
+object using `return_code = TRUE`:
+
+``` r
+DT.synthetic.data.instructions <- data_modeler(ph.data = DT.real.data,
+                                number_of_observations =  100, 
+                                comments = FALSE, 
+                                return_code = TRUE, #setting this to "TRUE" will cause data_modeler() to return a list object of the text instead of a DT of synthetic data
+                                print_code = FALSE)
+
+head(DT.synthetic.data.instructions)
+```
+
+    [[1]]
+    [1] "DT <- data.table("
+
+    [[2]]
+    [1] "`id` = as.integer(1:100),"
+
+    [[3]]
+    [1] "`chi_geo_kc` = sample(c(NA, \"King County\"), 100, replace = TRUE, prob = c(0.507, 0.493)),"
+
+    [[4]]
+    [1] "`chi_race_7` = factor(sample(c(\"Multiple\", NA, \"White\", \"Black\", \"Other\", \"Asian\", \"Hispanic\", \"NHPI\", \"AIAN\"), 100, replace = TRUE, prob = c(0.188, 0.013, 0.081, 0.112, 0.007, 0.352, 0.07, 0.158, 0.019)), levels = c(\"Asian\", \"AIAN\", \"Black\", \"Hispanic\", \"NHPI\", \"White\", \"Other\", \"Multiple\"), ordered = FALSE),"
+
+    [[5]]
+    [1] "`chi_sex` = factor(sample(c(\"Male\", \"Female\"), 100, replace = TRUE, prob = c(0.493, 0.507)), levels = c(\"Female\", \"Male\"), ordered = FALSE),"
+
+    [[6]]
+    [1] "`chi_geo_region` = factor(sample(c(\"North\", \"South\", \"East\", \"Seattle\"), 100, replace = TRUE, prob = c(0.233, 0.253, 0.256, 0.258)), levels = c(\"South\", \"North\", \"Seattle\", \"East\"), ordered = FALSE),"
+
+After processing the text as desired, you can execute it, creating the
+desired synthetic data object, as follows:
+
+``` r
+## Manually convert received code into data
+codeText <- paste(unlist(DT.synthetic.data.instructions), collapse =" \n" )
+DT.synthetic.data.manual <- eval( parse(text = paste0(codeText)))
+```
+
+Now you can visually confirm that the class structure of each of the
+tables is the same:
+
+``` r
+str(DT.real.data)
+```
+
+    Classes 'data.table' and 'data.frame':  1000 obs. of  6 variables:
+     $ id            : int  1 2 3 4 5 6 7 8 9 10 ...
+     $ chi_geo_kc    : chr  NA "King County" NA NA ...
+     $ chi_race_7    : Factor w/ 8 levels "Asian","AIAN",..: 8 NA 6 3 8 7 1 6 6 1 ...
+     $ chi_sex       : Factor w/ 2 levels "Female","Male": 2 1 1 2 1 2 1 2 1 1 ...
+     $ chi_geo_region: Factor w/ 4 levels "South","North",..: 2 2 2 2 2 2 1 2 2 4 ...
+     $ indicator1    : chr  "always" NA "never" "always" ...
+     - attr(*, ".internal.selfref")=<externalptr> 
+
+``` r
+str(DT.synthetic.data)
+```
+
+    Classes 'data.table' and 'data.frame':  100 obs. of  6 variables:
+     $ id            : int  1 2 3 4 5 6 7 8 9 10 ...
+     $ chi_geo_kc    : chr  "King County" NA NA "King County" ...
+     $ chi_race_7    : Factor w/ 8 levels "Asian","AIAN",..: 8 5 1 1 6 5 1 1 1 3 ...
+     $ chi_sex       : Factor w/ 2 levels "Female","Male": 1 2 1 2 2 1 2 2 1 2 ...
+     $ chi_geo_region: Factor w/ 4 levels "South","North",..: 4 1 4 2 3 1 4 1 3 3 ...
+     $ indicator1    : chr  NA NA "always" "always" ...
+     - attr(*, ".internal.selfref")=<externalptr> 
+
+``` r
+str(DT.synthetic.data.manual)
+```
+
+    Classes 'data.table' and 'data.frame':  100 obs. of  6 variables:
+     $ id            : int  1 2 3 4 5 6 7 8 9 10 ...
+     $ chi_geo_kc    : chr  NA "King County" "King County" "King County" ...
+     $ chi_race_7    : Factor w/ 8 levels "Asian","AIAN",..: 3 1 1 5 8 1 1 1 8 8 ...
+     $ chi_sex       : Factor w/ 2 levels "Female","Male": 2 2 2 1 1 1 2 2 2 2 ...
+     $ chi_geo_region: Factor w/ 4 levels "South","North",..: 3 1 4 1 1 3 4 2 2 3 ...
+     $ indicator1    : chr  "always" "never" NA "always" ...
+     - attr(*, ".internal.selfref")=<externalptr> 
+
+``` r
+sapply(DT.real.data, class)
+```
+
+                id     chi_geo_kc     chi_race_7        chi_sex chi_geo_region 
+         "integer"    "character"       "factor"       "factor"       "factor" 
+        indicator1 
+       "character" 
+
+``` r
+sapply(DT.synthetic.data, class)
+```
+
+                id     chi_geo_kc     chi_race_7        chi_sex chi_geo_region 
+         "integer"    "character"       "factor"       "factor"       "factor" 
+        indicator1 
+       "character" 
+
+``` r
+sapply(DT.synthetic.data.manual, class)
+```
+
+                id     chi_geo_kc     chi_race_7        chi_sex chi_geo_region 
+         "integer"    "character"       "factor"       "factor"       "factor" 
+        indicator1 
+       "character" 
+
+Finally, each time data_modeler is executed, there is a randomness to
+how the data are created. If you wish to create identical data sets, be
+sure to set seed before executing:
+
+``` r
+DT.synthetic.data.random <- data_modeler(ph.data = DT.real.data,
+                                number_of_observations =  100, 
+                                comments = TRUE, 
+                                return_code = FALSE,
+                                print_code = FALSE) 
+
+set.seed(1000)
+DT.synthetic.data.s1000a <- data_modeler(ph.data = DT.real.data,
+                                number_of_observations =  100, 
+                                comments = TRUE, 
+                                return_code = FALSE,
+                                print_code = FALSE) 
+
+set.seed(1000)
+DT.synthetic.data.s1000b <- data_modeler(ph.data = DT.real.data,
+                                number_of_observations =  100, 
+                                comments = TRUE, 
+                                return_code = FALSE,
+                                print_code = FALSE) 
+```
+
+Comparing a table with a random seed to one with a fixed seed, we expect
+the resulting tables to differ:
+
+``` r
+identical(DT.synthetic.data.random, DT.synthetic.data.s1000a)
+```
+
+    [1] FALSE
+
+When using the same seed for distinct rounds, we would expect the
+resulting tables to be identical:
+
+``` r
+identical(DT.synthetic.data.s1000a, DT.synthetic.data.s1000b)
+```
+
+    [1] TRUE
 
 ## format_time() and format_time_simple()
 
@@ -633,7 +959,8 @@ field_types <- c(id = "int",
 validation_result <- tsql_validate_field_types(dt, field_types)
 ```
 
-    Error in tsql_validate_field_types(dt, field_types): 
+    Error in `tsql_validate_field_types()`:
+    ! 
     🛑👿 The following columns in your dataset did not align with the proposed TSQL field types:
          column: age, R Type: character, TSQL Type: int, issue: Incompatible types
          column: time, R Type: Date, TSQL Type: datetime, issue: Incompatible types
@@ -678,15 +1005,19 @@ Benefits include:
  )
 ```
 
+    Warning: `validate_hhsaw_key()` was deprecated in rads 1.5.2.
+    ℹ Please use `apde.data::authenticate_hhsaw()` instead.
+    ℹ 
+
     🙂 Success! Your desired TSQL data types are suitable for your dataset.
 
-    2025-04-16 17:46:10.03339: Loading chunk 1 of 4: rows 1-3,333
+    2026-02-11 12:09:57.361791: Loading chunk 1 of 4: rows 1-3,333
 
-    2025-04-16 17:46:10.456926: Loading chunk 2 of 4: rows 3,334-6,666
+    2026-02-11 12:09:57.830526: Loading chunk 2 of 4: rows 3,334-6,666
 
-    2025-04-16 17:46:10.82979: Loading chunk 3 of 4: rows 6,667-9,999
+    2026-02-11 12:09:58.226583: Loading chunk 3 of 4: rows 6,667-9,999
 
-    2025-04-16 17:46:11.188331: Loading chunk 4 of 4: rows 10,000-10,000
+    2026-02-11 12:09:58.63213: Loading chunk 4 of 4: rows 10,000-10,000
 
     🙂 🎉 🎊 🌈 
      Congratulations! All the rows in {ph.data} were successfully uploaded.
@@ -701,9 +1032,9 @@ to HHSAW when possible.
  print(myConnection)
 ```
 
-    <OdbcConnection> DColombara@kingcounty.gov@kcitazrhpasqlprp16
+    <OdbcConnection> rbuie@kingcounty.gov@kcitazrhpasqlprp16
       Database: hhs_analytics_workspace
-      Microsoft SQL Server Version: 12.00.0429
+      Microsoft SQL Server Version: 12.00.1017
 
 # Conclusion
 
@@ -715,4 +1046,4 @@ challenges more efficiently.
 Remember to consult the individual function documentation for more
 detailed information on usage and parameters. Happy coding!
 
-– *\`Updated April 16, 2025 (rads v1.3.5)*
+– *Updated February 11, 2026 (rads v1.5.3)*
