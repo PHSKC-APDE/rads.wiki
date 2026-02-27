@@ -17,9 +17,8 @@ list_ref_pop()[1:5]
 ```
 
 ```
-## [1] "2000 U.S. Std Population (11 age groups)"                       "2000 U.S. Std Population (18 age groups - Census P25-1130)"    
-## [3] "2000 U.S. Std Population (19 age groups - Census P25-1130)"     "2000 U.S. Std Population (single ages to 84 - Census P25-1130)"
-## [5] "2000 U.S. Std Population (single ages to 99 - Census P25-1130)"
+## [1] "2000 U.S. Std Population (11 age groups)"                       "2000 U.S. Std Population (18 age groups - Census P25-1130)"     "2000 U.S. Std Population (19 age groups - Census P25-1130)"    
+## [4] "2000 U.S. Std Population (single ages to 84 - Census P25-1130)" "2000 U.S. Std Population (single ages to 99 - Census P25-1130)"
 ```
 
 The first one is the default reference population used by APDE and WA DOH. Taking a peek behind the curtain shows that each reference standard is a simple table of age ranges with their corresponding populations.
@@ -489,7 +488,7 @@ You quickly pull up [CHAT](https://www.doh.wa.gov/ForPublicHealthandHealthcarePr
 |  15|King County | 12164.00|
 |  16|King County | 12103.00|
 |  17|King County | 12155.00|
-|  18|WA State    | 46102.00|
+|  15|WA State    | 45952.23|
 
 **Merge population onto to birth counts**
 
@@ -549,4 +548,4 @@ $$RSE = {1 \over{\sqrt{\text{number of cases}}}}$$
 
 If you've walked through this vignette and more or less understood what's going on, you're in good shape! If you're still confused, please walk through it again and then reach out if you still have questions. Good luck!
 
--- *Updated September 03, 2025 (rads v1.4.1)*
+-- *Updated February 27, 2026 (rads v1.5.5)*
