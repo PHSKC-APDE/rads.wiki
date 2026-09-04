@@ -730,6 +730,7 @@ This means that the SE will be internally inconsistent with the
 confidence intervals … *c’est la vie!*
 
 For reference, here are the approximations:
+
 $$SE = {\text{adjusted rate} \over{\sqrt{{\text{number of cases}}}}}$$
 
 $$RSE = {1 \over{\sqrt{\text{number of cases}}}}$$
