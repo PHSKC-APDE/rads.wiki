@@ -1,0 +1,476 @@
+# Leading Causes of Death
+
+
+## Six Steps to Identifying the Leading Causes of Death
+
+### Some important notes before we begin
+
+- The CDC’s [National Center for Health Statistics
+  (NCHS)](https://www.cdc.gov/nchs/index.htm) collects death certificate
+  data from state vital statistics offices. NCHS performs extensive
+  quality assurance, codes the causes of death using the 10th revision
+  of the International Classification of Diseases (ICD-10), and sends
+  the standardized death data back to state vital statistics offices.
+  They also compile the data to form a comprehensive national database
+  of mortality statistics. Each year they publish an instruction manual
+  with ICD-10 cause of death lists for tabulating mortality statistics,
+  [like this one from
+  2020](https://www.cdc.gov/nchs/data/dvs/Part9InstructionManual2020-508.pdf).
+  The two key tables for the purposes of public health practice are:
+
+  - **113 Selected Causes of Death, Enterocolitis due to *Clostridium
+    difficile*, and COVID-19,** which is used for the general analysis
+    of mortality and for ranking leading causes of death. This list is
+    typically used for individuals aged 1 year and older. You can view
+    this list with `rads::death_113()` and can generate counts using
+    `rads::death_113_count()`.
+
+  - **130 Selected Causes of Infant Death**, which is used for the
+    analysis of infant mortality and for ranking leading causes of
+    infant death. This list is used for infants, i.e., those who are
+    under 1 year old. You can view this list with `rads::death_130()`
+    and can generate counts using `rads::death_130_count()`.
+
+- Infant death analyses are special.
+
+  - In addition to using a different set of cause of death functions,
+    *infant death analyses do not use standard death certificate &
+    population data*.
+
+    - The ***numerator*** comes from the infant death files. In
+      Washington State, these are downloaded from
+      [secureaccess.wa.gov/doh/chsdatafiles/](https://secureaccess.wa.gov/doh/chsdatafiles/).
+
+    - The ***denominator*** is the number of *live births* recorded in
+      birth certificate data rather than the estimated population with
+      age less than 1 year (though they are very similar).
+
+  - The ***rate*** is *per 1,000* rather than per 100,000.
+
+  - Infant deaths for a given geography include any infant who dies and
+    **either** was born to a mother who resided in that geography at the
+    time of birth **or** was an infant who resided in that geography at
+    the time of death.
+
+  - If infant death data lack geocoded information, you can extract
+    geographic data from birth certificate data by linking with the
+    `birth_cert_encrypt` or by linking to the `state_file_number` in
+    death certificate data.
+
+  - Since the numerator and the denominator come from two different
+    datasets, it is easiest to treat them as counts (infant deaths) and
+    populations (live births) for use with `rads::age_standardize`. Age
+    adjusting for a single age group doesn’t make sense, so we use the
+    crude results and confidence intervals.
+
+- By default, [rads death
+  functions](https://github.com/PHSKC-APDE/rads/wiki/death_functions)
+  use the ICD-10 codes in the `underlying_cod_code` in your death data.
+  This is the column that you will want to use for an *underlying cause
+  of death* analysis, which is almost certainly what you will want to
+  do. If you want to change this default, think deeply about your
+  rationale before proceeding.
+
+### Overview
+
+The code below provides an example of how to conduct a leading causes of
+death analysis using RADS. For the sake of simplicity, we limit the
+stratification to sex/gender (female & male) for the years 2019 to 2023.
+
+This protocol has six steps:
+
+1.  Set up R
+
+2.  Get data
+
+3.  Get counts
+
+4.  Merge population data onto counts
+
+5.  Calculate age standardized rates
+
+6.  Identify top 10 leading causes based on counts
+
+## (1) Set up R
+
+``` r
+library(rads)
+library(data.table)
+```
+
+## (2) Get data
+
+### Non-infant deaths (ages ≥ 1)
+
+``` r
+death <- rads.data::synthetic_death
+
+death <- death[year %in% 2019:2023]
+
+death <- death[, .(year, sex, age, underlying_cod_code)]
+
+# Non-infant deaths only
+death <- death[age != 0] 
+```
+
+### Infant deaths (ages \< 1)
+
+``` r
+infdeath <- rads.data::synthetic_infdeath
+
+infdeath <- infdeath[year %in% 2019:2023]
+
+infdeath <- infdeath[, .(year, sex, underlying_cod_code)]
+```
+
+### Reference tables
+
+Get *reference tables* with `cause`, `causeid`, and `cause_category`
+values for infant and non-infant causes of death. These will be used to
+aggregate causes of death into more meaningful categories.
+
+``` r
+# Categories of non-infant deaths
+death_groups <- rads.data::icd_nchs113causes_raw[, .(cause = leading.cause.group.alias, 
+                                                     causeid, 
+                                                     cause_category = cause.category)]
+
+# Categories of infant deaths
+infdeath_groups <- rads.data::icd_nchs130causes_raw[, .(cause = leading.cause.group.alias, 
+                                                        causeid, 
+                                                        cause_category = cause.category)]
+```
+
+Take a peek at one of the reference tables you just created …
+
+``` r
+head(death_groups)
+```
+
+| cause                               | causeid | cause_category     |
+|:------------------------------------|--------:|:-------------------|
+| Salmonella infections               |       1 | Infectious disease |
+| Shigellosis and amebiasis           |       2 | Infectious disease |
+| Certain other intestinal infections |       3 | Infectious disease |
+| Tuberculosis                        |       4 | Infectious disease |
+| Tuberculosis                        |       5 | Infectious disease |
+| Whooping cough                      |       6 | Infectious disease |
+
+As you can see with Tuberculosis in rows 4 & 5, multiple `causeid`s will
+sometimes be rolled up into one of the 58 `cause` values. Therefore the
+`cause` values allow us to aggregate the `causeid` values into fewer
+categories.
+
+## (3) Get counts
+
+### Non-infant deaths (ages ≥ 1)
+
+``` r
+# Do not specify`cause` or `causeids` arguments in order to get all causes of death
+death_count <- death_113_count(
+  ph.data = death,
+  icdcol = 'underlying_cod_code',
+  by = c('sex', 'age')
+)
+```
+
+Tidy the table of non-infant death counts
+
+``` r
+# Make sure causeid is an integer 
+death_count[, causeid := as.integer(causeid)]
+
+# Merge on the leading cause of death group identifier
+death_count <- merge(death_count, 
+                     death_groups, 
+                     by = 'causeid', 
+                     all.x= TRUE, 
+                     all.y= FALSE)
+
+# Fill in values for 'All causes' and COVID-19
+death_count[cause.of.death %in% c('All causes', 'COVID-19 (U07.1)'), 
+            cause := cause.of.death]
+death_count[cause.of.death == 'All causes', cause_category := cause.of.death]
+death_count[cause.of.death == 'COVID-19 (U07.1)', cause_category := 'Infectious disease']
+
+# Delete if missing cause (these are cause.of.death == 'Missing/Unknown')
+death_count <- death_count[!is.na(cause)]
+
+# Delete if 'unspecified', 'not elsewhere classified', etc. 
+death_count <- death_count[cause != '999']
+
+# Delete if missing sex because cannot merge with population
+death_count <- death_count[!is.na(sex)]
+
+# Sum deaths for each unique strata and keep select columns 
+# This is necessary because a single `cause` can map to more than one `cause.of.death`
+death_count <- death_count[ ,
+                            .(deaths = sum(deaths)),
+                            .(age,
+                              gender = sex, 
+                              cause, 
+                              cause_category)]
+```
+
+Take a peek at the tidied table of non-infant death counts
+
+``` r
+head(death_count[deaths >= 10]) 
+```
+
+| age | gender | cause      | cause_category | deaths |
+|----:|:-------|:-----------|:---------------|-------:|
+|   1 | Female | All causes | All causes     |     15 |
+|   2 | Female | All causes | All causes     |     10 |
+|  13 | Female | All causes | All causes     |     16 |
+|  14 | Female | All causes | All causes     |     13 |
+|  15 | Female | All causes | All causes     |     14 |
+|  16 | Female | All causes | All causes     |     29 |
+
+### Infant deaths (ages\< 1)
+
+``` r
+# Do not specify`cause` or `causeids` arguments in order to get all causes of death
+infdeath_count <- death_130_count(
+  ph.data = infdeath,
+  icdcol = 'underlying_cod_code',
+  by = 'sex'
+)
+```
+
+Tidy the table of infant death counts
+
+``` r
+# Make sure causeid is an integer 
+infdeath_count[, causeid := as.integer(causeid)]
+
+# Add on the leading cause of death group identifier ----
+infdeath_count <- merge(infdeath_count, 
+                     infdeath_groups, 
+                     by = 'causeid', 
+                     all.x= TRUE, all.y= FALSE)
+
+# Fill in values for 'All causes' and COVID-19
+infdeath_count[cause.of.death %in% c('All causes', 'COVID-19 (U07.1)'), 
+            cause := cause.of.death]
+infdeath_count[cause.of.death == 'All causes', cause_category := cause.of.death]
+infdeath_count[cause.of.death == 'COVID-19 (U07.1)', cause_category := 'Infectious disease']
+
+# Delete if missing cause (these are cause.of.death == 'Missing/Unknown')
+infdeath_count <- infdeath_count[!is.na(cause)]
+
+# Delete if 'unspecified', 'not elsewhere classified', etc. 
+infdeath_count <- infdeath_count[cause != '999']
+
+# Delete if missing sex because cannot merge with population
+infdeath_count <- infdeath_count[!is.na(sex)]
+
+# Sum deaths for each unique strata and keep select columns 
+infdeath_count <- infdeath_count[ , 
+                                  .(deaths = sum(deaths), age = 0L), 
+                                  .(gender = sex, 
+                                    cause, 
+                                    cause_category)]
+```
+
+Take a peek at the tidied table of infant death counts
+
+``` r
+head(infdeath_count[deaths >= 10]) 
+```
+
+| gender | cause | cause_category | deaths | age |
+|:---|:---|:---|---:|---:|
+| Female | All causes | All causes | 819 | 0 |
+| Male | All causes | All causes | 1205 | 0 |
+| Female | Diarrhea/gastroenteritis of infectious origin | Infectious disease | 12 | 0 |
+| Male | Diarrhea/gastroenteritis of infectious origin | Infectious disease | 14 | 0 |
+| Male | Other endocrine, nutritional and metabolic diseases | Chronic disease | 13 | 0 |
+| Male | Other diseases of nervous system | Chronic disease | 11 | 0 |
+
+## (4) Merge corresponding population onto the count data
+
+### Non-infants (ages ≥ 1)
+
+Be sure that your population data provides the same years and
+demographic strata that you have in your death counts!
+
+``` r
+# Get population for the years and demographic strata corresponding to your death counts
+pop <- rads.data::synthetic_population
+
+pop <- pop[year %in% 2019:2023 & age %in% 1:100]
+
+pop <- pop[, .(pop = sum(pop)), .(age, gender)]
+  
+# Merge the population data onto the non-infant death count data
+combo <- merge(death_count, 
+               pop, 
+               by = c('age', 'gender'), 
+               all.x= TRUE, 
+               all.y= TRUE)
+```
+
+### Infants (ages\< 1)
+
+Remember that the infant population should be the number of *live
+births*, not the estimated population.
+
+``` r
+# Get infant population from birth data - by sex
+infpop <- rads.data::synthetic_birth
+
+infpop <- infpop[year %in% 2019:2023]
+
+infpop <- infpop[, .(pop = .N), .(gender = sex)]
+
+infpop <- infpop[!is.na(gender)]
+
+# Merge the population (live birth) data onto the infant death count data
+infcombo <- merge(infdeath_count, 
+               infpop, 
+               by = 'gender', 
+               all.x= TRUE, 
+               all.y= TRUE)
+```
+
+## (5) Calculate age standardized rates
+
+### Non-infant deaths (ages ≥ 1)
+
+``` r
+# Non-infant deaths are age standardized
+rates <- rads::age_standardize(ph.data = combo, 
+                               my.count = 'deaths', 
+                               my.pop = 'pop', 
+                               by = c('gender', 'cause', 'cause_category')
+)
+
+rates <- rates[, .(gender, 
+                   ranking = NA_integer_, 
+                   cause_category, 
+                   cause, 
+                   count, 
+                   rate = adj.rate,
+                   rate_lower = adj.lci,
+                   rate_upper = adj.uci)]
+```
+
+Take a peek at the non-infant rates …
+
+``` r
+head(rates[count >= 10]) 
+```
+
+| gender | ranking | cause_category | cause | count | rate | rate_lower | rate_upper |
+|:---|---:|:---|:---|---:|---:|---:|---:|
+| Female | NA | All causes | All causes | 38527 | 156.7860 | 155.1965 | 158.3902 |
+| Female | NA | Infectious disease | COVID-19 (U07.1) | 1559 | 6.2507 | 5.9395 | 6.5766 |
+| Female | NA | Infectious disease | Certain other intestinal infections | 84 | 0.3330 | 0.2645 | 0.4171 |
+| Female | NA | Infectious disease | Tuberculosis | 11 | 0.0458 | 0.0226 | 0.0869 |
+| Female | NA | Infectious disease | Septicemia | 361 | 1.4435 | 1.2965 | 1.6054 |
+| Female | NA | Infectious disease | Viral hepatitis | 76 | 0.2875 | 0.2254 | 0.3650 |
+
+### Infant deaths (ages\< 1)
+
+``` r
+# Infant deaths are NOT age standardized because there is only one age
+infrates <- rads::age_standardize(ph.data = infcombo, 
+                                  my.count = 'deaths', 
+                                  my.pop = 'pop', 
+                                  by = c('gender', 'cause', 'cause_category'),
+                                  per = 1000 # 100,000 except for infant mortality
+)
+
+infrates <- infrates[, .(gender, 
+                         ranking = NA_integer_, 
+                         cause_category, 
+                         cause, 
+                         count, 
+                         rate = crude.rate,
+                         rate_lower = crude.lci,
+                         rate_upper = crude.uci)]
+```
+
+Take a peek at the infant rates …
+
+``` r
+head(infrates[count >= 10]) 
+```
+
+| gender | ranking | cause_category | cause | count | rate | rate_lower | rate_upper |
+|:---|---:|:---|:---|---:|---:|---:|---:|
+| Female | NA | All causes | All causes | 819 | 22.4371 | 20.9266 | 24.0279 |
+| Female | NA | Infectious disease | Diarrhea/gastroenteritis of infectious origin | 12 | 0.3287 | 0.1699 | 0.5743 |
+| Female | NA | Chronic disease | Diseases of the circulatory system | 13 | 0.3561 | 0.1896 | 0.6090 |
+| Female | NA | Other | Maternal complications | 55 | 1.5068 | 1.1351 | 1.9613 |
+| Female | NA | Other | Complications of placenta | 38 | 1.0410 | 0.7367 | 1.4289 |
+| Female | NA | Other | Short gestation | 95 | 2.6026 | 2.1057 | 3.1815 |
+
+## (6) Identify leading causes based on COUNTS (using random ties method)
+
+### Non-infant deaths (ages ≥ 1)
+
+``` r
+# Create ranking (minus one, because want 'All causes' to have a rank of zero)
+ranking <- rates[, ranking := frank(-count, ties.method = 'dense')-1, .(gender)]
+
+# Keep top 10 rankings
+ranking <- ranking[ranking %in% 0:10]
+
+# Sort the data by gender and ranking
+setorder(ranking, gender, ranking)
+```
+
+View the top three leading causes of death by gender …
+
+``` r
+# Infant causes of death
+print(ranking[count >= 10, .SD[1:4], gender])
+```
+
+| gender | ranking | cause_category | cause | count | rate | rate_lower | rate_upper |
+|:---|---:|:---|:---|---:|---:|---:|---:|
+| Female | 0 | All causes | All causes | 38527 | 156.7860 | 155.1965 | 158.3902 |
+| Female | 1 | Chronic disease | Cancer | 8006 | 31.6116 | 30.9113 | 32.3263 |
+| Female | 2 | Chronic disease | Heart disease | 7354 | 29.1592 | 28.4880 | 29.8447 |
+| Female | 3 | Injury/violence | Unintentional injuries | 2979 | 14.0479 | 13.5353 | 14.5765 |
+| Male | 0 | All causes | All causes | 43453 | 221.4949 | 219.3716 | 223.6346 |
+| Male | 1 | Chronic disease | Cancer | 9001 | 42.7234 | 41.8238 | 43.6388 |
+| Male | 2 | Chronic disease | Heart disease | 8355 | 43.2541 | 42.3113 | 44.2136 |
+| Male | 3 | Injury/violence | Unintentional injuries | 3295 | 16.9970 | 16.4116 | 17.5990 |
+
+### Infant deaths (ages\< 1)
+
+``` r
+# Create ranking
+infranking <- infrates[, ranking := frank(-rate, ties.method = 'dense')-1, .(gender)]
+
+# Keep top 10 rankings
+infranking <- infranking[ranking %in% 0:10]
+
+# Sort the data by gender and ranking
+setorder(infranking, gender, ranking)
+```
+
+View the top three leading causes of death by gender …
+
+``` r
+# Infant causes of death
+print(infranking[count >= 10, .SD[1:4], gender])
+```
+
+| gender | ranking | cause_category | cause | count | rate | rate_lower | rate_upper |
+|:---|---:|:---|:---|---:|---:|---:|---:|
+| Female | 0 | All causes | All causes | 819 | 22.4371 | 20.9266 | 24.0279 |
+| Female | 1 | Other | Congenital malformations | 184 | 5.0408 | 4.3388 | 5.8241 |
+| Female | 2 | Other | Short gestation | 95 | 2.6026 | 2.1057 | 3.1815 |
+| Female | 3 | Other | SIDS | 89 | 2.4382 | 1.9581 | 3.0004 |
+| Male | 0 | All causes | All causes | 1205 | 31.3337 | 29.5893 | 33.1541 |
+| Male | 1 | Other | Congenital malformations | 298 | 7.7489 | 6.8940 | 8.6806 |
+| Male | 2 | Other | Short gestation | 129 | 3.3544 | 2.8006 | 3.9857 |
+| Male | 3 | Other | SIDS | 128 | 3.3284 | 2.7768 | 3.9575 |
+
+## :star2: Finished!
+
+– *Updated September 04, 2026 (rads v2.0.0)*
