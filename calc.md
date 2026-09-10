@@ -315,32 +315,23 @@ print(my.est)
 
 # Example survey analyses
 
-Survey data must be ‘set’ to use the proper survey design. In this case,
-PUMS data will use replicate weights as specified by the Census Bureau.
+Survey data must be ‘set’ to use the proper survey design.
+
+The `rads.data::synthetic_survey` data is from [ACS
+PUMS](https://www.census.gov/programs-surveys/acs/microdata.html) and
+has already been set to use replicate weights as specified by the Census
+Bureau.
 
 ``` r
 mysurvey <- rads.data::synthetic_survey
-
-mysurvey <- survey::svrepdesign(
-  data = mysurvey, 
-  weights = ~pwgtp,
-  repweights = mysurvey[, grep("pwgtp[0-9]+", names(mysurvey),value = TRUE), with = FALSE], 
-  type = "JK1",
-  combined.weights = TRUE, 
-  scale = 4/80, 
-  rscales = rep(1, 80), mse = TRUE)
 ```
 
-Setting it as a `dtsurvey` object will allow us to manipulate the survey
-object with `data.table` syntax and will play nicely with
-`rads::calc()`.
-
-``` r
-mysurvey <- dtsurvey::dtrepsurvey(mysurvey)
-```
-
-Checking the class of mysurvey you can see that it is both a
-`data.table` and a `dtrepsurvey` object.
+To confirm that `mysurvey` is indeed a survey object, check to make sure
+sure that `class(mysurvey)` contains `"survey.design"`,
+`"svyrep.design"`, `"dtsurvey"`, `"dtrepsurvey"` or some other survey
+object type from the
+[`survey`](https://cran.r-project.org/web/packages/survey/index.html) or
+[`dtsurvey`](https://github.com/PHSKC-APDE/dtsurvey) packages.
 
 ``` r
 class(mysurvey)
@@ -661,4 +652,4 @@ using it by using it. Try it out with your favorite dataset. Play with
 it. Try to break it and, if you’re successful, submit a [GitHub
 issue](https://github.com/PHSKC-APDE/rads/issues/new). Enjoy!
 
-– *Updated September 04, 2026 (rads v2.0.0)*
+– *Updated September 10, 2026 (rads v2.0.0)*
