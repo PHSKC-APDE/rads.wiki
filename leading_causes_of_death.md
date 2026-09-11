@@ -473,4 +473,4 @@ print(infranking[count >= 10, .SD[1:4], gender])
 
 ## :star2: Finished!
 
-– *Updated September 04, 2026 (rads v2.0.0)*
+– *Updated September 11, 2026 (rads v2.0.0)*

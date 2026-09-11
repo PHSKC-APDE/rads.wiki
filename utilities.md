@@ -200,16 +200,16 @@ head(dict, 10)
 
 | source      | varname | vartype   | values   | factor_labels | desc | notes | dict_updated |
 |:------------|:--------|:----------|:---------|:--------------|:-----|:------|:-------------|
-| sample_data | name    | character | Alicia   | NA            | NA   | NA    | 2026-09-04   |
-| sample_data | name    | character | Bianca   | NA            | NA   | NA    | 2026-09-04   |
-| sample_data | name    | character | Clarence | NA            | NA   | NA    | 2026-09-04   |
-| sample_data | name    | character | Dwane    | NA            | NA   | NA    | 2026-09-04   |
-| sample_data | name    | character | Eve      | NA            | NA   | NA    | 2026-09-04   |
-| sample_data | gender  | factor    | 1        | F             | NA   | NA    | 2026-09-04   |
-| sample_data | gender  | factor    | 2        | M             | NA   | NA    | 2026-09-04   |
-| sample_data | age     | integer   | 25       | NA            | NA   | NA    | 2026-09-04   |
-| sample_data | age     | integer   | 30       | NA            | NA   | NA    | 2026-09-04   |
-| sample_data | age     | integer   | 35       | NA            | NA   | NA    | 2026-09-04   |
+| sample_data | name    | character | Alicia   | NA            | NA   | NA    | 2026-09-11   |
+| sample_data | name    | character | Bianca   | NA            | NA   | NA    | 2026-09-11   |
+| sample_data | name    | character | Clarence | NA            | NA   | NA    | 2026-09-11   |
+| sample_data | name    | character | Dwane    | NA            | NA   | NA    | 2026-09-11   |
+| sample_data | name    | character | Eve      | NA            | NA   | NA    | 2026-09-11   |
+| sample_data | gender  | factor    | 1        | F             | NA   | NA    | 2026-09-11   |
+| sample_data | gender  | factor    | 2        | M             | NA   | NA    | 2026-09-11   |
+| sample_data | age     | integer   | 25       | NA            | NA   | NA    | 2026-09-11   |
+| sample_data | age     | integer   | 30       | NA            | NA   | NA    | 2026-09-11   |
+| sample_data | age     | integer   | 35       | NA            | NA   | NA    | 2026-09-11   |
 
 ### Suppressing sensitive information
 
@@ -225,16 +225,16 @@ head(dict_suppressed, 10)
 
 | source | varname | vartype | values | factor_labels | desc | notes | dict_updated |
 |:---|:---|:---|:---|:---|:---|:---|:---|
-| sample_data | name | character | *suppressed* | NA | NA | NA | 2026-09-04 |
-| sample_data | gender | factor | 1 | F | NA | NA | 2026-09-04 |
-| sample_data | gender | factor | 2 | M | NA | NA | 2026-09-04 |
-| sample_data | age | integer | 25 | NA | NA | NA | 2026-09-04 |
-| sample_data | age | integer | 30 | NA | NA | NA | 2026-09-04 |
-| sample_data | age | integer | 35 | NA | NA | NA | 2026-09-04 |
-| sample_data | age | integer | 40 | NA | NA | NA | 2026-09-04 |
-| sample_data | age | integer | 45 | NA | NA | NA | 2026-09-04 |
-| sample_data | score | numeric | 78.5 | NA | NA | NA | 2026-09-04 |
-| sample_data | score | numeric | 85.5 | NA | NA | NA | 2026-09-04 |
+| sample_data | name | character | *suppressed* | NA | NA | NA | 2026-09-11 |
+| sample_data | gender | factor | 1 | F | NA | NA | 2026-09-11 |
+| sample_data | gender | factor | 2 | M | NA | NA | 2026-09-11 |
+| sample_data | age | integer | 25 | NA | NA | NA | 2026-09-11 |
+| sample_data | age | integer | 30 | NA | NA | NA | 2026-09-11 |
+| sample_data | age | integer | 35 | NA | NA | NA | 2026-09-11 |
+| sample_data | age | integer | 40 | NA | NA | NA | 2026-09-11 |
+| sample_data | age | integer | 45 | NA | NA | NA | 2026-09-11 |
+| sample_data | score | numeric | 78.5 | NA | NA | NA | 2026-09-11 |
+| sample_data | score | numeric | 85.5 | NA | NA | NA | 2026-09-11 |
 
 ### Incorporating reference information
 
@@ -260,14 +260,14 @@ head(dict_with_ref, 8)
 
 | source | varname | vartype | values | factor_labels | desc | notes | dict_updated |
 |:---|:---|:---|:---|:---|:---|:---|:---|
-| sample_data | name | character | Alicia | NA | Full name | May contain special characters | 2026-09-04 |
-| sample_data | name | character | Bianca | NA | Full name | May contain special characters | 2026-09-04 |
-| sample_data | name | character | Clarence | NA | Full name | May contain special characters | 2026-09-04 |
-| sample_data | name | character | Dwane | NA | Full name | May contain special characters | 2026-09-04 |
-| sample_data | name | character | Eve | NA | Full name | May contain special characters | 2026-09-04 |
-| sample_data | gender | factor | 1 | F | Gender | Binary classification | 2026-09-04 |
-| sample_data | gender | factor | 2 | M | Gender | Binary classification | 2026-09-04 |
-| sample_data | age | integer | 25 | NA | Age in years | Rounded to nearest year | 2026-09-04 |
+| sample_data | name | character | Alicia | NA | Full name | May contain special characters | 2026-09-11 |
+| sample_data | name | character | Bianca | NA | Full name | May contain special characters | 2026-09-11 |
+| sample_data | name | character | Clarence | NA | Full name | May contain special characters | 2026-09-11 |
+| sample_data | name | character | Dwane | NA | Full name | May contain special characters | 2026-09-11 |
+| sample_data | name | character | Eve | NA | Full name | May contain special characters | 2026-09-11 |
+| sample_data | gender | factor | 1 | F | Gender | Binary classification | 2026-09-11 |
+| sample_data | gender | factor | 2 | M | Gender | Binary classification | 2026-09-11 |
+| sample_data | age | integer | 25 | NA | Age in years | Rounded to nearest year | 2026-09-11 |
 
 ### Handling numerous unique values
 
@@ -290,14 +290,14 @@ head(large_dict, 8)
 
 | source | varname | vartype | values | factor_labels | desc | notes | dict_updated |
 |:---|:---|:---|:---|:---|:---|:---|:---|
-| large_sample | id | integer | min = 1, max = 1000 | NA | NA | NA | 2026-09-04 |
-| large_sample | category | character | a | NA | NA | NA | 2026-09-04 |
-| large_sample | category | character | b | NA | NA | NA | 2026-09-04 |
-| large_sample | category | character | c | NA | NA | NA | 2026-09-04 |
-| large_sample | category | character | d | NA | NA | NA | 2026-09-04 |
-| large_sample | category | character | e | NA | NA | NA | 2026-09-04 |
-| large_sample | category | character | … | NA | NA | NA | 2026-09-04 |
-| large_sample | value | numeric | min = -3.33, max = 3.73 | NA | NA | NA | 2026-09-04 |
+| large_sample | id | integer | min = 1, max = 1000 | NA | NA | NA | 2026-09-11 |
+| large_sample | category | character | a | NA | NA | NA | 2026-09-11 |
+| large_sample | category | character | b | NA | NA | NA | 2026-09-11 |
+| large_sample | category | character | c | NA | NA | NA | 2026-09-11 |
+| large_sample | category | character | d | NA | NA | NA | 2026-09-11 |
+| large_sample | category | character | e | NA | NA | NA | 2026-09-11 |
+| large_sample | category | character | … | NA | NA | NA | 2026-09-11 |
+| large_sample | value | numeric | min = -3.33, max = 3.73 | NA | NA | NA | 2026-09-11 |
 
 ## data_modeler()
 
@@ -420,7 +420,7 @@ identical(str(DT.real.data), str(DT.synthetic.data))
      $ sex       : Factor w/ 2 levels "Female","Male": 2 1 1 1 1 2 1 1 1 1 ...
      $ geo_region: Factor w/ 4 levels "North","South",..: 4 3 1 3 4 3 1 3 4 1 ...
      $ indicator1: chr  "always" "always" "sometimes" "never" ...
-     - attr(*, ".internal.selfref")=<pointer: 0x0000011160128e90> 
+     - attr(*, ".internal.selfref")=<pointer: 0x000001d6d714bf30> 
     Classes 'data.table' and 'data.frame':  100 obs. of  6 variables:
      $ id        : int  1 2 3 4 5 6 7 8 9 10 ...
      $ geo_county: chr  "County1" "County1" "County2" "County1" ...
@@ -428,7 +428,7 @@ identical(str(DT.real.data), str(DT.synthetic.data))
      $ sex       : Factor w/ 2 levels "Female","Male": 1 1 2 2 1 1 2 1 2 2 ...
      $ geo_region: Factor w/ 4 levels "North","South",..: 1 2 3 4 4 4 3 1 4 3 ...
      $ indicator1: chr  "never" "never" "always" "always" ...
-     - attr(*, ".internal.selfref")=<pointer: 0x0000011160128e90> 
+     - attr(*, ".internal.selfref")=<pointer: 0x000001d6d714bf30> 
     [1] TRUE
 
 But we can see that the original bias of Whites in the never group,
@@ -554,7 +554,7 @@ str(DT.real.data)
      $ sex       : Factor w/ 2 levels "Female","Male": 2 1 1 1 1 2 1 1 1 1 ...
      $ geo_region: Factor w/ 4 levels "North","South",..: 4 3 1 3 4 3 1 3 4 1 ...
      $ indicator1: chr  "always" "always" "sometimes" "never" ...
-     - attr(*, ".internal.selfref")=<pointer: 0x0000011160128e90> 
+     - attr(*, ".internal.selfref")=<pointer: 0x000001d6d714bf30> 
 
 ``` r
 str(DT.synthetic.data)
@@ -567,7 +567,7 @@ str(DT.synthetic.data)
      $ sex       : Factor w/ 2 levels "Female","Male": 2 2 1 2 1 1 2 1 2 1 ...
      $ geo_region: Factor w/ 4 levels "North","South",..: 3 4 3 4 4 2 1 4 4 4 ...
      $ indicator1: chr  "sometimes" "sometimes" "sometimes" "always" ...
-     - attr(*, ".internal.selfref")=<pointer: 0x0000011160128e90> 
+     - attr(*, ".internal.selfref")=<pointer: 0x000001d6d714bf30> 
 
 ``` r
 str(DT.synthetic.data.manual)
@@ -580,7 +580,7 @@ str(DT.synthetic.data.manual)
      $ sex       : Factor w/ 2 levels "Female","Male": 1 1 2 1 1 2 2 2 2 1 ...
      $ geo_region: Factor w/ 4 levels "North","South",..: 4 3 3 3 3 4 1 2 2 1 ...
      $ indicator1: chr  "sometimes" "sometimes" "sometimes" "always" ...
-     - attr(*, ".internal.selfref")=<pointer: 0x0000011160128e90> 
+     - attr(*, ".internal.selfref")=<pointer: 0x000001d6d714bf30> 
 
 ``` r
 sapply(DT.real.data, class)
@@ -908,4 +908,4 @@ challenges more efficiently.
 Remember to consult the individual function documentation for more
 detailed information on usage and parameters. Happy coding!
 
-– *Updated September 04, 2026 (rads v2.0.0)*
+– *Updated September 11, 2026 (rads v2.0.0)*

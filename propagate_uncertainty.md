@@ -590,4 +590,4 @@ your point estimates, traditional formulas will give you incorrect
 results. When in doubt, use `propagate_uncertainty()` - it will give you
 the right answer whether your distributions are normal or not.
 
-– *Updated September 04, 2026 (rads v2.0.0)*
+– *Updated September 11, 2026 (rads v2.0.0)*

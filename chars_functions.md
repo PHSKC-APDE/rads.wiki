@@ -494,4 +494,4 @@ If you’ve read through this vignette and the corresponding help files
 and are still confused, please feel free to reach out for assistance.
 You may have found a bug, who knows? Good luck!
 
-– *Updated September 04, 2026 (rads v2.0.0)*
+– *Updated September 11, 2026 (rads v2.0.0)*

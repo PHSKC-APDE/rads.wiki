@@ -652,4 +652,4 @@ using it by using it. Try it out with your favorite dataset. Play with
 it. Try to break it and, if you’re successful, submit a [GitHub
 issue](https://github.com/PHSKC-APDE/rads/issues/new). Enjoy!
 
-– *Updated September 10, 2026 (rads v2.0.0)*
+– *Updated September 11, 2026 (rads v2.0.0)*

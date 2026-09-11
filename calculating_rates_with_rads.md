@@ -452,4 +452,4 @@ what’s going on, you’re in good shape! If you’re still confused, please
 walk through it again and then reach out if you still have questions.
 Good luck!
 
-– *Updated September 04, 2026 (rads v2.0.0)*
+– *Updated September 11, 2026 (rads v2.0.0)*
