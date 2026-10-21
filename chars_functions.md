@@ -33,6 +33,10 @@ examples for how to use these functions are given below.
 
 ***A few quick notes before we begin …***
 
+- If you are new to ICD-10-CM diagnosis codes, we recommend you first
+  read the [ICD-10-CM
+  wiki](https://github.com/PHSKC-APDE/rads.data/wiki/ICD-10-CM) in
+  `rads.data`.
 - `chars_injury_matrix()` and `chars_injury_matrix_count()` are agnostic
   as to whether the underlying data are ICD-9-CM (2012-2015) or
   ICD-10-CM (2016+).
@@ -172,7 +176,6 @@ broad categories with `chars_icd_ccs(ref_type = 'broad')`:
 | Diseases of the blood and blood-forming organs and certain disorders involving the immune mechanism | 10 |
 | Dental diseases | 10 |
 | Neoplasms | 10 |
-| NA | 10 |
 | Diseases of the nervous system | 10 |
 | Mental, behavioral and neurodevelopmental disorders | 10 |
 | Factors influencing health status and contact with health services | 10 |
@@ -494,4 +497,4 @@ If you’ve read through this vignette and the corresponding help files
 and are still confused, please feel free to reach out for assistance.
 You may have found a bug, who knows? Good luck!
 
-– *Updated September 11, 2026 (rads v2.0.0)*
+– *Updated October 21, 2026 (rads v2.0.1)*

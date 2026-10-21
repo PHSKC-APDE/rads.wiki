@@ -9,12 +9,13 @@
   (NCHS)](https://www.cdc.gov/nchs/index.htm) collects death certificate
   data from state vital statistics offices. NCHS performs extensive
   quality assurance, codes the causes of death using the 10th revision
-  of the International Classification of Diseases (ICD-10), and sends
-  the standardized death data back to state vital statistics offices.
-  They also compile the data to form a comprehensive national database
-  of mortality statistics. Each year they publish an instruction manual
-  with ICD-10 cause of death lists for tabulating mortality statistics,
-  [like this one from
+  of the International Classification of Diseases
+  ([ICD-10](https://github.com/PHSKC-APDE/rads.data/wiki/ICD-10)), and
+  sends the standardized death data back to state vital statistics
+  offices. They also compile the data to form a comprehensive national
+  database of mortality statistics. Each year they publish an
+  instruction manual with ICD-10 cause of death lists for tabulating
+  mortality statistics, [like this one from
   2020](https://www.cdc.gov/nchs/data/dvs/Part9InstructionManual2020-508.pdf).
   The two key tables for the purposes of public health practice are:
 
@@ -473,4 +474,4 @@ print(infranking[count >= 10, .SD[1:4], gender])
 
 ## :star2: Finished!
 
-– *Updated September 11, 2026 (rads v2.0.0)*
+– *Updated October 21, 2026 (rads v2.0.1)*

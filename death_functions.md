@@ -41,7 +41,10 @@ to use these functions are given below.
 - `death_113_count()`, `death_130_count()`,
   `death_injury_matrix_count()`, `death_multicause_count()` &
   `death_other_count()` only work with ICD-10 cause of death codes
-  (i.e., those used since 1999).
+  (i.e., those used since 1999). If you are new to ICD-10 codes, we
+  recommend you first read the [ICD-10
+  wiki](https://github.com/PHSKC-APDE/rads.data/wiki/ICD-10) in
+  `rads.data`.
 - If you want to create age-adjusted rates, we recommend you read the
   [age_standardize](https://github.com/PHSKC-APDE/rads/wiki/age_standardize)
   and
@@ -800,4 +803,4 @@ If you’ve read through this vignette and the corresponding help files
 and are still confused, please feel free to reach out for assistance.
 You may have found a bug, who knows? Good luck!
 
-– *Updated September 11, 2026 (rads v2.0.0)*
+– *Updated October 21, 2026 (rads v2.0.1)*
