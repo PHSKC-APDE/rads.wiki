@@ -486,6 +486,23 @@ hospitalizations, dependent upon the definition that you use. Unless you
 have a specific rationale for changing it, please use the default in
 your analyses (i.e., `def = 'narrow'`).
 
+# Adding rows for zero hospitalizations
+
+When you use `by`, `chars_icd_ccs_count()` and
+`chars_injury_matrix_count()` add zero-count rows only for values that
+appear somewhere in your data. For example, if nobody aged 12 is in
+`ph.data` at all, age 12 has **no row** in the output. When you later
+merge on population and calculate rates, the people aged 12 are silently
+left out even though they had zero hospitalizations. The same
+hospitalizations spread over fewer people give a rate that is too high.
+
+Use `complete_counts()` to add the missing rows before merging on
+population, e.g.,
+`complete_counts(mycounts, counts = 'hospitalizations', age = 0:100)`.
+See `?complete_counts` and the
+[death_functions](https://github.com/PHSKC-APDE/rads/wiki/death_functions)
+vignette for an example.
+
 # Conclusion
 
 We know this was a lot to process. The good news is that this vignette
@@ -497,4 +514,4 @@ If you’ve read through this vignette and the corresponding help files
 and are still confused, please feel free to reach out for assistance.
 You may have found a bug, who knows? Good luck!
 
-– *Updated October 21, 2026 (rads v2.0.1)*
+– *Updated December 01, 2026 (rads v2.1.0)*

@@ -27,6 +27,9 @@ The core `rads` death functions are:
   are **not** **included** in `death_113_count()`, `death_130_count()`,
   & `death_injury_matrix_count()`, but may be of interest for public
   health analyses
+- `death_rankable_count()`: generate death counts for the CDC’s 52
+  rankable causes of death. These are related to, but **not** a strict
+  subset of, the 113 selected causes
 - `life_table_prep()`: prepare dataset for use with the `life_table()`
   function
 - `life_table()`: generate a standard life table, where the first row is
@@ -39,10 +42,10 @@ to use these functions are given below.
 ***A few quick notes before we begin …***
 
 - `death_113_count()`, `death_130_count()`,
-  `death_injury_matrix_count()`, `death_multicause_count()` &
-  `death_other_count()` only work with ICD-10 cause of death codes
-  (i.e., those used since 1999). If you are new to ICD-10 codes, we
-  recommend you first read the [ICD-10
+  `death_injury_matrix_count()`, `death_multicause_count()`,
+  `death_other_count()` & `death_rankable_count()` only work with ICD-10
+  cause of death codes (i.e., those used since 1999). If you are new to
+  ICD-10 codes, we recommend you first read the [ICD-10
   wiki](https://github.com/PHSKC-APDE/rads.data/wiki/ICD-10) in
   `rads.data`.
 - If you want to create age-adjusted rates, we recommend you read the
@@ -102,7 +105,6 @@ summary(deaths$date_of_death)
 ``` r
 table(deaths$temperament)
 ```
-
 
       Active     Calm Moderate 
        27392    27484    27574 
@@ -177,7 +179,7 @@ arguments:
 - `ph.data`: the name of a person level data.table/data.frame of death
   data with ICD codes
 - `icdcol`: name of the column with the ICD codes of interest. Defaults
-  to `"underlying_cod_code"`, which is used in APDE’s data.
+  to `"underlying_cod_code"`.
 - `check_multicause`: Do you also want to validate the contributing
   cause of death columns? Defaults to `FALSE`, which means validation is
   limited to `icdcol`.
@@ -226,18 +228,18 @@ or `cause` arguments of `death_113_count()`.
 
 Here is a snapshot of the top 10 rows from `death_113()`
 
-| causeid | cause.of.death                      |
-|--------:|:------------------------------------|
-|       1 | Salmonella infections               |
-|       2 | Shigellosis and amebiasis           |
-|       3 | Certain other intestinal infections |
-|       4 | Respiratory tuberculosis            |
-|       5 | Other tuberculosis                  |
-|       6 | Whooping cough                      |
-|       7 | Scarlet fever and erysipelas        |
-|       8 | Meningococcal infection             |
-|       9 | Septicemia                          |
-|      10 | Syphilis                            |
+| causeid | cause.of.death                      | icd10        |
+|--------:|:------------------------------------|:-------------|
+|       1 | Salmonella infections               | A01-A02      |
+|       2 | Shigellosis and amebiasis           | A03, A06     |
+|       3 | Certain other intestinal infections | A04, A07-A09 |
+|       4 | Respiratory tuberculosis            | A16          |
+|       5 | Other tuberculosis                  | A17-A19      |
+|       6 | Whooping cough                      | A37          |
+|       7 | Scarlet fever and erysipelas        | A38, A46     |
+|       8 | Meningococcal infection             | A39          |
+|       9 | Septicemia                          | A40-A41      |
+|      10 | Syphilis                            | A50-A53      |
 
 `death_113_count()` takes eight potential arguments:
 
@@ -249,7 +251,7 @@ Here is a snapshot of the top 10 rows from `death_113()`
   interest. When specified, it is used in lieu of the `causeids`. It is
   case insensitive and matches partial strings.
 - `icdcol`: name of the column with the ICD codes of interest. Defaults
-  to `"underlying_cod_code"`, which is used in APDE’s data.
+  to `"underlying_cod_code"`.
 - `by`: identifies the variables by which you want to group (a.k.a.,
   stratify) the results.
 - `ypll_age`: The age in years (an integer) used for calculating Years
@@ -384,24 +386,27 @@ They work in exactly the same way as `death_113()` and
 
 `death_injury_matrix_count()` allows the user to get injury related
 death counts by intent and mechanism. To review a table of all available
-combinations of mechanism and intent, simply type
-`death_injury_matrix()` into your R console. Here are the first six
-lines …
+combinations of mechanism and intent, and the ICD-10 codes that define
+them, simply type `death_injury_matrix()` into your R console. The codes
+are shown in the CDC’s bracket notation, where `V20-V28[.0-.2]` means
+every code from `V20` to `V28` combined with every 4th digit from `.0`
+to `.2` (i.e., `V20.0`, `V20.1`, `V20.2`, `V21.0`, …, `V28.2`). Here are
+the first six lines …
 
 ``` r
   mech.n.intent <- death_injury_matrix()[1:6]
 ```
 
-| mechanism  | intent                 |
-|:-----------|:-----------------------|
-| All injury | Unintentional          |
-| All injury | Suicide                |
-| All injury | Homicide               |
-| All injury | Undetermined           |
-| All injury | Legal intervention/war |
-| Cut/pierce | Unintentional          |
+| mechanism  | intent                 | icd10                 |
+|:-----------|:-----------------------|:----------------------|
+| All injury | Unintentional          | V01-X59, Y85, Y86     |
+| All injury | Suicide                | X60-X84, Y87.0        |
+| All injury | Homicide               | X85-Y09, Y87.1        |
+| All injury | Undetermined           | Y10-Y34, Y87.2, Y89.9 |
+| All injury | Legal intervention/war | Y35-Y36, Y89\[.0,.1\] |
+| Cut/pierce | Unintentional          | W25-W29, W45          |
 
-`death_injury_matrix_count()` takes eight potential arguments:
+`death_injury_matrix_count()` takes seven potential arguments:
 
 - `ph.data`: the name of a person level data.table/data.frame of death
   data with ICD codes
@@ -413,7 +418,7 @@ lines …
   return ‘Any mechanism’. `'\*'` is a wildcard for all possible
   mechanisms.
 - `icdcol`: name of the column with the ICD codes of interest. Defaults
-  to `"underlying_cod_code"`, which is used in APDE’s data.
+  to `"underlying_cod_code"`.
 - `by`: identifies the variables by which you want to group (a.k.a.,
   stratify) the results.
 - `ypll_age`: The age in years (an integer) used for calculating Years
@@ -498,8 +503,12 @@ dt6 <- death_injury_matrix_count(ph.data = deaths.19_23,
 `death_multicause_count()` allows the user to get counts of causes of
 death requiring **BOTH** *underlying* **AND** *contributing* causes. To
 view available analytic ready multicause death categories, simply type
-`death_multicause()`. If you want to add more causes of death to this
-list, [please submit a GitHub
+`death_multicause()`. The definitions live in the
+`rads.data::icd10_multicause` reference table, which is built from
+`data-raw/icd_icd10_multicause_raw.csv` in the
+[rads.data](https://github.com/PHSKC-APDE/rads.data) repository, where
+you can view them (with sources) as a simple table. If you want to add
+more causes of death to this list, [please submit a GitHub
 issue](https://github.com/PHSKC-APDE/rads/issues/new?template=issue_form.yml).
 In the meantime the function will allow you to specify the underlying
 cause of death and contributing cause of death ICD-10 of interest.
@@ -508,10 +517,21 @@ cause of death and contributing cause of death ICD-10 of interest.
 death_multicause()
 ```
 
-| cause_name | description |
-|:---|:---|
-| Opioid | Requires any of 160 underlying cause codes AND any of 6 contributing cause codes |
-| Psychostimulant | Requires any of 160 underlying cause codes AND any of 2 contributing cause codes |
+| cause_name | underlying_codes | contributing_codes | contributing_logic | description |
+|:---|:---|:---|:---|:---|
+| Carbon Monoxide | ANY | T58 | ANY | Requires any underlying cause AND any of 10 contributing cause codes |
+| Carbon Monoxide Intentional | X60-Y09, Y35, Y36 | T58 | ANY | Requires any of 520 underlying cause codes AND any of 10 contributing cause codes |
+| Carbon Monoxide Unintentional Fire | X00-X09 | T58 | ANY | Requires any of 100 underlying cause codes AND any of 10 contributing cause codes |
+| Carbon Monoxide Unintentional Non-Fire | X47 | T58 | ANY | Requires any of 10 underlying cause codes AND any of 10 contributing cause codes |
+| Cocaine | X40-X44, X60-X64, X85, Y10-Y14 | T40.5 | ANY | Requires any of 160 underlying cause codes AND any of 1 contributing cause codes |
+| Heroin | X40-X44, X60-X64, X85, Y10-Y14 | T40.1 | ANY | Requires any of 160 underlying cause codes AND any of 1 contributing cause codes |
+| Methadone | X40-X44, X60-X64, X85, Y10-Y14 | T40.3 | ANY | Requires any of 160 underlying cause codes AND any of 1 contributing cause codes |
+| Natural Semisynthetic Opioid | X40-X44, X60-X64, X85, Y10-Y14 | T40.2 | ANY | Requires any of 160 underlying cause codes AND any of 1 contributing cause codes |
+| Opioid | X40-X44, X60-X64, X85, Y10-Y14 | T40.0, T40.1, T40.2, T40.3, T40.4, T40.6 | ANY | Requires any of 160 underlying cause codes AND any of 6 contributing cause codes |
+| Prescription Opioid | X40-X44, X60-X64, X85, Y10-Y14 | T40.2, T40.3, T40.4 | ANY | Requires any of 160 underlying cause codes AND any of 3 contributing cause codes |
+| Psychostimulant | X40-X44, X60-X64, X85, Y10-Y14 | T43.6 | ANY | Requires any of 160 underlying cause codes AND any of 1 contributing cause codes |
+| Stimulant | X40-X44, X60-X64, X85, Y10-Y14 | T40.5, T43.6 | ANY | Requires any of 160 underlying cause codes AND any of 2 contributing cause codes |
+| Synthetic Opioid | X40-X44, X60-X64, X85, Y10-Y14 | T40.4 | ANY | Requires any of 160 underlying cause codes AND any of 1 contributing cause codes |
 
 `death_multicause_count()` takes eleven potential arguments:
 
@@ -524,21 +544,25 @@ death_multicause()
   `death_multicause()`.
 - `underlying_codes`: a character vector of ICD10 codes that must appear
   in the underlying cause of death. Only used if `cause_name = NULL`.
-  For example, `c("X40", "X41", "X42")`.
+  For example, `c("X40", "X41", "X42")`. Use `underlying_codes = "ANY"`
+  to accept any underlying cause, so only the contributing codes matter.
 - `contributing_codes`: a character vector of ICD10 codes that must
   appear in the contributing causes of death. Only used if
-  `cause_name = NULL`. For example, `c("T400", "T401")`.
+  `cause_name = NULL`. For example, `c("T400", "T401")`. `"ANY"` is not
+  allowed here.
 - `icdcol`: name of the column with the underlying cause of death ICD
-  codes. Defaults to `"underlying_cod_code"`, which is used in APDE’s
-  data.
+  codes. Defaults to `"underlying_cod_code"`.
 - `contributing_cols`: a character vector specifying the stem of the
   column names containing contributing cause codes. The function expects
-  columns named with this stem followed by numbers 1â€“20. The default,
+  columns named with this stem followed by numbers 1-20. The default,
   `"record_axis_code"`, leads the function to expect columns named
   `'record_axis_code_1'`, `'record_axis_code_2'`, …
   `'record_axis_code_20'`.
 - `contributing_logic`: a character vector specifying whether `"ANY"`
-  (default) or `"ALL"` of the `contributing_codes` must be present.
+  (default) or `"ALL"` of the `contributing_codes` must be present. When
+  `cause_name` is used, the logic is taken from the reference table (see
+  the `contributing_logic` column in `death_multicause()`), so this
+  argument only matters for custom codes.
 - `by`: identifies the variables by which you want to group (a.k.a.,
   stratify) the results.
 - `ypll_age`: The age in years (an integer) used for calculating Years
@@ -563,37 +587,81 @@ dt7 <- dt7[cause.of.death != 'All causes']
 | Opioid         | 731    | Calm        |
 | Opioid         | 681    | Moderate    |
 
+### example \#7b: Count carbon monoxide deaths for 2019-2023, by intent
+
+Carbon monoxide deaths are identified by T58 (toxic effect of carbon
+monoxide) in a contributing cause field. The `"Carbon Monoxide"`
+definition accepts **any** underlying cause (its `underlying_codes` are
+`"ANY"`), so it counts all carbon monoxide deaths. The other three
+definitions split those deaths by the underlying cause, following the WA
+DOH CHAT definition. DOH’s fourth group, “Unknown”, is not a stored
+definition, but you can calculate it by subtracting the other three
+groups from the total.
+
+``` r
+co_causes <- c("Carbon Monoxide",
+               "Carbon Monoxide Unintentional Fire",
+               "Carbon Monoxide Unintentional Non-Fire",
+               "Carbon Monoxide Intentional")
+
+# one death_multicause_count() call per definition, without the 'All causes' rows
+dt7b <- rbindlist(lapply(co_causes, function(cn) {
+  death_multicause_count(ph.data = deaths.19_23, 
+                         cause_name = cn)[cause.of.death != 'All causes']
+}))
+
+# CHAT's "Unknown" group: all carbon monoxide deaths minus the three intent groups
+co_unknown <- dt7b[cause.of.death == "Carbon Monoxide", deaths] -
+  dt7b[cause.of.death != "Carbon Monoxide", sum(deaths)]
+
+dt7b <- rbind(dt7b, 
+              data.table(cause.of.death = "Carbon Monoxide Unknown (calculated)",
+                         deaths = co_unknown))
+```
+
+| cause.of.death                         | deaths |
+|:---------------------------------------|:-------|
+| Carbon Monoxide                        | 66     |
+| Carbon Monoxide Unintentional Fire     | 8      |
+| Carbon Monoxide Unintentional Non-Fire | 20     |
+| Carbon Monoxide Intentional            | 30     |
+| Carbon Monoxide Unknown (calculated)   | 8      |
+
 # death_other_count()
 
 `death_other_count()` allows the user to get death counts for cause of
 death that are NOT included in `death_113_count()`, `death_130_count()`,
 and `death_injury_matrix_count()`, but that are still of general
-interest in public health analyses. To review a list of all available
-‘other’ causes of death, simply type `death_other()` into your R
-console. If you want to add additional causes of death to this list,
-[please submit a GitHub
+interest in public health analyses. To review all available ‘other’
+causes of death, simply type `death_other()` into your R console. It
+shows each cause, the ICD-10 codes that define it, and the source of the
+definition. Every cause is matched against the **underlying** cause of
+death only. Causes that also need the contributing causes are in
+`death_multicause_count()` (see examples \#7 and \#7b). If you want to
+add additional causes of death to this list, [please submit a GitHub
 issue](https://github.com/PHSKC-APDE/rads/issues/new?template=issue_form.yml).
 
-``` r
-death_other()
-```
+| cause.of.death | icd10 | source |
+|:---|:---|:---|
+| Alcohol_Death | E24.4, F10, G31.2, G62.1, G72.1, I42.6, K29.2, K70.0-K70.4, K70.9, K86.0, R78.0, X45, X65, Y15 | DOH |
+| Cancer | C00-C97 | CDC |
+| Chronic liver disease and cirrhosis | K70, K73-K74 | CDC 113 COD |
+| Chronic lower respiratory disease | J40-J42, J43, J44, J47, J45-J46 | CDC 113 COD |
+| Drug-induced | D52.1, D59.0, D59.2, D61.1, D64.2, E06.4, E16.0, E23.1, E24.2, E27.3, E66.1, F11.1-F11.5, F11.7-F11.9, F12.1-F12.5, F12.7-F12.9, F13.1-F13.5, F13.7-F13.9, F14.1-F14.5, F14.7-F14.9, F15.1-F15.5, F15.7-F15.9, F16.1-F16.5, F16.7-F16.9, F17.3-F17.5, F17.7-F17.9, F18.1-F18.5, F18.7-F18.9, F19.1-F19.5, F19.7-F19.9, G21.1, G24.0, G25.1, G25.4, G25.6, G44.4, G62.0, G72.0, I95.2, J70.2, J70.3, J70.4, K85.3, L10.5, L27.0, L27.1, M10.2, M32.0, M80.4, M81.4, M83.5, M87.1, R50.2, R78.1, R78.2, R78.3, R78.4, R78.5, X40-X44, X60-X64, X85, Y10-Y14 | CDC |
+| Drug-overdose | X40-X44, X60-X64, X85, Y10-Y14 | CDC |
+| Heart disease | I00-I09, I11, I13, I20-I51 | CDC |
+| Influenza/pneumonia | J09-J11, J12-J18 | CDC 113 COD |
 
-     [1] "Alcohol_Death"                       "CO_Death"                           
-     [3] "Cancer"                              "Chronic liver disease and cirrhosis"
-     [5] "Chronic lower respiratory disease"   "Drug-induced"                       
-     [7] "Drug-overdose"                       "Drug_Death"                         
-     [9] "Heart disease"                       "HeatStress_Death"                   
-    [11] "Influenza/pneumonia"                 "Opioid_Death"                       
-
-`death_other_count()` takes seven potential arguments:
+`death_other_count()` takes six potential arguments:
 
 - `ph.data`: the name of a person level data.table/data.frame of death
   data with ICD codes
 - `cause`: a character vector specifying the cause(s) of death of
-  interest taken from the list provided by `death_other()`. It is case
-  insensitive and matches partial strings.
+  interest, taken from the `cause.of.death` column of `death_other()`.
+  It is case insensitive and matches partial strings. To count all
+  causes, use `cause = death_other()$cause.of.death`.
 - `icdcol`: name of the column with the ICD codes of interest. Defaults
-  to `"underlying_cod_code"`, which is used in APDE’s data.
+  to `"underlying_cod_code"`.
 - `by`: identifies the variables by which you want to group (a.k.a.,
   stratify) the results.
 - `ypll_age`: The age in years (an integer) used for calculating Years
@@ -642,6 +710,191 @@ dt9 <- death_other_count(ph.data = deaths.21,
 | Cancer         | 3,460  | 8,578   |
 | Heart disease  | 3,154  | 6,481   |
 
+# death_rankable_count()
+
+`death_rankable_count()` allows the user to get death counts for the 52
+causes of death that the CDC’s National Center for Health Statistics
+(NCHS) designates as eligible to be ranked as leading causes of death
+([see the `#` symbols in Table
+B](https://www.cdc.gov/nchs/data/dvs/Part9InstructionManual2020-508.pdf)).
+To review this list, simply type `death_rankable()` into your R console.
+You can use the cause names it provides for the `cause` argument of
+`death_rankable_count()`.
+
+Here is a snapshot of the top 10 rows from `death_rankable()`, which
+shows each cause and the ICD-10 codes that define it:
+
+| cause.of.death                     | icd10                     |
+|:-----------------------------------|:--------------------------|
+| Accidents (unintentional injuries) | V01-X59, Y85-Y86          |
+| Acute bronchitis and bronchiolitis | J20-J21                   |
+| Acute poliomyelitis                | A80                       |
+| Alzheimer disease                  | G30                       |
+| Anemias                            | D50-D64                   |
+| Aortic aneurysm and dissection     | I71                       |
+| Arthropod-borne viral encephalitis | A83-A84, A85.2            |
+| Assault (homicide)                 | *U01-*U02, X85-Y09, Y87.1 |
+| Atherosclerosis                    | I70                       |
+| COVID-19                           | U07.1                     |
+
+A 3-character code includes all of its 4-character subcodes (e.g., `X60`
+includes `X600` through `X609`), and a leading `*` marks codes that the
+CDC flags for terrorism-related causes.
+
+***Important: the 52 rankable causes are related to, but are NOT a
+strict subset of, the 113 selected causes.***
+
+- Many rankable causes are headings that combine several of the 113
+  causes. For example, “Malignant neoplasms” combines causeids 18-40
+  from `death_113()`.
+- Two rankable causes are carved out of 113 causes: “Enterocolitis due
+  to Clostridium difficile” (A04.7) is also part of causeid 3, and
+  “COVID-19” (U07.1) is also part of causeid 17 in the CDC’s list.
+- The rankable causes do not overlap one another, but they do not cover
+  every death either, so they will not add up to “All causes”.
+- **The CDC does not assign cause ids to the rankable causes.** Unlike
+  `death_113_count()`, `death_rankable_count()` therefore has no
+  `causeids` argument and does not return a `causeid` column. You select
+  causes by name with `cause`.
+
+Please do not mix up the two lists. Use `death_113_count()` if you want
+the 113 selected causes and `death_rankable_count()` if you want the 52
+rankable causes.
+
+`death_rankable_count()` takes six potential arguments:
+
+- `ph.data`: the name of a person level data.table/data.frame of death
+  data with ICD codes.
+- `cause`: a character vector specifying the causes of death of
+  interest. It is case insensitive and matches partial strings. The
+  default, `NULL`, counts all 52 rankable causes.
+- `icdcol`: name of the column with the ICD codes of interest. Defaults
+  to `"underlying_cod_code"`.
+- `by`: identifies the variables by which you want to group (a.k.a.,
+  stratify) the results.
+- `ypll_age`: The age in years (an integer) used for calculating Years
+  of Potential Life Lost.
+- `death_age_col`: Name of the age column used if `ypll_age` is
+  specified.
+
+Please refer to the help file for more details.
+
+Note that this function **counts** deaths. It does not rank the causes.
+To rank them, you should calculate rates (see the
+[age_standardize](https://github.com/PHSKC-APDE/rads/wiki/age_standardize)
+and
+[calculating_rates_with_rads](https://github.com/PHSKC-APDE/rads/wiki/calculating_rates_with_rads)
+vignettes) and sort by those rates, because counts alone do not account
+for differences in population size or age structure.
+
+As with `death_113_count()`, a cause that has no deaths anywhere in your
+data is not returned, and results are sorted by cause name.
+
+### example \#10: Count the rankable causes of death for 2019-2023
+
+Run `death_rankable_count` for all 52 causes, then sort the counts to
+see which causes had the most deaths in these data. Here are the top 10:
+
+``` r
+dt10 <- death_rankable_count(ph.data = deaths.19_23)
+dt10 <- dt10[cause.of.death != 'All causes']
+dt10 <- setorder(dt10, -deaths)[1:10]
+print(dt10)
+```
+
+| cause.of.death                      | deaths |
+|:------------------------------------|:-------|
+| Malignant neoplasms                 | 17,009 |
+| Diseases of heart                   | 15,715 |
+| Accidents (unintentional injuries)  | 6,299  |
+| Alzheimer disease                   | 4,599  |
+| Cerebrovascular diseases            | 4,032  |
+| Chronic lower respiratory diseases  | 3,392  |
+| COVID-19                            | 3,267  |
+| Diabetes mellitus                   | 2,629  |
+| Chronic liver disease and cirrhosis | 1,648  |
+| Intentional self-harm (suicide)     | 1,555  |
+
+### example \#11: Count the number of diabetes and COVID-19 deaths for 2019-2023, stratified by year
+
+Select causes by name with `cause`. Note that COVID-19 is a rankable
+cause in its own right.
+
+``` r
+dt11 <- death_rankable_count(ph.data = deaths.19_23,
+                             cause = "diabetes|covid",
+                             by = "year")
+dt11 <- dt11[cause.of.death != 'All causes']
+setorder(dt11, year, cause.of.death)
+print(dt11)
+```
+
+| cause.of.death    | deaths | year |
+|:------------------|:-------|-----:|
+| COVID-19          | 679    | 2019 |
+| Diabetes mellitus | 509    | 2019 |
+| COVID-19          | 664    | 2020 |
+| Diabetes mellitus | 505    | 2020 |
+| COVID-19          | 639    | 2021 |
+| Diabetes mellitus | 539    | 2021 |
+| COVID-19          | 643    | 2022 |
+| Diabetes mellitus | 536    | 2022 |
+| COVID-19          | 642    | 2023 |
+| Diabetes mellitus | 540    | 2023 |
+
+# complete_counts(): adding rows for zero deaths
+
+The `death_*_count()` functions add zero-count rows only for values that
+appear in your data. If nobody died at a given age, that age has **no
+row at all**. When you later merge on population and calculate rates,
+the people of that age are silently left out even though they had zero
+deaths. The same deaths spread over fewer people give a rate that is too
+high.
+
+`complete_counts()` fixes this. You tell it which column(s) contain
+counts and, optionally, the complete set of values for any column (e.g.,
+`age = 0:100`). It returns a table with every combination of values,
+filling in zeros for the counts.
+
+Let’s count 2020 deaths from COVID-19 and viral hepatitis by age:
+
+``` r
+hep <- death_113_count(ph.data = deaths.20,
+                       causeids = 14,
+                       by = 'age')
+hep <- hep[cause.of.death != 'All causes']
+setdiff(0:100, hep$age) # ages without a row
+```
+
+    [1] 12
+
+Nobody in our synthetic data died at age 12 in 2020, so age 12 is
+missing for every cause. Before calling `complete_counts()`, drop
+`causeid`, because it is just another label for `cause.of.death`. Linked
+columns like this would otherwise be crossed with each other, creating
+nonsense rows. You can merge them back on afterward.
+
+``` r
+hep[, causeid := NULL]
+hep <- complete_counts(hep, counts = 'deaths', age = 0:100)
+hep[age == 12]
+```
+
+         cause.of.death deaths   age
+                 <char>  <int> <int>
+    1: COVID-19 (U07.1)      0    12
+    2:  Viral hepatitis      0    12
+
+| cause.of.death   | deaths | age |
+|:-----------------|-------:|----:|
+| COVID-19 (U07.1) |      0 |  12 |
+| Viral hepatitis  |      0 |  12 |
+
+The message lists the key columns (every column not in `counts`) and how
+many unique values each has. Check it to make sure no count column was
+accidentally treated as a key column. See `?complete_counts` for more
+details.
+
 # life_table()
 
 `life_table()` generates a standard life table, where the first row is
@@ -670,7 +923,7 @@ use `life_table_prep()` is embedded below.
 
 Please refer to the help file for more details.
 
-### example \#10: Get life expectancy at birth for residents born 2019-2023, stratified by year
+### example \#12: Get life expectancy at birth for residents born 2019-2023, stratified by year
 
 Use `life_table_prep()` to aggregate the age interval specific count of
 deaths and the average fraction of the interval lived by those who died
@@ -680,7 +933,7 @@ WA DOH. These intervals can easily be customized if desired. Here we
 show just the top six rows so you can see the data structure.
 
 ``` r
-dt10 = life_table_prep(ph.data = deaths.19_23, 
+dt12 = life_table_prep(ph.data = deaths.19_23, 
                        dobvar = "date_of_birth",
                        dodvar = "date_of_death",
                        by = 'year')
@@ -699,12 +952,12 @@ Filter/delete rows with missing ages because they would not have a
 corresponding population.
 
 ``` r
-dt10 <- dt10[!is.na(ages)]
+dt12 <- dt12[!is.na(ages)]
 ```
 
 The death data is now ready for `life_table`, but we still need to merge
 on the corresponding populations. Let’s start by getting the raw
-population for the same time period (2019â€“2023) by year and age.
+population for the same time period (2019-2023) by year and age.
 
 ``` r
 pop <- rads.data::synthetic_population
@@ -747,7 +1000,7 @@ pop[, year := as.integer(year)]
 Merge the properly formatted death and population data together.
 
 ``` r
-dt10 <- merge(dt10, 
+dt12 <- merge(dt12, 
               pop, 
               by = c('year', 'ages'), 
               all = T)
@@ -765,7 +1018,7 @@ dt10 <- merge(dt10,
 Run `life_table()` function to create life tables by year.
 
 ``` r
-dt10.lifetable <- life_table(ph.data = dt10, 
+dt12.lifetable <- life_table(ph.data = dt12, 
                              by = 'year')
 ```
 
@@ -776,8 +1029,8 @@ all the columns mean, type `?life_table` in your R console and read the
 ‘Details’ section.
 
 ``` r
-dt10.lifetable <- dt10.lifetable[ages == '0-1',]
-dt10.lifetable <- dt10.lifetable[, .(year, ages, ex, ex_lower, ex_upper, ex_se)]
+dt12.lifetable <- dt12.lifetable[ages == '0-1',]
+dt12.lifetable <- dt12.lifetable[, .(year, ages, ex, ex_lower, ex_upper, ex_se)]
 ```
 
 | year | ages |     ex | ex_lower | ex_upper |   ex_se |
@@ -803,4 +1056,4 @@ If you’ve read through this vignette and the corresponding help files
 and are still confused, please feel free to reach out for assistance.
 You may have found a bug, who knows? Good luck!
 
-– *Updated October 21, 2026 (rads v2.0.1)*
+– *Updated December 01, 2026 (rads v2.1.0)*

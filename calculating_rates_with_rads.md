@@ -216,6 +216,17 @@ head(deaths[count > 9]) # only display non-suppressed data
 |  60 | Any intent    | Fall      |    11 | 483300 |
 |  60 | Unintentional | Fall      |    10 | 483300 |
 
+**Why `all.y = T` matters:** `death_injury_matrix_count()` only has rows
+for ages and intents that appear in the death data. If nobody aged 12
+died from an unintentional fall, there is no row for it. Keeping every
+row of the (complete) population table and setting the missing counts to
+zero adds those rows back. Without them, the people of those ages would
+be left out of the rate even though they had zero deaths. The same
+deaths spread over fewer people give a rate that is too high. An
+alternative is to use `complete_counts()` on the counts before merging,
+e.g., `complete_counts(deaths, counts = 'count', age = 0:100)`. See
+`?complete_counts` for details.
+
 ### STEP 4: Use [rads::age_standardize()](https://github.com/PHSKC-APDE/rads/wiki/age_standardize)
 
 The documentation tells us that `rads::age_standardize` needs a data set
@@ -452,4 +463,4 @@ what’s going on, you’re in good shape! If you’re still confused, please
 walk through it again and then reach out if you still have questions.
 Good luck!
 
-– *Updated September 11, 2026 (rads v2.0.0)*
+– *Updated December 01, 2026 (rads v2.1.0)*

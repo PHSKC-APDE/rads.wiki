@@ -391,4 +391,4 @@ once you’re recoding several variables; and use
 `parse_recode_instructions()` once that logic is worth keeping in its
 own reference table.
 
-– *Updated September 11, 2026 (rads v2.0.0)*
+– *Updated December 01, 2026 (rads v2.1.0)*
