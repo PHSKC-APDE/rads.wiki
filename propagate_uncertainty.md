@@ -122,7 +122,7 @@ when they:
 
 - Come from small populations with sparse death counts
 - Use bootstrap or resampling methods that preserve distributional
-  properties\
+  properties  
 - Are calculated for populations with unusual mortality patterns
 
 However, many life expectancy estimates (including those calculated by
@@ -220,7 +220,7 @@ approach, allowing you to apply it to estimates in data.tables.
 
 - `ph.estimates`: Your data.table/data.frame with point estimates and
   uncertainty measures
-- `comp_mean_col`: Column name for comparator group point estimates\
+- `comp_mean_col`: Column name for comparator group point estimates  
 - `ref_mean_col`: Column name for reference group point estimates
 - `comp_se_col` / `ref_se_col`: Standard error columns (when provided,
   used preferentially over the CI)
@@ -275,7 +275,7 @@ contrast_fn = function(x, y) 100 * (x - y) / y
 **Use `dist = "normal"` when `comp_mean_col` and `ref_mean_col`:**
 
 - Can theoretically be negative (means, differences, log-coefficients)
-- Are approximately symmetric around their true value\
+- Are approximately symmetric around their true value  
 - Come from linear models or are simple means or proportions
 - Comparing two life expectancies from `life_table()` (unless very small
   populations)
@@ -551,7 +551,7 @@ between demographic groups or geographic areas from summary estimates
 such as those from [CHI](https://kingcounty.gov/chi):
 
 - Life expectancy differences between racial/ethnic groups
-- Age-adjusted mortality rate comparisons\
+- Age-adjusted mortality rate comparisons  
 - Hospitalization rate ratios
 
 **Data Requests**: When stakeholders want to know if differences between
@@ -577,7 +577,7 @@ The `propagate_uncertainty()` function provides a robust Monte Carlo
 solution that:
 
 - Works regardless of the underlying distributions
-- Properly handles asymmetric confidence intervals\
+- Properly handles asymmetric confidence intervals  
 - Automatically captures the correct uncertainty propagation
 - Provides both point estimates and hypothesis tests
 
@@ -590,4 +590,4 @@ your point estimates, traditional formulas will give you incorrect
 results. When in doubt, use `propagate_uncertainty()` - it will give you
 the right answer whether your distributions are normal or not.
 
-– *Updated December 01, 2026 (rads v2.1.0)*
+– *Updated December 18, 2026 (rads v2.1.0)*

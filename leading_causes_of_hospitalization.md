@@ -6,12 +6,10 @@
 ### Some important notes before we begin
 
 - In early 2024, APDE created a generalized reference table for
-  categorizing ICD-9/10-CM codes
-  (`kcitazrhpasqlprp16.azds.kingcounty.gov` \>\>
-  `[hhs_analytics_workspace].[ref].[icdcm_codes]`). This table,
-  accessible through `rads::chars_icd_ccs()`, was designed to ensure
-  uniformity in analyzing claims data across various projects, including
-  analyses of the leading causes of hospitalization.
+  categorizing ICD-9/10-CM codes. This table, accessible through
+  `rads::chars_icd_ccs()`, was designed to ensure uniformity in
+  analyzing claims data across various projects, including analyses of
+  the leading causes of hospitalization.
 
 - The [AHRQ](https://www.ahrq.gov/) sponsors the [Healthcare Cost and
   Utilization Project (HCUP)](https://hcup-us.ahrq.gov/), a
@@ -22,10 +20,10 @@
   ICD-10-CM diagnoses, which aggregates more than 70,000 ICD-10-CM
   diagnosis codes into over 530 clinically meaningful categories.’ The
   CCSR is the inspiration for the ‘CCS’ table available through
-  `rads::chars_icd_ccs()` and `[ref].[icdcm_codes]`. As of December 15,
-  2026, the CCS table provides the aggregation of 15,016 ICD-9-CM codes
-  and 102,032 ICD-10-CM codes into 8 `superlevel`, 22 `broad` level, 179
-  `midlevel`, and 525 `detailed` level categories.
+  `rads::chars_icd_ccs()`. As of December 18, 2026, the CCS table
+  provides the aggregation of 15,016 ICD-9-CM codes and 102,032
+  ICD-10-CM codes into 8 `superlevel`, 22 `broad` level, 179 `midlevel`,
+  and 525 `detailed` level categories.
 
 - The CCS `detailed` level categorizations form the basis for our
   leading causes of hospitalization analyses because they most closely
@@ -385,4 +383,4 @@ print(ranking[, .SD[1:4], gender])
 
 ## :star2: Finished!
 
-– *Updated December 15, 2026 (rads v2.1.0)*
+– *Updated December 18, 2026 (rads v2.1.0)*

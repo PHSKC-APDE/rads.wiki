@@ -74,15 +74,19 @@ charsDT <- rads.data::synthetic_chars
 str(charsDT)
 ```
 
-    Classes 'data.table' and 'data.frame':  288325 obs. of  8 variables:
+    Classes 'data.table' and 'data.frame':  2128364 obs. of  12 variables:
      $ seq_no              : int  1 2 3 4 5 6 7 8 9 10 ...
-     $ diag1               : chr  "Z3801" "F332" "E1010" "A409" ...
+     $ year                : int  2020 2020 2020 2020 2020 2020 2020 2020 2020 2020 ...
+     $ age                 : int  41 41 41 41 41 41 41 41 41 41 ...
+     $ sex                 : chr  "Female" "Female" "Female" "Female" ...
+     $ race                : chr  "White" "White" "White" "White" ...
+     $ diag1               : chr  "F250" "F250" "F250" "F250" ...
      $ injury_nature_broad : logi  FALSE FALSE FALSE FALSE FALSE FALSE ...
      $ injury_nature_narrow: logi  FALSE FALSE FALSE FALSE FALSE FALSE ...
      $ injury_intent       : chr  NA NA NA NA ...
      $ injury_mechanism    : chr  NA NA NA NA ...
-     $ temperament         : chr  "Active" "Calm" "Moderate" "Active" ...
-     $ creation_date       : Date, format: "2026-07-23" "2026-07-23" ...
+     $ temperament         : chr  "Active" "Calm" "Active" "Active" ...
+     $ creation_date       : Date, format: "2026-12-15" "2026-12-15" ...
      - attr(*, ".internal.selfref")=<pointer: (nil)> 
 
 The synthetic dataset includes the key columns needed for injury and
@@ -234,7 +238,7 @@ However, before we begin, let’s review the possible arguments used by
 
 | icdcm_desc                                    | hospitalizations |
 |:----------------------------------------------|:-----------------|
-| Hypertensive heart disease with heart failure | 3,845            |
+| Hypertensive heart disease with heart failure | 0                |
 
 ## getting CHARS counts by ICD-10-CM description
 
@@ -245,7 +249,7 @@ However, before we begin, let’s review the possible arguments used by
 
 | icdcm_desc                                    | hospitalizations |
 |:----------------------------------------------|:-----------------|
-| Hypertensive heart disease with heart failure | 3,845            |
+| Hypertensive heart disease with heart failure | 0                |
 
 These results are identical to searching by code because, for
 hypertensive heart failure, there is a one-to-one match of description
@@ -260,7 +264,7 @@ to ICD-10-CM code.
 
 | detailed_desc | hospitalizations |
 |:--------------|:-----------------|
-| Hypertension  | 12,155           |
+| Hypertension  | 111,997          |
 
 ## getting CHARS counts by `midlevel` ICD-CM category
 
@@ -271,7 +275,7 @@ to ICD-10-CM code.
 
 | midlevel_desc | hospitalizations |
 |:--------------|:-----------------|
-| Hypertension  | 12,725           |
+| Hypertension  | 116,726          |
 
 ## getting CHARS counts by `broad` ICD-CM category
 
@@ -282,7 +286,7 @@ to ICD-10-CM code.
 
 | broad_desc                         | hospitalizations |
 |:-----------------------------------|:-----------------|
-| Diseases of the circulatory system | 44,894           |
+| Diseases of the circulatory system | 371,264          |
 
 ## getting CHARS counts by `superlevel` ICD-CM category
 
@@ -293,7 +297,7 @@ to ICD-10-CM code.
 
 | superlevel_desc  | hospitalizations |
 |:-----------------|:-----------------|
-| Chronic diseases | 113,113          |
+| Chronic diseases | 854,040          |
 
 # chars_injury_matrix()
 
@@ -382,7 +386,7 @@ potential arguments:
 
 | mechanism     | intent  | hospitalizations |
 |:--------------|:--------|-----------------:|
-| Any mechanism | assault |              361 |
+| Any mechanism | assault |               37 |
 
 ## Specifying more than one intent and ignoring the mechanism
 
@@ -394,8 +398,8 @@ potential arguments:
 
 | mechanism     | intent       | hospitalizations |
 |:--------------|:-------------|-----------------:|
-| Any mechanism | assault      |              361 |
-| Any mechanism | undetermined |               60 |
+| Any mechanism | assault      |               37 |
+| Any mechanism | undetermined |                0 |
 
 Note that you can also specify more than one intent or mechanism using a
 vector with separated values.
@@ -408,8 +412,8 @@ vector with separated values.
 
 | mechanism     | intent       | hospitalizations |
 |:--------------|:-------------|-----------------:|
-| Any mechanism | assault      |              361 |
-| Any mechanism | undetermined |               60 |
+| Any mechanism | assault      |               37 |
+| Any mechanism | undetermined |                0 |
 
 ## Specifying a single mechanism and ignoring the intent
 
@@ -421,7 +425,7 @@ vector with separated values.
 
 | mechanism             | intent     | hospitalizations |
 |:----------------------|:-----------|-----------------:|
-| motor_vehicle_traffic | Any intent |             1477 |
+| motor_vehicle_traffic | Any intent |             1506 |
 
 ## What happens if you specify ‘none’ or ‘any’ for both the mechanism and intent?
 
@@ -435,7 +439,7 @@ You get hospitalizations due to any injury.
 
 | mechanism     | intent     | hospitalizations |
 |:--------------|:-----------|:-----------------|
-| Any mechanism | Any intent | 14,051           |
+| Any mechanism | Any intent | 79,961           |
 
 ## What happens if you don’t specify the mechanism and intent?
 
@@ -448,13 +452,13 @@ at just the top 10 for convenience.
 
 | mechanism     | intent        | hospitalizations |
 |:--------------|:--------------|:-----------------|
-| Any mechanism | Any intent    | 14,051           |
-| Any mechanism | assault       | 361              |
-| Any mechanism | intentional   | 995              |
-| Any mechanism | legal         | 7                |
-| Any mechanism | undetermined  | 60               |
-| Any mechanism | unintentional | 12,628           |
-| bites_stings  | Any intent    | 57               |
+| Any mechanism | Any intent    | 79,961           |
+| Any mechanism | assault       | 37               |
+| Any mechanism | intentional   | 5,488            |
+| Any mechanism | legal         | 0                |
+| Any mechanism | undetermined  | 0                |
+| Any mechanism | unintentional | 74,436           |
+| bites_stings  | Any intent    | 0                |
 | bites_stings  | assault       | 0                |
 | bites_stings  | intentional   | 0                |
 | bites_stings  | legal         | 0                |
@@ -478,8 +482,8 @@ at just the top 10 for convenience.
 
 | def    | mechanism     | intent     | hospitalizations |
 |:-------|:--------------|:-----------|:-----------------|
-| narrow | Any mechanism | Any intent | 14,051           |
-| broad  | Any mechanism | Any intent | 22,515           |
+| narrow | Any mechanism | Any intent | 79,961           |
+| broad  | Any mechanism | Any intent | 99,861           |
 
 These tables show that there is a huge difference in the number of
 hospitalizations, dependent upon the definition that you use. Unless you
@@ -514,4 +518,4 @@ If you’ve read through this vignette and the corresponding help files
 and are still confused, please feel free to reach out for assistance.
 You may have found a bug, who knows? Good luck!
 
-– *Updated December 01, 2026 (rads v2.1.0)*
+– *Updated December 18, 2026 (rads v2.1.0)*

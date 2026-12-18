@@ -797,4 +797,4 @@ what’s going on, you’re in good shape! If you’re still confused, please
 walk through it again and then reach out if you still have questions.
 Good luck!
 
-– *Updated December 01, 2026 (rads v2.1.0)*
+– *Updated December 18, 2026 (rads v2.1.0)*

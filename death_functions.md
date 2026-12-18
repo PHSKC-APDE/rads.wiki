@@ -106,6 +106,7 @@ summary(deaths$date_of_death)
 table(deaths$temperament)
 ```
 
+
       Active     Calm Moderate 
        27392    27484    27574 
 
@@ -722,20 +723,21 @@ You can use the cause names it provides for the `cause` argument of
 `death_rankable_count()`.
 
 Here is a snapshot of the top 10 rows from `death_rankable()`, which
-shows each cause and the ICD-10 codes that define it:
+shows each cause, its shorter public-facing alias, a high-level
+category, and the ICD-10 codes that define it:
 
-| cause.of.death                     | icd10                     |
-|:-----------------------------------|:--------------------------|
-| Accidents (unintentional injuries) | V01-X59, Y85-Y86          |
-| Acute bronchitis and bronchiolitis | J20-J21                   |
-| Acute poliomyelitis                | A80                       |
-| Alzheimer disease                  | G30                       |
-| Anemias                            | D50-D64                   |
-| Aortic aneurysm and dissection     | I71                       |
-| Arthropod-borne viral encephalitis | A83-A84, A85.2            |
-| Assault (homicide)                 | *U01-*U02, X85-Y09, Y87.1 |
-| Atherosclerosis                    | I70                       |
-| COVID-19                           | U07.1                     |
+| cause.of.death | alias | cause_category | icd10 |
+|:---|:---|:---|:---|
+| Accidents (unintentional injuries) | Unintentional injuries | Injury/violence | V01-X59, Y85-Y86 |
+| Acute bronchitis and bronchiolitis | Acute bronchitis and bronchiolitis | Infectious disease | J20-J21 |
+| Acute poliomyelitis | Acute poliomyelitis | Infectious disease | A80 |
+| Alzheimer disease | Alzheimer’s disease | Chronic disease | G30 |
+| Anemias | Anemias | Chronic disease | D50-D64 |
+| Aortic aneurysm and dissection | Aortic aneurysm | Chronic disease | I71 |
+| Arthropod-borne viral encephalitis | Arthropod-borne viral encephalitis | Infectious disease | A83-A84, A85.2 |
+| Assault (homicide) | Homicide | Injury/violence | *U01-*U02, X85-Y09, Y87.1 |
+| Atherosclerosis | Atherosclerosis | Chronic disease | I70 |
+| COVID-19 | COVID-19 | Infectious disease | U07.1 |
 
 A 3-character code includes all of its 4-character subcodes (e.g., `X60`
 includes `X600` through `X609`), and a leading `*` marks codes that the
@@ -761,7 +763,7 @@ Please do not mix up the two lists. Use `death_113_count()` if you want
 the 113 selected causes and `death_rankable_count()` if you want the 52
 rankable causes.
 
-`death_rankable_count()` takes six potential arguments:
+`death_rankable_count()` takes seven potential arguments:
 
 - `ph.data`: the name of a person level data.table/data.frame of death
   data with ICD codes.
@@ -776,6 +778,10 @@ rankable causes.
   of Potential Life Lost.
 - `death_age_col`: Name of the age column used if `ypll_age` is
   specified.
+- `use_alias`: when `TRUE`, labels each cause with its shorter
+  public-facing alias (e.g., “Cancer” instead of “Malignant neoplasms”)
+  and adds a `cause_category` column. `cause` then matches either the
+  alias or the NCHS name. The default, `FALSE`, uses the NCHS names.
 
 Please refer to the help file for more details.
 
@@ -841,6 +847,31 @@ print(dt11)
 | Diabetes mellitus | 536    | 2022 |
 | COVID-19          | 642    | 2023 |
 | Diabetes mellitus | 540    | 2023 |
+
+### example \#12: Top 10 rankable causes for 2019-2023, with public-facing names
+
+Repeat example \#10 with `use_alias = TRUE` to get labels suited to a
+public audience, plus each cause’s category. The counts are identical.
+
+``` r
+dt12 <- death_rankable_count(ph.data = deaths.19_23, use_alias = TRUE)
+dt12 <- dt12[cause.of.death != 'All causes']
+dt12 <- setorder(dt12, -deaths)[1:10]
+print(dt12)
+```
+
+| cause.of.death              | cause_category     | deaths |
+|:----------------------------|:-------------------|:-------|
+| Cancer                      | Chronic disease    | 17,009 |
+| Heart disease               | Chronic disease    | 15,715 |
+| Unintentional injuries      | Injury/violence    | 6,299  |
+| Alzheimer’s disease         | Chronic disease    | 4,599  |
+| Stroke                      | Chronic disease    | 4,032  |
+| Chronic lower resp. disease | Chronic disease    | 3,392  |
+| COVID-19                    | Infectious disease | 3,267  |
+| Diabetes mellitus           | Chronic disease    | 2,629  |
+| Chronic liver disease       | Chronic disease    | 1,648  |
+| Suicide                     | Injury/violence    | 1,555  |
 
 # complete_counts(): adding rows for zero deaths
 
@@ -923,7 +954,7 @@ use `life_table_prep()` is embedded below.
 
 Please refer to the help file for more details.
 
-### example \#12: Get life expectancy at birth for residents born 2019-2023, stratified by year
+### example \#13: Get life expectancy at birth for residents born 2019-2023, stratified by year
 
 Use `life_table_prep()` to aggregate the age interval specific count of
 deaths and the average fraction of the interval lived by those who died
@@ -1056,4 +1087,4 @@ If you’ve read through this vignette and the corresponding help files
 and are still confused, please feel free to reach out for assistance.
 You may have found a bug, who knows? Good luck!
 
-– *Updated December 01, 2026 (rads v2.1.0)*
+– *Updated December 18, 2026 (rads v2.1.0)*
